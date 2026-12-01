@@ -1,7 +1,7 @@
 # MapleStory Classic World: verified facts, contradictions and open questions
 
 **What this file is**
-- Compiled Oct 20, 2026 (day before Grand Launch) from six research passes:
+- Compiled Oct 20, 2026 (day before Grand Launch) from six research passes. The Nov 11 – Dec 1 pass (Nov 18 and Nov 24 patches, events, contradictions) is in `research-2026-12-01.md`, with a URL for every fact:
   - official notes via recaps
   - community findings from Founder's Access
   - a fact-check of this site
@@ -44,11 +44,19 @@
 | Oct 28, 07:59 UTC | Founder's Mystery Fashion Crate (3,500 NX; 11 for 35,000) and Mystery Hair (5,500) / Face (3,500) coupons leave the Cash Shop | official via recap |
 | Oct 29, 5:00–8:54 AM PDT | **v1.1.0** (Nexon 47298): debtors can't pick up others' drops; whispers Lv10; more Victoria drops (unnamed); Copper Drake/Tortie/Clang/Drake HP down; Focus ACC 1–20 → 5–25; Poison Breath 50–80 → 60–90 (+Lv10 fix); Thunder Bolt 40–70 → 50–80; Rush range 150 at Lv10 fixed; FA Spear/Polearm absorb capped at 15% max HP; Woodcrafting arrow conversion 100 → 50 (was 10 → 5); citizenship grades 4–10 need less (amounts unpublished); dailies no longer doable twice; pre-launch Mark of the Beta W.DEF fixed; Mushroom Garden no longer a town | official |
 | Oct 30, 3:00–4:25 PM PDT | Emergency maintenance: spawn system adjusted "to better reflect active combat in each map". No numbers (Nexon 47370) | official |
-| Nov 4, 3–~5 PM PST | Unscheduled maintenance: bot detection; megaphones blocked during the **96 h** Cash item trade lock after an account's first NX purchase (Nexon 47580) | official |
+| Nov 4, 3–~5 PM PST | Unscheduled maintenance (v1.2.0 [multi]): bot detection; megaphones blocked during the **96 h** Cash item trade lock after an account's first NX purchase (Nexon 47580) | official |
 | Nov 4 – Nov 18 maintenance | Mystery Fashion Crate (3,500 NX; 11 for 35,000) | official |
 | Nov 18, 23:59 UTC | The Journey Begins, The Marks We Leave Behind, To Classic Beginners and both Halloween events end | official via recap |
-| Nov 18 | Forgotten Hollow (mobs Lv39–59, Rotten Mushmom Lv60), Moon Bunny's Rice Cake PQ (Lv11+), more citizenship story (Maya, Chief Stan). Fall Store Permit and 10-day equip covers leave at 17:59 UTC | official |
-| Nov 30, 23:59 UTC | Founder's Package claim deadline | official |
+| Nov 16 | Zenith announced; mass reports and one failed Lie Detector Test don't cause bans (Discord) | official |
+| Nov 18, 5–~10 AM PST | **v2.0.0**: Forgotten Hollow (walk-in, no quest; mobs Lv39–59; Rotten Mushmom Lv60, 86,400 HP, 844 EXP), Zenith world (10 ch; KPQ Ch 3–6, Moon Bunny Ch 7–10), 15 weapons, Crafting Lv 9, Pick-Up Rights, Social chat tab, 18 monster DEF changes, spawn cuts on 27 maps (client data, not in notes). Fall Store Permit and the Teddy Bear crate left; **10-day equip covers stayed** (the old note here was wrong). The Maya/Chief Stan citizenship story wasn't in any recap | official + multi |
+| Nov 18 – Dec 9 23:59 UTC | Moon Bunny's Rice Cake PQ: Lv 11+, exactly 3, Tory in Henesys Park, Windia Ch 20–30 | official |
+| Nov 18 – Dec 8 23:59 UTC | Thanksgiving Pumpkin Pie + Escaped Thanksgiving Turkey (Grandma Benson, Henesys) | official |
+| Nov 18 – Dec 16 23:59 UTC | The New Journey Begins: 30 Maple Leaves a check-in, 14 gifts, everyone restarts at Day 1 | official |
+| Nov 22 | Nexon statement on the Inkwell house boss summons (GM events; a housing detection error lifted) | official via single relay |
+| Nov 24, 7:00–9:16 AM PST | **v2.1.0**: Turkeys spawn in towns hourly (Lv 20→10, HP 18,550→3,440); event foods and rice cakes expire Jan 6, 2027; Lorang/Clang W.DEF 20→10; spawn fix on 12 Ant Tunnel-area maps (new rates unpublished); Black Sacks back in the KPQ box at a lower rate, summons despawn after 5 min | official |
+| Nov 30, 23:59 UTC | Founder's Package claim deadline passed; no extension found | official |
+| Dec 2, 07:59 UTC | Tania and Black Friday Mystery Fashion Crates end | official |
+| Dec 9, maintenance start | 100 NX Regular Store Permit (once per world) and the Nov 25 Mystery Hair/Face set end | official |
 | Dec 9 | Guilds (made in Lith Harbor; guild houses later), Forgotten Hollow PQ (Lv41+), Happyville + Christmas | official |
 | Jan 13, 2027, 07:59 UTC | Aurora Stamp Shop Season 1 ends; stamps expire | official via recap |
 | Early 2027 | 3rd-job test server. Ossyria, 3rd job and the first raid (Archon, per Metaroad) have no date | official |
@@ -320,8 +328,8 @@
 
 | Permit | Cost | Length | Items | Notes |
 |---|---|---|---|---|
-| Regular | 1,500 NX | 90 d | 12 | |
-| Fall | 3,000 NX | 90 d | 18 | until Nov 18 |
+| Regular | 1,500 NX | 90 d | 12 | 100 NX until the Dec 9 maintenance, once per world |
+| Fall | 3,000 NX | 90 d | 18 | left Nov 18 |
 | Pink | 3,000 NX | 90 d | 18 | |
 | Special (Monthly Essentials) | | | 24? | slot count unconfirmed |
 

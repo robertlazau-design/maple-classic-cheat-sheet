@@ -46,7 +46,10 @@ Robert's standing ask is "fun, clear, and easy to understand and read."
 **Data files**
 
 - `guides.json`: bosses, kpq, news (launch, tips, events, deadlines, rules, patches, faq), quests, citizen, money, icons, emoji.
-- `launch.json`: citizenship and housing, events (Mark of the Beta, The Journey Begins, Halloween), market, endgame (Lv60+ maps and the hit checker), home deadlines, and extra item icons that merge into `G["icons"]`.
+- `launch.json`: citizenship and housing, events, market, endgame (Lv60+ maps and the hit checker), home deadlines, and extra item icons that merge into `G["icons"]`.
+  - `events.now` holds the live event cards and `events.past` the ended ones. Each live event has its own guide object (`moonbunny`, `thanksgiving`, `newjourney`); the ended guides (`mark`, `journey`, `halloween`) stay under "Past events". When an event ends, move its card from `now` to `past`.
+  - The home deadline bar needs exactly one `main: true` entry in `deadlines`.
+  - The daily-gift tracker's `data-jb` attribute is its localStorage key. Give each new run of a daily-gift event a new key (The New Journey Begins uses `mccs-njb`).
 - `jobs.json`, `leveling.json`, `secrets.json` (the Rules page is `SEC["mechanics"]`), `crafting.json`, `tiers.json`, `exp.json`, `images.json` (mob, NPC and map IDs), `updates.json` (the What's new changelog).
 - `directions.json`: map-by-map walks from the nearest town, checked with NiaMeowDB's Pathfinder (`?from=<id>&to=<id>`, 9-digit Classic map IDs). `maps` is keyed by the exact map name used in route text; `alias` maps other spellings; `bosses` maps a boss id to its map. `go_html()` renders one walk and `route_go()` finds map names inside leveling, secrets and farm text. No working route yet for Florina Beach.
 - `questguides.json`: one step-by-step walkthrough per quest card (matched by `name`; `quests` keeps guides.json order). `build_quest_pages()` writes `/quests/<slug>/`, and `build_quests()` takes the card's task, rewards, EXP, mesos and note from here, so fix quest facts in this file, not in `guides.json` → `quests`. Its `icons` merge into the icon lookup. Classic NPC and mob IDs differ from GMS: only use maplestory.io IDs checked by exact name (`start.npcId` overrides the card's NPC sprite).
@@ -218,7 +221,10 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 
 ## Recurring jobs
 
-- **Every week (Fri):** refresh `prices.json`: re-check each quoted price on NiaMeowDB Price Check, update `week`/`weekISO` and every note date, re-pick the four `picks` from what sells best, and fix any tip that quotes a number. Do not scrape MesoWatch or Henesys.gg: their terms forbid it. Permission emails went to MeowDB and MesoWatch on Oct 23; if either says yes, switch to their feed.
+- **Every week (Fri):** refresh `prices.json`: re-check each quoted price on NiaDB Price Check, update `week`/`weekISO` and every note date, re-pick the four `picks` from what sells best, and fix any tip that quotes a number. Do not scrape MesoWatch or Henesys.gg: their terms forbid it. Permission emails went to MeowDB and MesoWatch on Oct 23; if either says yes, switch to their feed.
+  - Since late November, Price Check shows "usual price, last 24 hours" and "last 14 days". It no longer prints a 7-day number, so notes quote the 14-day one.
+  - NiaDB's reuse policy (meowdb.com/reuse, Nov 9) asks for credit as "NiaDB" and says bots crawling the site or its API need permission. Look items up one at a time in the Price Check page; don't script calls to its API.
+  - NiaDB's "Free Market Today" page (most searched, most sold) is the best guide for re-picking the farms.
 
 - **After every patch or maintenance:**
   - Add the patch to `guides.json` → `news.patches` (oldest first; the page reverses it).
@@ -227,9 +233,11 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
   - Bump `CHECKED`.
 - **Oct 21:** done. The Grand Launch notes (v1.0.0, Nexon notice 46506, posted Oct 20) are in `news.patches`. nexon.com renders empty, so they came from the Metaroad and NiaMeowDB recaps.
 - **Oct 27, 5 PM PDT (Oct 28, 00:00 UTC):** Halloween goes live. Confirm the candy exchange list, the kids' locations, the drop rate and which four towns get the Orange Slimes.
-- **Nov 18:** Forgotten Hollow, Rotten Mushmom, Moon Bunny, and the end of the Fall Store Permit sale.
-- **Dec 9:** guilds, Hollow PQ and Happyville.
-- **Nov 30:** remove the Founder's claim banner. It hides itself after the date anyway.
+- **Nov 18:** done Dec 1. v2.0.0 (Forgotten Hollow, Zenith) and v2.1.0 (Nov 24) are in `news.patches`; the research with sources is in `notes/research-2026-12-01.md`.
+- **Nov 30:** done Dec 1. The Founder's banner is gone; The New Journey Begins leads the deadline bar.
+- **Dec 8, Dec 9, Dec 16:** Thanksgiving, Moon Bunny and The New Journey Begins end. Move their cards to `events.past` and swap the `main` deadline.
+- **Dec 9:** guilds, the Forgotten Hollow PQ and Happyville. Add a guild guide and a Hollow PQ guide, and re-check the Echoes of the Abyss and A Fragile Sanctuary quest guides (Metaroad says those chains change that day).
+- **Still open:** NiaDB lists lower citizenship thresholds for grades 4-10 (4,000 to 8,500) on an undated page. Confirm before changing the citizenship table.
 
 ## Open ideas backlog
 
@@ -237,7 +245,7 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 - Stumpy: level, HP, spawn and drops, then a boss card. Excavation Site monster levels for the leveling page.
 - Each day's gift for The Journey Begins (the 14-gift totals are known).
 - Mark of the Beta: confirm the Fifth Mark location.
-- A Forgotten Hollow guide on Nov 18.
+- A Forgotten Hollow page of its own (maps, quest order, drops). The facts are in `notes/research-2026-12-01.md`.
 - A guild guide on Dec 9.
-- Moon Bunny PQ answers.
+- Moon Bunny PQ: seeds per clear, cakes per run and any daily limit, once players confirm them.
 - Settle the taxi discount dispute (90% off vs a flat 2,000 mesos).

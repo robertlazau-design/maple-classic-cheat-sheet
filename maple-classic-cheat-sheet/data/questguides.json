@@ -537,7 +537,7 @@
     "Take Biggs's quest before you hunt for Mai. Mai's Blue Snails drop the shells Biggs wants, and one Orange Mushroom hunt covers Mai's Final Training and Biggs's cap.",
     "Pio's Wooden Boxes take 4 hits each. Amherst has 7 (100 s respawn); The Field West of Amherst has 5 (60 s respawn). Walking the Amherst street twice is usually enough.",
     "Mai's Final Training and Pio each pay 150 mesos: exactly the 300-meso boat fare. Keep it for the boat.",
-    "Finishing every island quest puts you at about Lv8. In Lith Harbor, Olaf has your next quest (Olaf's First Training, Lv8). Founder's Package mail only works once you're off the island."
+    "Finishing every island quest puts you at about Lv8. In Lith Harbor, Olaf has your next quest (Olaf's First Training, Lv8)."
    ],
    "unknowns": [
     "Nobody has confirmed whether Rusty Screws and Old Wooden Boards drop when Pio's quest isn't active, so accept it before you break boxes.",
@@ -4817,8 +4817,8 @@
     "Blue Potion|x30",
     "Orange Potion|x20"
    ],
-   "status": "future",
-   "opens": "Nov 18, 2026 (Forgotten Hollow update)",
+   "status": "live",
+   "opens": "",
    "level": 39,
    "jobs": "All jobs",
    "start": {
@@ -5062,9 +5062,8 @@
     "Pick the Greater scroll for the weapon you actually use. It's a 10% scroll (+4 attack or +8 magic attack), so it's best tried on a cheap or spare weapon."
    ],
    "unknowns": [
-    "Nobody has confirmed whether you can do the first four steps before Nov 18. The last step needs the Forgotten Hollow.",
-    "Which NPC takes Welcome to the Hollow isn't settled: most likely Nyroth inside the Hollow, possibly Grendel.",
-    "Numbers may change when the Nov 18 update ships."
+    "Which NPC takes Welcome to the Hollow isn't settled. Metaroad's walkthrough has the chain going Grendel, Arwen, then Nyroth inside the Hollow.",
+    "Metaroad wrote its numbers from the test version. Tell us if your rewards differ."
    ],
    "conf": "medium",
    "sources": [
@@ -5087,8 +5086,8 @@
     "Return Scroll|x2 to Forgotten Hollow",
     "Blue Potion|x20"
    ],
-   "status": "future",
-   "opens": "Nov 18, 2026 (Forgotten Hollow update)",
+   "status": "live",
+   "opens": "",
    "level": 39,
    "jobs": "All jobs",
    "start": {
@@ -5266,7 +5265,7 @@
    ],
    "unknowns": [
     "Zelya may show up in two spots in the Hollow; which one gives the quest isn't confirmed.",
-    "Numbers may change when the Nov 18 update ships."
+    "Metaroad wrote its numbers from the test version. Tell us if your rewards differ."
    ],
    "conf": "medium",
    "sources": [
@@ -6173,18 +6172,18 @@
     "Watermelon|x15",
     "Lemon|x10"
    ],
-   "status": "future",
-   "opens": "Nov 18, 2026 (Forgotten Hollow update)",
+   "status": "live",
+   "opens": "",
    "level": 45,
    "jobs": "All jobs",
    "start": {
     "npc": "Nyroth",
     "map": "Forgotten Hollow",
     "town": "Forgotten Hollow",
-    "directions": "Once it opens, walk north from Ellinia through The Field Up North of Ellinia, The Tree That Grew I and The Forest North of Ellinia. Enter The Tree Tunnel At the Forest Up North and go down into Forgotten Hollow."
+    "directions": "Walk north from Ellinia through The Field Up North of Ellinia, The Tree That Grew I and The Forest North of Ellinia. Enter The Tree Tunnel At the Forest Up North and go down into Forgotten Hollow."
    },
    "prereqs": [
-    "Forgotten Hollow has to be open (from Nov 18, 2026)."
+    "Finish Shadow of the World Tree first: its last quest, Welcome to the Hollow, unlocks the Hollow quests."
    ],
    "chain": [
     {
@@ -6287,9 +6286,9 @@
     "Luma should sell Return Scrolls to Forgotten Hollow (800 mesos), which take you straight to the village."
    ],
    "unknowns": [
-    "Forgotten Hollow opens Nov 18, but these two quests may not start until Dec 9.",
+    "Metaroad says this chain changes when the second half of the Hollow arrives on Dec 9.",
     "The unlock order isn't clear yet. Matters of the Heart is tied to an earlier Forgotten Hollow quest, so you may need to finish another quest before Nyroth offers it.",
-    "An extra step (20 Rafflesia Petals for 25 Blue Potions) isn't in the current version but could still show up. The final turn-in to Jaime isn't confirmed either."
+    "Metaroad's walkthrough lists three quests in this chain, so the Rafflesia Petals step (20 petals for 25 Blue Potions) is probably in. The final turn-in to Jaime isn't confirmed either."
    ],
    "conf": "low",
    "sources": [
@@ -7386,18 +7385,17 @@
     "Elixir|x15",
     "Mana Elixir|x2"
    ],
-   "status": "future",
-   "opens": "Nov 18, 2026 (Forgotten Hollow update)",
+   "status": "live",
+   "opens": "",
    "level": 50,
    "jobs": "All jobs",
    "start": {
     "npc": "Daniel the Scholar",
     "map": "Precipice of Darkness",
     "town": "Forgotten Hollow",
-    "directions": "Once it opens, enter Forgotten Hollow through The Tree Tunnel At the Forest Up North (north of Ellinia). Head down through the Deep Passage to the Precipice of Darkness."
+    "directions": "Enter Forgotten Hollow through The Tree Tunnel At the Forest Up North (north of Ellinia). Head down through the Deep Passage to the Precipice of Darkness."
    },
    "prereqs": [
-    "Forgotten Hollow has to be open (from Nov 18, 2026).",
     "Finish Echoes of the Abyss (A Memory of Iron for Jaime) first."
    ],
    "chain": [
@@ -7526,7 +7524,7 @@
     "A Greater HP scroll adds +20 HP when it works."
    ],
    "unknowns": [
-    "Forgotten Hollow opens Nov 18, but these two quests may not start until Dec 9.",
+    "Metaroad says this chain changes when the second half of the Hollow arrives on Dec 9.",
     "The unlock order for the Forgotten Hollow quests isn't clear yet. This chain should follow Echoes of the Abyss, but that could change.",
     "Who takes The Sage's Burden isn't confirmed. Grendel is the best bet; if not, try Daniel."
    ],
