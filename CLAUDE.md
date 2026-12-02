@@ -53,6 +53,7 @@ Robert's standing ask is "fun, clear, and easy to understand and read."
 - `jobs.json`, `leveling.json`, `secrets.json` (the Rules page is `SEC["mechanics"]`), `crafting.json`, `tiers.json`, `exp.json`, `images.json` (mob, NPC and map IDs), `updates.json` (the What's new changelog).
 - `directions.json`: map-by-map walks from the nearest town, checked with NiaMeowDB's Pathfinder (`?from=<id>&to=<id>`, 9-digit Classic map IDs). `maps` is keyed by the exact map name used in route text; `alias` maps other spellings; `bosses` maps a boss id to its map. `go_html()` renders one walk and `route_go()` finds map names inside leveling, secrets and farm text. No working route yet for Florina Beach.
 - `questguides.json`: one step-by-step walkthrough per quest card (matched by `name`; `quests` keeps guides.json order). `build_quest_pages()` writes `/quests/<slug>/`, and `build_quests()` takes the card's task, rewards, EXP, mesos and note from here, so fix quest facts in this file, not in `guides.json` → `quests`. Its `icons` merge into the icon lookup. Classic NPC and mob IDs differ from GMS: only use maplestory.io IDs checked by exact name (`start.npcId` overrides the card's NPC sprite).
+- Quest titles and descriptions come from `quest_title()` unless a `questguides.json` entry has its own `title` / `desc` (Arwen and the Glass Shoe and Caretaker's Ledger do, written from Bing search terms on Dec 2).
 - `prices.json`: the /prices/ page. `prices` holds NiaMeowDB "usual price, last 24 hours" quotes (individual prices with credit are OK under their reuse terms; never copy their data files), and only for the items the four `picks` drop plus the `popular` chips (cut from 44 to 14 on Dec 2: the page had about 120 visitors in its first 7 weeks). `picks` are the current money farms, `popular` the chips, `sites` the live-price links. Everything else gets its live price through the search box.
 
 **Pages**
@@ -91,7 +92,7 @@ Bump `CHECKED` and `CHECKED_ISO` at the top of build.py when data is re-verified
 ## Analytics, events and Speed Insights
 
 - `page()` in build.py loads Vercel Web Analytics (`/_vercel/insights/script.js`, with the `window.va` queue snippet) and Speed Insights (`/_vercel/speed-insights/script.js`, `data-sample-rate="0.5"`). The free Speed Insights allowance is 10,000 events per 30 days for the whole team and pauses collection on every site when it runs out, so keep Maple sampled.
-- Custom events (Vercel Pro) from `ev()` in src/site.js: `Coffee Click` (page + spot: tipjar, header, footer or page), `Page Vote` (page + up/down from "Was this page right?") and `Fix Sent` (page). Two properties at most, and never anything the visitor typed. **The team is on the free plan, so these are most likely not recorded at all** (0 since launch, Dec 2 check). Coffee taps are counted instead as pageviews of `/go/coffee/` (Web Analytics → Pages).
+- Custom events (Vercel Pro) from `ev()` in src/site.js: `Coffee Click` (page + spot: tipjar, header, footer or page), `Page Vote` (page + up/down from "Was this page right?") and `Fix Sent` (page). Two properties at most, and never anything the visitor typed. **They read 0 since launch (Dec 2 check), and the cause isn't known yet:** the team is on the Pro plan (billing page, period Nov 11 to Dec 11), which includes custom events. Coffee taps are also counted as pageviews of `/go/coffee/` (Web Analytics → Pages), so use that number.
 - Fix reports: the feedback form posts to Web3Forms only when the `WEB3FORMS_KEY` environment variable is set in Vercel (Robert adds it himself; never handle the key). Without it the form opens the visitor's email app, which on most computers does nothing.
 - The Privacy page's Analytics paragraph describes these. Update it if you add more.
 
@@ -103,6 +104,8 @@ Bump `CHECKED` and `CHECKED_ISO` at the top of build.py when data is re-verified
 - **Tap-to-explain:** `GLOSSARY` terms are wrapped in `<abbr>` once per section by `gloss()`; `conf()` tags carry what each level means. `site.js` turns any `abbr[title]`, `.chip[title]` or `[data-tip]` into a tap bubble (`.tipbub`), because hover titles never show on phones.
 
 ## SEO rules
+
+- **Bing is the main search engine for this site** (Dec 2: about 2,000 clicks from 55,700 impressions, Oct 22 to Nov 30, while Google fell to a few impressions a day after Nov 9). Its Search Performance report (Keywords and Pages tabs) is the best source for what players search. Robert's built-in browser is signed in to Bing Webmaster Tools.
 
 - **Titles** at most 60 characters, **descriptions** 120 to 158. Google cuts anything longer. Every page has exactly one `<h1>` and no skipped heading levels.
 - **Build pages** take their title from `job_title()`: "Stats & Skills", because players search "cleric stats" and "warrior skill guide", not "AP & SP".
