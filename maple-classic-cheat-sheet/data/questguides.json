@@ -136,7 +136,7 @@
   "_scroll_armor": 2040805,
   "_scroll_shoes": 2040706
  },
- "emoji": {
+ "emoji": {"Lantern": "🏮", "Lamp": "💡", "Charm": "🧿", "Bough": "🌿", "Spore": "🍄", "Journal": "📓", "Message": "✉️", "Branch": "🪵", "Bundle": "🎁", "Echopus": "🦑", "Stirge Wing": "🪶", "Pansy": "🌸", "Ward": "📜", "Untainted": "🍄", 
   "Fame": "⭐",
   "Boots": "👢",
   "Ledger": "📒",
@@ -5278,6 +5278,181 @@
    ]
   },
   {
+   "name": "A Light In The Dark",
+   "slug": "a-light-in-the-dark",
+   "inGame": "In game: Stores Before the Frost and Something to Trade",
+   "summary": "Help Myen get the Hollow ready for winter: clear Glowshrooms for their spores, then trade his lamp to Arwen in Ellinia. 16,560 EXP, 2,544 mesos, 30 potions and a random Chaos DEF scroll for topwear or bottomwear.",
+   "card": "Defeat 50 Glowshrooms and bring Myen 30 spores, then take his lamp and 30 Raffle Petals to Arwen in Ellinia.",
+   "cardRewards": [
+    "Armor scroll|Topwear or Bottomwear DEF Scroll (Chaos, random)",
+    "White Potion|x15",
+    "Blue Potion|x15"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 40,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Myen",
+    "map": "Forgotten Hollow",
+    "town": "Forgotten Hollow",
+    "directions": "From Ellinia, walk through The Field Up North of Ellinia, The Tree That Grew I and The Forest North of Ellinia to The Tree Tunnel At the Forest Up North. Drop to the bottom and press Up at the hollow tree, then walk through Forgotten Entrance III, II and I and Primeval Forest III, II and I to the village."
+   },
+   "prereqs": [
+    "Lv40.",
+    "Finish Shadow of the World Tree first (it ends with Welcome to the Hollow)."
+   ],
+   "chain": [
+    {
+     "name": "Stores Before the Frost",
+     "level": 40
+    },
+    {
+     "name": "Something to Trade",
+     "level": 40
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Glowing Mushroom Spore",
+     "count": 30,
+     "from": [
+      {
+       "monster": "Glowshroom",
+       "maps": [
+        "Forgotten Entrance III",
+        "Hanging Gardens of Rot",
+        "Forgotten Dungeon Tunnel"
+       ]
+      }
+     ],
+     "note": "Only Glowshrooms drop them."
+    },
+    {
+     "name": "Glowspore Lamp",
+     "count": 1,
+     "from": [],
+     "note": "Myen gives it to you with Something to Trade. He makes another if you lose it."
+    },
+    {
+     "name": "Raffle Petal",
+     "count": 30,
+     "from": [
+      {
+       "monster": "Raffle",
+       "maps": [
+        "Forgotten Entrance II",
+        "Forgotten Entrance III",
+        "Forgotten Entrance I"
+       ]
+      }
+     ],
+     "note": "Myen says to grab them on the way to Ellinia."
+    }
+   ],
+   "kills": [
+    {
+     "monster": "Glowshroom",
+     "count": 50,
+     "maps": [
+      "Forgotten Entrance III",
+      "Forgotten Entrance II",
+      "Hanging Gardens of Rot"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "text": "At level 40, talk to Myen in the village and accept Stores Before the Frost.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    },
+    {
+     "text": "Defeat 50 Glowshrooms and collect 30 Glowing Mushroom Spores. Forgotten Entrance III has about 19 Glowshrooms.",
+     "npc": "",
+     "map": "Forgotten Entrance III"
+    },
+    {
+     "text": "Bring the spores to Myen for 8,280 EXP, 15 White Potions and 15 Blue Potions.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    },
+    {
+     "text": "Accept Something to Trade. Myen gives you a Glowspore Lamp.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    },
+    {
+     "text": "Collect 30 Raffle Petals from Raffles in the Forgotten Entrance maps on your way out toward Ellinia.",
+     "npc": "",
+     "map": "Forgotten Entrance II"
+    },
+    {
+     "text": "Give the lamp and the petals to Arwen the Fairy in Ellinia for 8,280 EXP and a random Chaos DEF scroll for topwear or bottomwear.",
+     "npc": "Arwen the Fairy",
+     "map": "Ellinia"
+    }
+   ],
+   "rewards": {
+    "exp": 16560,
+    "mesos": 2544,
+    "fame": 0,
+    "items": [
+     {
+      "name": "White Potion",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Stores Before the Frost"
+     },
+     {
+      "name": "Blue Potion",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Stores Before the Frost"
+     },
+     {
+      "name": "Topwear DEF Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": "Something to Trade: you get this or the bottomwear one (50% each)"
+     },
+     {
+      "name": "Bottomwear DEF Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     }
+    ],
+    "other": "Each quest pays 8,280 EXP and 1,272 mesos."
+   },
+   "missable": "",
+   "tips": [
+    "Glowshrooms are Lv39 and Raffles Lv40, so this is one of the easiest Hollow chains.",
+    "Raffles are weak to fire.",
+    "Keep going: Rowen the Fairy in Ellinia starts Winter in the Hollow at Lv45."
+   ],
+   "unknowns": [
+    "Only NiaDB lists the 50 Glowshroom kills. maplestory-classic.com lists only the 30 spores.",
+    "maplestory-classic.com says Myen takes Something to Trade. NiaDB's quest text sends you to Arwen in Ellinia, which we follow. If Arwen won't take it, try Myen."
+   ],
+   "conf": "medium",
+   "sources": [
+    "https://meowdb.com/msclassic/ko/quest-tracker/10612",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10613",
+    "https://meowdb.com/msclassic/ko/item-db/398",
+    "https://maplestory-classic.com/quests/stores-before-the-frost",
+    "https://maplestory-classic.com/quests/something-to-trade",
+    "https://maplestory-classic.com/npcs/myen",
+    "https://maplestory-classic.com/maps/rotten-house"
+   ],
+   "checked": "Dec 2, 2026"
+  },
+  {
    "name": "Ronnie & the Fairies Building a New House",
    "slug": "ronnie-and-the-fairies-building-a-new-house",
    "inGame": "In game: First, Second, Third and Last Material Delivery for Building a New House",
@@ -6301,6 +6476,197 @@
    ]
   },
   {
+   "name": "Winter in the Hollow",
+   "slug": "winter-in-the-hollow",
+   "inGame": "In game: Supplies for the Hollow and A Night of Lights",
+   "summary": "Carry Rowen's winter supplies down to the Hollow, then gather lantern parts for a night of lights. 20,800 EXP, 2,836 mesos, 3 Return Scrolls, Pansy Earrings and a Standing Glowspore Lamp for your house.",
+   "card": "Carry Rowen's bundle to Myen and defeat 50 Aqumanders, then defeat Echopuses and Golden Stirges for 30 legs and 20 wings.",
+   "cardRewards": [
+    "Pansy Earrings|Pansy Earrings",
+    "Standing Glowspore Lamp|Standing Glowspore Lamp (furniture)",
+    "Return Scroll|x3 to Forgotten Hollow"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 45,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Rowen the Fairy",
+    "map": "Ellinia",
+    "town": "Ellinia",
+    "directions": "Rowen the Fairy is in Ellinia."
+   },
+   "prereqs": [
+    "Lv45.",
+    "Finish A Light In The Dark first: Supplies for the Hollow follows Something to Trade."
+   ],
+   "chain": [
+    {
+     "name": "Supplies for the Hollow",
+     "level": 45
+    },
+    {
+     "name": "A Night of Lights",
+     "level": 45
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Winter Supply Bundle",
+     "count": 1,
+     "from": [],
+     "note": "Rowen gives it to you when you accept."
+    },
+    {
+     "name": "Echopus Leg",
+     "count": 30,
+     "from": [
+      {
+       "monster": "Echopus",
+       "maps": [
+        "Lingering Regret",
+        "Perilous Descent I",
+        "The Faded Canopy"
+       ]
+      }
+     ],
+     "note": ""
+    },
+    {
+     "name": "Golden Stirge Wing",
+     "count": 20,
+     "from": [
+      {
+       "monster": "Golden Stirge",
+       "maps": [
+        "Forgotten Entrance I",
+        "Primeval Forest II",
+        "Decayed Tunnel II"
+       ]
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "kills": [
+    {
+     "monster": "Aqumander",
+     "count": 50,
+     "maps": [
+      "Forgotten Entrance I",
+      "Primeval Forest III",
+      "Hanging Gardens of Rot"
+     ]
+    },
+    {
+     "monster": "Echopus",
+     "count": 50,
+     "maps": [
+      "Lingering Regret",
+      "Perilous Descent I",
+      "The Faded Canopy"
+     ]
+    },
+    {
+     "monster": "Golden Stirge",
+     "count": 50,
+     "maps": [
+      "Forgotten Entrance I",
+      "Primeval Forest II",
+      "Decayed Tunnel II"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "text": "At level 45, talk to Rowen the Fairy in Ellinia and accept Supplies for the Hollow. She gives you the Winter Supply Bundle.",
+     "npc": "Rowen the Fairy",
+     "map": "Ellinia"
+    },
+    {
+     "text": "Head down to the Hollow and defeat 50 Aqumanders on the way. Forgotten Entrance I and Primeval Forest III are on your path, and Hanging Gardens of Rot has the most (29).",
+     "npc": "",
+     "map": "Forgotten Entrance I"
+    },
+    {
+     "text": "Give the bundle to Myen in the village for 10,400 EXP and 3 Return Scrolls to Forgotten Hollow. One player says Zelya took it instead, so try her if Myen doesn't.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    },
+    {
+     "text": "Talk to Zelya in the Cave Fairy Sanctuary and accept A Night of Lights.",
+     "npc": "Zelya",
+     "map": "Cave Fairy Sanctuary"
+    },
+    {
+     "text": "Defeat 50 Echopuses and collect 30 Echopus Legs. Lingering Regret and Perilous Descent I have the most.",
+     "npc": "",
+     "map": "Lingering Regret"
+    },
+    {
+     "text": "Defeat 50 Golden Stirges and collect 20 Golden Stirge Wings. They're spread thin: about 6 each on Forgotten Entrance I and Primeval Forest II.",
+     "npc": "",
+     "map": "Forgotten Entrance I"
+    },
+    {
+     "text": "Bring the legs and wings to Myen for 10,400 EXP, Pansy Earrings and a Standing Glowspore Lamp.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    }
+   ],
+   "rewards": {
+    "exp": 20800,
+    "mesos": 2836,
+    "fame": 0,
+    "items": [
+     {
+      "name": "Return Scroll to Forgotten Hollow",
+      "count": 3,
+      "choice": false,
+      "random": false,
+      "note": "Supplies for the Hollow"
+     },
+     {
+      "name": "Pansy Earrings",
+      "count": 1,
+      "choice": false,
+      "random": false,
+      "note": "A Night of Lights. Lv45 earrings: +5 MP, +35 magic DEF, 5 upgrade slots"
+     },
+     {
+      "name": "Standing Glowspore Lamp",
+      "count": 1,
+      "choice": false,
+      "random": false,
+      "note": "A Night of Lights: furniture for your house"
+     }
+    ],
+    "other": "Each quest pays 10,400 EXP and 1,418 mesos."
+   },
+   "missable": "",
+   "tips": [
+    "Aqumanders (Lv43) and Echopuses (Lv45) are weak to lightning.",
+    "Pansy Earrings have 5 upgrade slots, so they're a handy base for earring scrolls.",
+    "Echopus Legs and Golden Stirge Wings sell on the Free Market, but you still need the 50 kills of each."
+   ],
+   "unknowns": [
+    "The 50 Aqumander, 50 Echopus and 50 Golden Stirge kill counts come from NiaDB only.",
+    "Who takes each turn-in isn't settled. NiaDB's quest text says Myen for both. maplestory-classic.com lists Rowen and Zelya, and a player comment on NiaDB says Zelya took Supplies for the Hollow."
+   ],
+   "conf": "medium",
+   "sources": [
+    "https://meowdb.com/msclassic/ko/quest-tracker/10614",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10615",
+    "https://meowdb.com/msclassic/ko/item-db/5654",
+    "https://maplestory-classic.com/quests/supplies-for-the-hollow",
+    "https://maplestory-classic.com/quests/a-night-of-lights",
+    "https://maplestory-classic.com/items/pansy-earrings",
+    "https://maplestory-classic.com/npcs/zelya"
+   ],
+   "checked": "Dec 2, 2026"
+  },
+  {
    "name": "Icarus and the Flying Medicine",
    "slug": "icarus-and-the-flying-medicine",
    "inGame": "In game: In search of Wing the Fairy, The Ingredients for the Flying Medicine and Delivering the Flying Medicine",
@@ -7197,6 +7563,144 @@
    ]
   },
   {
+   "name": "Myra's Wish",
+   "slug": "myras-wish",
+   "inGame": "In game: Old Friends and Myra's Old Friend",
+   "summary": "Put Myra's corrupted friends to rest, then carry her rotten branch to Grendel in Ellinia. 24,600 EXP, 3,070 mesos, an Intermediate topwear HP scroll and 15 Mana Elixirs.",
+   "card": "Defeat 50 Myewoods and 50 Sporewoods for Myra, then take her branch to Grendel in Ellinia.",
+   "cardRewards": [
+    "Armor scroll|Topwear HP Scroll (Intermediate)",
+    "Mana Elixir|x15"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 49,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Myra",
+    "map": "Lingering Regret",
+    "town": "Forgotten Hollow",
+    "directions": "From the Forgotten Hollow village, walk west through The End of Fleeting Light to Forbidden Entrance, take the hidden portal to Perilous Descent I, then keep going through Perilous Descent II and III and Decayed Tunnel I, II and III. Lingering Regret is the next map."
+   },
+   "prereqs": [
+    "Lv49.",
+    "Finish Shadow of the World Tree first (it ends with Welcome to the Hollow)."
+   ],
+   "chain": [
+    {
+     "name": "Old Friends",
+     "level": 49
+    },
+    {
+     "name": "Myra's Old Friend",
+     "level": 49
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Ominous Rotten Branch",
+     "count": 1,
+     "from": [],
+     "note": "Myra gives it to you when you accept Myra's Old Friend."
+    }
+   ],
+   "kills": [
+    {
+     "monster": "Myewood",
+     "count": 50,
+     "maps": [
+      "Lingering Regret",
+      "Decayed Tunnel III"
+     ]
+    },
+    {
+     "monster": "Sporewood",
+     "count": 50,
+     "maps": [
+      "Dilapidated Tomb",
+      "Another Sanctuary"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "text": "At level 49, talk to Myra in Lingering Regret and accept Old Friends.",
+     "npc": "Myra",
+     "map": "Lingering Regret"
+    },
+    {
+     "text": "Defeat 50 Myewoods. Lingering Regret has about 21, so you can stay right here.",
+     "npc": "",
+     "map": "Lingering Regret"
+    },
+    {
+     "text": "Defeat 50 Sporewoods deeper in: go through the Precipice of Darkness to the Dilapidated Tomb, or take the tomb's hidden portal to Another Sanctuary.",
+     "npc": "",
+     "map": "Dilapidated Tomb"
+    },
+    {
+     "text": "Return to Myra for 12,300 EXP and a Topwear HP Scroll: Intermediate.",
+     "npc": "Myra",
+     "map": "Lingering Regret"
+    },
+    {
+     "text": "Accept Myra's Old Friend. She gives you an Ominous Rotten Branch.",
+     "npc": "Myra",
+     "map": "Lingering Regret"
+    },
+    {
+     "text": "Take it to Grendel the Really Old in Ellinia's Magic Library for 12,300 EXP and 15 Mana Elixirs. A Return Scroll to Ellinia saves the walk.",
+     "npc": "Grendel the Really Old",
+     "map": "Magic Library"
+    }
+   ],
+   "rewards": {
+    "exp": 24600,
+    "mesos": 3070,
+    "fame": 0,
+    "items": [
+     {
+      "name": "Topwear HP Scroll: Intermediate",
+      "count": 1,
+      "choice": false,
+      "random": false,
+      "note": "Old Friends"
+     },
+     {
+      "name": "Mana Elixir",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Myra's Old Friend"
+     }
+    ],
+    "other": "Each quest pays 12,300 EXP and 1,535 mesos."
+   },
+   "missable": "",
+   "tips": [
+    "Myewoods (Lv54) and Sporewoods (Lv59) are weak to fire, and Sporewoods are undead.",
+    "At Lv49 both monsters are well above you. Party up, or come back a few levels later.",
+    "Have The Hearthkeeper's Boughs for the Lanterns (60 Myewoods) open at the same time and the same kills should count for both."
+   ],
+   "unknowns": [
+    "Sporewood count: NiaDB's newest copy says 50. Metaroad's test-version guide and an older NiaDB copy say 30. Tell us which you see.",
+    "Metaroad's test guide lists 7,706 and 5,394 EXP and no scroll. NiaDB's newest copy and maplestory-classic.com both say 12,300 EXP each, plus the topwear scroll on Old Friends.",
+    "maplestory-classic.com lists Myra as the turn-in for Myra's Old Friend. NiaDB's quest text and Metaroad both say Grendel."
+   ],
+   "conf": "medium",
+   "sources": [
+    "https://meowdb.com/msclassic/ko/quest-tracker/10603",
+    "https://meowdb.com/msclassic/es/quest-tracker/10604",
+    "https://meowdb.com/msclassic/quest-tracker/10604",
+    "https://maplestory-classic.com/quests/old-friends",
+    "https://maplestory-classic.com/quests/myra-s-old-friend",
+    "https://maplestory-classic.com/maps/lingering-regret",
+    "https://metaroad.gg/maplestory-classic/walkthroughs/maplestory-classic-forgotten-hollow-walkthrough"
+   ],
+   "checked": "Dec 2, 2026"
+  },
+  {
    "name": "Manji's Old Gladius",
    "slug": "manjis-old-gladius",
    "inGame": "In game: Old Gladius, Reawakening the Gladius and Hero's Gladius",
@@ -7539,6 +8043,196 @@
    ]
   },
   {
+   "name": "The Hearthkeeper",
+   "slug": "the-hearthkeeper",
+   "inGame": "In game: Embers in the Garden, Words Nobody Taught and Boughs for the Lanterns",
+   "summary": "Guard Tamya's campfire, carry her grandmother's journal to Daniel, then gather lantern boughs for Jaime. 38,700 EXP, 4,737 mesos, 30 Blue Potions, 15 White Potions, 2 Return Scrolls and 3 Sap of Ancient Tree.",
+   "card": "Defeat 60 Duskmanders, take Tamya's journal to Daniel, then defeat 60 Myewoods and bring Jaime 30 Giant Tree's Boughs.",
+   "cardRewards": [
+    "Blue Potion|x30",
+    "White Potion|x15",
+    "Return Scroll|x2 to Forgotten Hollow",
+    "Sap of Ancient Tree|x3"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 50,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Tamya",
+    "map": "Hanging Gardens of Rot",
+    "town": "Forgotten Hollow",
+    "directions": "From the Forgotten Hollow village, walk east through Primeval Forest I and Primeval Forest II, then take the hidden portal into Hanging Gardens of Rot. Some sites call this map Collision of Ice and Fire."
+   },
+   "prereqs": [
+    "Lv50.",
+    "Finish Shadow of the World Tree first: its last quest, Welcome to the Hollow, opens the Hollow chains."
+   ],
+   "chain": [
+    {
+     "name": "Embers in the Garden",
+     "level": 50
+    },
+    {
+     "name": "Words Nobody Taught",
+     "level": 50
+    },
+    {
+     "name": "Boughs for the Lanterns",
+     "level": 50
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Hearthkeeper's Journal",
+     "count": 1,
+     "from": [],
+     "note": "Tamya gives it to you when you accept Words Nobody Taught. Lose it and she hands you another."
+    },
+    {
+     "name": "Giant Tree's Bough",
+     "count": 30,
+     "from": [
+      {
+       "monster": "Myewood",
+       "maps": [
+        "Lingering Regret",
+        "Decayed Tunnel III"
+       ]
+      }
+     ],
+     "note": "Only Myewoods drop it. It also sells on the Free Market."
+    }
+   ],
+   "kills": [
+    {
+     "monster": "Duskmander",
+     "count": 60,
+     "maps": [
+      "Forbidden Entrance",
+      "Perilous Descent II",
+      "Decayed Tunnel I",
+      "Perilous Descent III"
+     ]
+    },
+    {
+     "monster": "Myewood",
+     "count": 60,
+     "maps": [
+      "Lingering Regret",
+      "Decayed Tunnel III"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "text": "At level 50, find Tamya in Hanging Gardens of Rot and accept Embers in the Garden.",
+     "npc": "Tamya",
+     "map": "Hanging Gardens of Rot"
+    },
+    {
+     "text": "Defeat 60 Duskmanders. Forbidden Entrance, two maps west of the village, is the closest busy spot.",
+     "npc": "",
+     "map": "Forbidden Entrance"
+    },
+    {
+     "text": "Go back to Tamya for 12,900 EXP, 15 White Potions and 2 Return Scrolls to Forgotten Hollow.",
+     "npc": "Tamya",
+     "map": "Hanging Gardens of Rot"
+    },
+    {
+     "text": "Accept Words Nobody Taught. Tamya gives you her grandmother's Hearthkeeper's Journal.",
+     "npc": "Tamya",
+     "map": "Hanging Gardens of Rot"
+    },
+    {
+     "text": "Take the journal to Daniel the Scholar at the Precipice of Darkness for 12,900 EXP and 30 Blue Potions.",
+     "npc": "Daniel the Scholar",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "Accept Boughs for the Lanterns from Daniel.",
+     "npc": "Daniel the Scholar",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "In Lingering Regret, next door, defeat 60 Myewoods and collect 30 Giant Tree's Boughs from them.",
+     "npc": "",
+     "map": "Lingering Regret"
+    },
+    {
+     "text": "Bring the boughs to Jaime the Wandering Explorer in Decayed Tunnel III for 12,900 EXP and 3 Sap of Ancient Tree.",
+     "npc": "Jaime the Wandering Explorer",
+     "map": "Decayed Tunnel III"
+    }
+   ],
+   "rewards": {
+    "exp": 38700,
+    "mesos": 4737,
+    "fame": 0,
+    "items": [
+     {
+      "name": "White Potion",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Embers in the Garden"
+     },
+     {
+      "name": "Return Scroll to Forgotten Hollow",
+      "count": 2,
+      "choice": false,
+      "random": false,
+      "note": "Embers in the Garden"
+     },
+     {
+      "name": "Blue Potion",
+      "count": 30,
+      "choice": false,
+      "random": false,
+      "note": "Words Nobody Taught"
+     },
+     {
+      "name": "Sap of Ancient Tree",
+      "count": 3,
+      "choice": false,
+      "random": false,
+      "note": "Boughs for the Lanterns"
+     }
+    ],
+    "other": "Each quest pays 12,900 EXP and 1,579 mesos."
+   },
+   "missable": "",
+   "tips": [
+    "Duskmanders are Lv50 and weak to ice. Myewoods are Lv54 and weak to fire.",
+    "Lingering Regret has about 21 Myewoods, so you can get the kills and the boughs in one spot.",
+    "Giant Tree's Boughs sell on the Free Market. The Lonely Light's A Ward for the Door wants 30 more, so stock up if you'll do it at Lv55.",
+    "Save the Sap of Ancient Tree: Jane the Alchemist's chain asks for it.",
+    "Keep going: Jaime starts The Lantern Rite (Lv53) right after."
+   ],
+   "unknowns": [
+    "Metaroad's test-version guide says Boughs for the Lanterns gave a Greater earring scroll of your choice. NiaDB shows the Nov 18 patch swapped it for 3 Sap of Ancient Tree and added the 60 Myewoods. Tell us what you get.",
+    "Only NiaDB lists the 60 Myewood kills. maplestory-classic.com lists just the 30 boughs.",
+    "Hanging Gardens of Rot and Collision of Ice and Fire look like two names for the same map (same monsters, same portals, Tamya on both)."
+   ],
+   "conf": "medium",
+   "sources": [
+    "https://meowdb.com/msclassic/ko/quest-tracker/10621",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10622",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10623",
+    "https://meowdb.com/msclassic/es/quest-tracker/10623",
+    "https://maplestory-classic.com/quests/embers-in-the-garden",
+    "https://maplestory-classic.com/quests/words-nobody-taught",
+    "https://maplestory-classic.com/quests/boughs-for-the-lanterns",
+    "https://maplestory-classic.com/npcs/tamya",
+    "https://maplestory-classic.com/maps/hanging-gardens-of-rot",
+    "https://maplestory-classic.com/maps/collision-of-ice-and-fire",
+    "https://metaroad.gg/maplestory-classic/walkthroughs/maplestory-classic-forgotten-hollow-walkthrough"
+   ],
+   "checked": "Dec 2, 2026"
+  },
+  {
    "name": "Sabitrama's Anti-Aging Medicine",
    "slug": "sabitramas-anti-aging-medicine",
    "inGame": "",
@@ -7639,6 +8333,839 @@
     "https://meowdb.com/msclassic/item-db/464",
     "https://meowdb.com/msclassic/item-db/338"
    ]
+  },
+  {
+   "name": "The Lantern Rite",
+   "slug": "the-lantern-rite",
+   "inGame": "In game: Charms Gone Gray, The Dilapidated Tomb and The Last Lantern",
+   "summary": "Clear the old tomb for Jaime, then carry Elda's name-charm and last message back to Tamya. 46,800 EXP, 5,001 mesos, 15 Elixirs, 15 Mana Elixirs and the Hearthkeeper's Lantern for your house.",
+   "card": "Defeat 60 Rotten Mushrooms for 30 Decayed Charms, then 60 Sporewoods, then deliver Elda's message to Tamya.",
+   "cardRewards": [
+    "Elixir|x15",
+    "Mana Elixir|x15",
+    "Hearthkeeper's Lantern|Hearthkeeper's Lantern (furniture)"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 53,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Jaime the Wandering Explorer",
+    "map": "Decayed Tunnel III",
+    "town": "Forgotten Hollow",
+    "directions": "From the Forgotten Hollow village, walk west through The End of Fleeting Light to Forbidden Entrance, take the hidden portal to Perilous Descent I, then keep going through Perilous Descent II and III and Decayed Tunnel I, II and III."
+   },
+   "prereqs": [
+    "Lv53.",
+    "Finish The Hearthkeeper first: Boughs for the Lanterns ends with Jaime and opens this chain."
+   ],
+   "chain": [
+    {
+     "name": "Charms Gone Gray",
+     "level": 53
+    },
+    {
+     "name": "The Dilapidated Tomb",
+     "level": 53
+    },
+    {
+     "name": "The Last Lantern",
+     "level": 53
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Decayed Charm",
+     "count": 30,
+     "from": [
+      {
+       "monster": "Rotten Mushroom",
+       "maps": [
+        "Precipice of Darkness",
+        "Another Sanctuary",
+        "Dilapidated Tomb",
+        "Someone Else's Grave"
+       ]
+      }
+     ],
+     "note": "Only Rotten Mushrooms drop them."
+    },
+    {
+     "name": "Elda's Name-Charm",
+     "count": 1,
+     "from": [],
+     "note": "Jaime gives it to you when you accept The Dilapidated Tomb."
+    },
+    {
+     "name": "Elda's Last Message",
+     "count": 1,
+     "from": [],
+     "note": "Daniel gives it to you when you accept The Last Lantern."
+    }
+   ],
+   "kills": [
+    {
+     "monster": "Rotten Mushroom",
+     "count": 60,
+     "maps": [
+      "Precipice of Darkness",
+      "Another Sanctuary",
+      "Dilapidated Tomb"
+     ]
+    },
+    {
+     "monster": "Sporewood",
+     "count": 60,
+     "maps": [
+      "Dilapidated Tomb",
+      "Another Sanctuary"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "text": "At level 53, talk to Jaime in Decayed Tunnel III and accept Charms Gone Gray.",
+     "npc": "Jaime the Wandering Explorer",
+     "map": "Decayed Tunnel III"
+    },
+    {
+     "text": "Defeat 60 Rotten Mushrooms and collect 30 Decayed Charms from them. Precipice of Darkness and Another Sanctuary have about 15 each.",
+     "npc": "",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "Bring the charms to Jaime for 15,600 EXP and 15 Elixirs.",
+     "npc": "Jaime the Wandering Explorer",
+     "map": "Decayed Tunnel III"
+    },
+    {
+     "text": "Accept The Dilapidated Tomb. Jaime gives you Elda's Name-Charm.",
+     "npc": "Jaime the Wandering Explorer",
+     "map": "Decayed Tunnel III"
+    },
+    {
+     "text": "Defeat 60 Sporewoods. The Dilapidated Tomb has 8, and its hidden portal leads to Another Sanctuary with 7 more.",
+     "npc": "",
+     "map": "Dilapidated Tomb"
+    },
+    {
+     "text": "Take the charm to Daniel the Scholar at the Precipice of Darkness for 15,600 EXP and 15 Mana Elixirs.",
+     "npc": "Daniel the Scholar",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "Accept The Last Lantern. Daniel gives you Elda's Last Message.",
+     "npc": "Daniel the Scholar",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "Bring it to Tamya in Hanging Gardens of Rot for 15,600 EXP and the Hearthkeeper's Lantern.",
+     "npc": "Tamya",
+     "map": "Hanging Gardens of Rot"
+    }
+   ],
+   "rewards": {
+    "exp": 46800,
+    "mesos": 5001,
+    "fame": 0,
+    "items": [
+     {
+      "name": "Elixir",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Charms Gone Gray"
+     },
+     {
+      "name": "Mana Elixir",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "The Dilapidated Tomb"
+     },
+     {
+      "name": "Hearthkeeper's Lantern",
+      "count": 1,
+      "choice": false,
+      "random": false,
+      "note": "The Last Lantern: furniture for your house"
+     }
+    ],
+    "other": "Each quest pays 15,600 EXP and 1,667 mesos."
+   },
+   "missable": "",
+   "tips": [
+    "Rotten Mushrooms (Lv56) and Sporewoods (Lv59) are undead, so holy attacks hit hard. Sporewoods are weak to fire too.",
+    "Sporewoods are six levels above you at 53, so expect to miss. A party helps.",
+    "The Hearthkeeper's Lantern goes in your house. It also sells on the Free Market.",
+    "Next up: Myen's Light Fingers (Lv55) opens once you finish The Last Lantern."
+   ],
+   "unknowns": [
+    "Metaroad's test-version guide lists Lv55, 16,200 EXP per quest and a choice of a Greater Bottomwear HP scroll, a Greater Cape ACC scroll or 20 Elixirs at the end. NiaDB shows the Nov 18 patch changed that to Lv53, 15,600 EXP and the Hearthkeeper's Lantern, and maplestory-classic.com agrees.",
+    "Only NiaDB lists the 60 Rotten Mushroom kills (added Nov 18). maplestory-classic.com just says to hunt them.",
+    "The Hearthkeeper's Lantern's furniture effect, if any, isn't published."
+   ],
+   "conf": "medium",
+   "sources": [
+    "https://meowdb.com/msclassic/ko/quest-tracker/10624",
+    "https://meowdb.com/msclassic/es/quest-tracker/10624",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10625",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10626",
+    "https://maplestory-classic.com/quests/charms-gone-gray",
+    "https://maplestory-classic.com/quests/the-dilapidated-tomb",
+    "https://maplestory-classic.com/quests/the-last-lantern",
+    "https://maplestory-classic.com/items/hearthkeepers-lantern",
+    "https://maplestory-classic.com/maps/decayed-tunnel-iii",
+    "https://maplestory-classic.com/maps/dilapidated-tomb",
+    "https://maplestory-classic.com/maps/another-sanctuary",
+    "https://metaroad.gg/maplestory-classic/walkthroughs/maplestory-classic-forgotten-hollow-walkthrough"
+   ],
+   "checked": "Dec 2, 2026"
+  },
+  {
+   "name": "The Lonely Light",
+   "slug": "the-lonely-light",
+   "inGame": "In game: Rot at the Door, A Light Against the Rot, A Ward for the Door, Glowspore Ward and What Rots Below",
+   "summary": "Protect Glimmer's house beside the Rotten Mushmom's grave, then take down the Mushmom itself. 76,140 EXP, 8,107 mesos, 20 Pure Water, potions and a random Cape Chaos scroll.",
+   "card": "Clear 60 Rotten Mushrooms, bring 50 Charms of the Undead and 30 boughs, carry Myen's ward, then bring Glimmer a Rotten Mushmom Cap.",
+   "cardRewards": [
+    "Armor scroll|Cape Chaos scroll (STR, DEX, INT or LUK, random)",
+    "Pure Water|x20",
+    "Dexterity Potion|x5",
+    "Speed Potion|x5"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 55,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Glimmer",
+    "map": "Rotten House",
+    "town": "Forgotten Hollow",
+    "directions": "From the Forgotten Hollow village, walk west through The End of Fleeting Light to Forbidden Entrance, take the hidden portal to Perilous Descent I, then keep going through Perilous Descent II and III and Decayed Tunnel I. Take Decayed Tunnel I's hidden portal into Someone Else's Grave, then the hidden portal there into Rotten House."
+   },
+   "prereqs": [
+    "Lv55.",
+    "Finish Shadow of the World Tree (Welcome to the Hollow). No other Hollow chain is needed."
+   ],
+   "chain": [
+    {
+     "name": "Rot at the Door",
+     "level": 55
+    },
+    {
+     "name": "A Light Against the Rot",
+     "level": 55
+    },
+    {
+     "name": "A Ward for the Door",
+     "level": 55
+    },
+    {
+     "name": "Glowspore Ward",
+     "level": 55
+    },
+    {
+     "name": "What Rots Below",
+     "level": 55
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Charm of the Undead",
+     "count": 50,
+     "from": [
+      {
+       "monster": "Zombie Mushroom",
+       "maps": [
+        "Ant Tunnel III",
+        "Perilous Descent I",
+        "Precipice of Darkness",
+        "Someone Else's Grave"
+       ]
+      }
+     ],
+     "note": "A Victoria Island drop too. Ant Tunnel III near Sleepywood is packed with Zombie Mushrooms, and the charms sell on the Free Market."
+    },
+    {
+     "name": "Giant Tree's Bough",
+     "count": 30,
+     "from": [
+      {
+       "monster": "Myewood",
+       "maps": [
+        "Lingering Regret",
+        "Decayed Tunnel III"
+       ]
+      }
+     ],
+     "note": "Also sells on the Free Market."
+    },
+    {
+     "name": "Glowspore Ward",
+     "count": 1,
+     "from": [],
+     "note": "Myen gives it to you when you accept Glowspore Ward."
+    },
+    {
+     "name": "Rotten Mushmom Cap",
+     "count": 1,
+     "from": [
+      {
+       "monster": "Rotten Mushmom",
+       "maps": [
+        "Someone Else's Grave"
+       ]
+      }
+     ],
+     "note": "The boss drops it. It's tradeable, so you can buy one instead."
+    }
+   ],
+   "kills": [
+    {
+     "monster": "Rotten Mushroom",
+     "count": 60,
+     "maps": [
+      "Precipice of Darkness",
+      "Another Sanctuary",
+      "Dilapidated Tomb",
+      "Someone Else's Grave"
+     ]
+    },
+    {
+     "monster": "Rotten Mushmom",
+     "count": 1,
+     "maps": [
+      "Someone Else's Grave"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "text": "At level 55, go to Rotten House and accept Rot at the Door from Glimmer.",
+     "npc": "Glimmer",
+     "map": "Rotten House"
+    },
+    {
+     "text": "Defeat 60 Rotten Mushrooms. The grave next door has only 4, so Precipice of Darkness or Another Sanctuary (about 15 each) is faster.",
+     "npc": "",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "Report to Glimmer for 16,200 EXP and 10 Pure Water.",
+     "npc": "Glimmer",
+     "map": "Rotten House"
+    },
+    {
+     "text": "Accept A Light Against the Rot. Collect 50 Charms of the Undead from Zombie Mushrooms.",
+     "npc": "",
+     "map": "Ant Tunnel III"
+    },
+    {
+     "text": "Hand them to Glimmer. When she asks where they came from, answer Zombie Mushroom. You get 16,200 EXP and 5 Speed Potions.",
+     "npc": "Glimmer",
+     "map": "Rotten House"
+    },
+    {
+     "text": "Accept A Ward for the Door. Collect 30 Giant Tree's Boughs from Myewoods.",
+     "npc": "",
+     "map": "Lingering Regret"
+    },
+    {
+     "text": "Take the boughs to Myen in the village for 16,200 EXP and 5 Dexterity Potions.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    },
+    {
+     "text": "Accept Glowspore Ward from Myen and carry the ward back to Glimmer for 11,340 EXP and 10 Pure Water.",
+     "npc": "Glimmer",
+     "map": "Rotten House"
+    },
+    {
+     "text": "Accept What Rots Below. Defeat the Rotten Mushmom in Someone Else's Grave and pick up its Rotten Mushmom Cap.",
+     "npc": "",
+     "map": "Someone Else's Grave"
+    },
+    {
+     "text": "Bring the cap to Glimmer for 16,200 EXP and one random Cape Chaos scroll: STR, DEX, INT or LUK.",
+     "npc": "Glimmer",
+     "map": "Rotten House"
+    }
+   ],
+   "rewards": {
+    "exp": 76140,
+    "mesos": 8107,
+    "fame": 0,
+    "items": [
+     {
+      "name": "Pure Water",
+      "count": 20,
+      "choice": false,
+      "random": false,
+      "note": "10 from Rot at the Door, 10 from Glowspore Ward"
+     },
+     {
+      "name": "Speed Potion",
+      "count": 5,
+      "choice": false,
+      "random": false,
+      "note": "A Light Against the Rot"
+     },
+     {
+      "name": "Dexterity Potion",
+      "count": 5,
+      "choice": false,
+      "random": false,
+      "note": "A Ward for the Door"
+     },
+     {
+      "name": "Cape STR Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": "What Rots Below: you get one of the four (25% each)"
+     },
+     {
+      "name": "Cape DEX Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     },
+     {
+      "name": "Cape INT Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     },
+     {
+      "name": "Cape LUK Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     }
+    ],
+    "other": "Rot at the Door, A Light Against the Rot, A Ward for the Door and What Rots Below pay 16,200 EXP and 1,725 mesos each. Glowspore Ward pays 11,340 EXP and 1,207 mesos."
+   },
+   "missable": "",
+   "tips": [
+    "The Rotten Mushmom is a Lv60 boss with 86,400 HP that comes back about every 1 to 1.5 hours. It's weak to holy and fire and shrugs off poison. Bring a party.",
+    "Rotten Mushmom Caps are tradeable. Buying one skips the boss wait.",
+    "Charms of the Undead come from Lv24 Zombie Mushrooms. Ant Tunnel III has dozens, or buy them cheap on the Free Market.",
+    "The Hearthkeeper's Boughs for the Lanterns also wants 30 Giant Tree's Boughs, so farm both batches at once.",
+    "Roll a stat you don't use? Cape Chaos scrolls sell well on the Free Market."
+   ],
+   "unknowns": [
+    "Only NiaDB lists the 60 Rotten Mushroom kills for Rot at the Door. Its quest text points you at Someone Else's Grave; kills on other maps should count, but nobody has confirmed it.",
+    "maplestory-classic.com lists Glimmer as the turn-in for A Ward for the Door. NiaDB's quest text sends you to Myen, which we follow."
+   ],
+   "conf": "medium",
+   "sources": [
+    "https://meowdb.com/msclassic/ko/quest-tracker/10636",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10637",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10638",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10639",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10640",
+    "https://meowdb.com/msclassic/es/quest-tracker/10640",
+    "https://maplestory-classic.com/quests/rot-at-the-door",
+    "https://maplestory-classic.com/quests/a-light-against-the-rot",
+    "https://maplestory-classic.com/quests/a-ward-for-the-door",
+    "https://maplestory-classic.com/quests/glowspore-ward",
+    "https://maplestory-classic.com/quests/what-rots-below",
+    "https://maplestory-classic.com/npcs/glimmer",
+    "https://maplestory-classic.com/maps/rotten-house",
+    "https://maplestory-classic.com/maps/someone-else-s-grave",
+    "https://maplestory-classic.com/monsters/zombie-mushroom"
+   ],
+   "checked": "Dec 2, 2026"
+  },
+  {
+   "name": "Light Fingers",
+   "slug": "light-fingers",
+   "inGame": "In game: Missing Pieces, No Questions Asked and The Girl on the Rooftop",
+   "summary": "Follow Myen's stolen ward scrolls to a fence in Kerning City and the young thief who sold them. 38,880 EXP, 4,139 mesos, 10 Elixirs, 15 Mana Elixirs, 15 Meat and a random Greater shoes scroll.",
+   "card": "Follow Myen's stolen scrolls to Alston in Kerning City, find his 20 ledger pages, then meet Whitney.",
+   "cardRewards": [
+    "Mana Elixir|x15",
+    "Elixir|x10",
+    "Meat|x15",
+    "Shoes Jump Scroll: Greater|Shoes Jump or Speed Scroll (Greater, random)"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 55,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Myen",
+    "map": "Forgotten Hollow",
+    "town": "Forgotten Hollow",
+    "directions": "Myen is in the Forgotten Hollow village itself. Walk in from the Tree Tunnel north of Ellinia, or use a Return Scroll to Forgotten Hollow."
+   },
+   "prereqs": [
+    "Lv55.",
+    "Finish The Lantern Rite first: Missing Pieces opens after The Last Lantern."
+   ],
+   "chain": [
+    {
+     "name": "Missing Pieces",
+     "level": 55
+    },
+    {
+     "name": "No Questions Asked",
+     "level": 55
+    },
+    {
+     "name": "The Girl on the Rooftop",
+     "level": 55
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Alston's Ledger Page",
+     "count": 20,
+     "from": [
+      {
+       "monster": "Golden Stirge",
+       "maps": [
+        "Primeval Forest II",
+        "Forgotten Entrance I"
+       ]
+      }
+     ],
+     "note": "Alston says his runner lost the pages to Golden Stirges on these two maps."
+    }
+   ],
+   "kills": [],
+   "steps": [
+    {
+     "text": "Talk to Myen in the village and accept Missing Pieces. Someone took his ward scrolls and tongs.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    },
+    {
+     "text": "Go to Kerning City and find Alston on a hidden rooftop above the internet cafe. You get 11,340 EXP, 10 Elixirs and 15 Meat.",
+     "npc": "Alston",
+     "map": "Kerning City"
+    },
+    {
+     "text": "Accept No Questions Asked. Collect 20 Alston's Ledger Pages from Golden Stirges in Primeval Forest II and Forgotten Entrance I.",
+     "npc": "",
+     "map": "Primeval Forest II"
+    },
+    {
+     "text": "Bring the pages to Alston for 16,200 EXP and 15 Mana Elixirs.",
+     "npc": "Alston",
+     "map": "Kerning City"
+    },
+    {
+     "text": "Accept The Girl on the Rooftop. Find Whitney on the hidden rooftop above Kerning City's Hair Salon for 11,340 EXP and a random Greater shoes scroll (jump or speed).",
+     "npc": "Whitney",
+     "map": "Kerning City"
+    }
+   ],
+   "rewards": {
+    "exp": 38880,
+    "mesos": 4139,
+    "fame": 0,
+    "items": [
+     {
+      "name": "Elixir",
+      "count": 10,
+      "choice": false,
+      "random": false,
+      "note": "Missing Pieces"
+     },
+     {
+      "name": "Meat",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Missing Pieces"
+     },
+     {
+      "name": "Mana Elixir",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "No Questions Asked"
+     },
+     {
+      "name": "Shoes Jump Scroll: Greater",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": "The Girl on the Rooftop: you get this or the speed scroll (50% each)"
+     },
+     {
+      "name": "Shoes Speed Scroll: Greater",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     }
+    ],
+    "other": "Missing Pieces and The Girl on the Rooftop pay 11,340 EXP and 1,207 mesos each. No Questions Asked pays 16,200 EXP and 1,725 mesos."
+   },
+   "missable": "",
+   "tips": [
+    "Golden Stirges (Lv42) are spread thin: about 6 each on Primeval Forest II and Forgotten Entrance I.",
+    "Return Scrolls to Kerning City and to Forgotten Hollow save a lot of walking here.",
+    "Keep going with Whitney: A Thief's Choice (Lv55) starts right after."
+   ],
+   "unknowns": [
+    "The ledger page drop rate isn't published.",
+    "The rooftop spots for Alston and Whitney come from the quest text. Neither source shows the jumps up."
+   ],
+   "conf": "high",
+   "sources": [
+    "https://meowdb.com/msclassic/es/quest-tracker/10627",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10628",
+    "https://meowdb.com/msclassic/quest-tracker/10628",
+    "https://meowdb.com/msclassic/quest-tracker/10629",
+    "https://maplestory-classic.com/quests/missing-pieces",
+    "https://maplestory-classic.com/quests/no-questions-asked",
+    "https://maplestory-classic.com/quests/the-girl-on-the-rooftop",
+    "https://maplestory-classic.com/npcs/myen"
+   ],
+   "checked": "Dec 2, 2026"
+  },
+  {
+   "name": "A Thief's Choice",
+   "slug": "a-thiefs-choice",
+   "inGame": "In game: Medicine Money, Buying Time, Word from the Hideout, A Rival's Gambit, Two Thieves, One Plan and An Uneasy Truce",
+   "summary": "Help Whitney's sick partner, then talk the Dark Lord out of raiding the Hollow. Six quests for 82,620 EXP, 8,796 mesos, food and potions, and a random Chaos attack scroll for one-handed swords, axes, blunt weapons or daggers.",
+   "card": "Run between Whitney, Daniel, the Dark Lord and Alston, bring 25 Untainted Mushroom Caps, defeat 60 Raffles, then return Myen's scrolls.",
+   "cardRewards": [
+    "Weapon scroll|Chaos attack scroll (1H sword, 1H axe, 1H BW or dagger, random)",
+    "Lemon|x15",
+    "Salad|x15",
+    "Meat|x15",
+    "Blue Potion|x15"
+   ],
+   "status": "live",
+   "opens": "",
+   "level": 55,
+   "jobs": "All jobs",
+   "start": {
+    "npc": "Whitney",
+    "map": "Kerning City",
+    "town": "Kerning City",
+    "directions": "Whitney hides on a rooftop above the Hair Salon in Kerning City. You meet her at the end of Light Fingers."
+   },
+   "prereqs": [
+    "Lv55.",
+    "Finish Light Fingers first: Medicine Money follows The Girl on the Rooftop."
+   ],
+   "chain": [
+    {
+     "name": "Medicine Money",
+     "level": 55
+    },
+    {
+     "name": "Buying Time",
+     "level": 55
+    },
+    {
+     "name": "Word from the Hideout",
+     "level": 55
+    },
+    {
+     "name": "A Rival's Gambit",
+     "level": 55
+    },
+    {
+     "name": "Two Thieves, One Plan",
+     "level": 55
+    },
+    {
+     "name": "An Uneasy Truce",
+     "level": 55
+    }
+   ],
+   "repeatable": false,
+   "collect": [
+    {
+     "name": "Untainted Mushroom Cap",
+     "count": 25,
+     "from": [
+      {
+       "monster": "Rotten Mushroom",
+       "maps": [
+        "Precipice of Darkness"
+       ]
+      }
+     ],
+     "note": "Daniel says to take them from the Rotten Mushrooms on his map."
+    },
+    {
+     "name": "Myen's Ward Scrolls",
+     "count": 1,
+     "from": [],
+     "note": "Whitney gives them back to you in An Uneasy Truce."
+    }
+   ],
+   "kills": [
+    {
+     "monster": "Raffle",
+     "count": 60,
+     "maps": [
+      "Forgotten Entrance II",
+      "Forgotten Entrance III"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "text": "Accept Medicine Money from Whitney. Her partner Perry is sick with the rot.",
+     "npc": "Whitney",
+     "map": "Kerning City"
+    },
+    {
+     "text": "Talk to Daniel the Scholar at the Precipice of Darkness for 11,340 EXP and 15 Meat.",
+     "npc": "Daniel the Scholar",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "Accept Buying Time. Collect 25 Untainted Mushroom Caps from the Rotten Mushrooms on the same map.",
+     "npc": "",
+     "map": "Precipice of Darkness"
+    },
+    {
+     "text": "Bring the caps to Whitney in Kerning City for 16,200 EXP and 15 Lemons.",
+     "npc": "Whitney",
+     "map": "Kerning City"
+    },
+    {
+     "text": "Accept Word from the Hideout. Go to the Thieves' Hideout and talk to the Dark Lord for 11,340 EXP and 15 Blue Potions.",
+     "npc": "Dark Lord",
+     "map": "Thieves' Hideout"
+    },
+    {
+     "text": "Accept A Rival's Gambit and carry the Dark Lord's offer to Alston on his rooftop for 11,340 EXP and 15 Salads.",
+     "npc": "Alston",
+     "map": "Kerning City"
+    },
+    {
+     "text": "Accept Two Thieves, One Plan. Defeat 60 Raffles in Forgotten Entrance II and III.",
+     "npc": "",
+     "map": "Forgotten Entrance II"
+    },
+    {
+     "text": "Talk to Whitney for 16,200 EXP and 3 Dexterity Potions.",
+     "npc": "Whitney",
+     "map": "Kerning City"
+    },
+    {
+     "text": "Accept An Uneasy Truce. Whitney hands you Myen's Ward Scrolls. Take them to Myen in the Forgotten Hollow village for 16,200 EXP and a random Chaos attack scroll.",
+     "npc": "Myen",
+     "map": "Forgotten Hollow"
+    }
+   ],
+   "rewards": {
+    "exp": 82620,
+    "mesos": 8796,
+    "fame": 0,
+    "items": [
+     {
+      "name": "Meat",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Medicine Money"
+     },
+     {
+      "name": "Lemon",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Buying Time"
+     },
+     {
+      "name": "Blue Potion",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "Word from the Hideout"
+     },
+     {
+      "name": "Salad",
+      "count": 15,
+      "choice": false,
+      "random": false,
+      "note": "A Rival's Gambit"
+     },
+     {
+      "name": "Dexterity Potion",
+      "count": 3,
+      "choice": false,
+      "random": false,
+      "note": "Two Thieves, One Plan"
+     },
+     {
+      "name": "One-Handed Sword Attack Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": "An Uneasy Truce: you get one of the four (25% each)"
+     },
+     {
+      "name": "One-Handed Axe Attack Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     },
+     {
+      "name": "One-Handed Blunt Weapon Attack Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     },
+     {
+      "name": "Dagger Attack Scroll: Chaos",
+      "count": 1,
+      "choice": false,
+      "random": true,
+      "note": ""
+     }
+    ],
+    "other": "Medicine Money, Word from the Hideout and A Rival's Gambit pay 11,340 EXP and 1,207 mesos each. Buying Time, Two Thieves, One Plan and An Uneasy Truce pay 16,200 EXP and 1,725 mesos each."
+   },
+   "missable": "",
+   "tips": [
+    "Three of the six quests are just conversations, so this is quick EXP at Lv55.",
+    "The last scroll only fits one-handed swords, axes, blunt weapons or daggers. Can't use yours? Chaos attack scrolls sell for a lot on the Free Market.",
+    "Rotten Mushrooms are undead, so holy works well. Raffles are Lv40 and weak to fire.",
+    "Return Scrolls to Kerning City and to Forgotten Hollow make the back and forth much faster."
+   ],
+   "unknowns": [
+    "Only NiaDB lists the 60 Raffle kills. maplestory-classic.com just says to hunt Raffles.",
+    "The Untainted Mushroom Cap drop rate isn't published, and only NiaDB's quest text names Rotten Mushrooms as the source.",
+    "maplestory-classic.com lists every quest here as turned in to the NPC who gives it. We follow NiaDB's quest text, which sends you between Whitney, Daniel, the Dark Lord, Alston and Myen."
+   ],
+   "conf": "medium",
+   "sources": [
+    "https://meowdb.com/msclassic/es/quest-tracker/10630",
+    "https://meowdb.com/msclassic/quest-tracker/10631",
+    "https://meowdb.com/msclassic/quest-tracker/10632",
+    "https://meowdb.com/msclassic/quest-tracker/10633",
+    "https://meowdb.com/msclassic/quest-tracker/10634",
+    "https://meowdb.com/msclassic/quest-tracker/10635",
+    "https://maplestory-classic.com/quests/medicine-money",
+    "https://maplestory-classic.com/quests/buying-time",
+    "https://maplestory-classic.com/quests/word-from-the-hideout",
+    "https://maplestory-classic.com/quests/a-rival-s-gambit",
+    "https://maplestory-classic.com/quests/two-thieves-one-plan",
+    "https://maplestory-classic.com/quests/an-uneasy-truce",
+    "https://maplestory-classic.com/items/untainted-mushroom-cap"
+   ],
+   "checked": "Dec 2, 2026"
   },
   {
    "name": "John's Present",

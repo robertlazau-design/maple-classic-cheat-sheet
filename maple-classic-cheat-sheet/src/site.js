@@ -7,7 +7,7 @@
   // ---- Custom events for Vercel Web Analytics (Pro): two properties at most, never anything the visitor typed.
   function ev(name, data) { try { if (window.va) window.va("event", { name: name, data: data }); } catch (e) {} }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buymeacoffee.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="buymeacoffee.com"], a[href^="/go/coffee/"]');
     if (a) ev("Coffee Click", { page: location.pathname, spot: a.closest(".tipjar") ? "tipjar" : a.closest("footer") ? "footer" : a.closest("header, nav") ? "header" : "page" });
   }, true);
 
@@ -27,6 +27,29 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { prompt("Copy this link:", text); });
     else prompt("Copy this link:", text);
   }
+
+  // ---- Old /tools/ links: /tools/ now redirects to /leveling/ (EXP calculator), and the scroll simulator moved to Classic rules
+  if (location.pathname === "/leveling/" && location.hash === "#scrolls") location.replace("/classic-rules/#scrolls");
+
+  // ---- Pop out: open this page in a narrow window that sits beside the game (wide screens with a mouse only)
+  var popped = /[?&]pop=1\b/.test(location.search) || window.name === "mcg-pop";
+  if (popped) {
+    document.documentElement.classList.add("pop");
+    var popBar = document.createElement("div");
+    popBar.className = "pop-bar";
+    popBar.innerHTML = '<span>🍁 Maple Classic Guide</span><a href="' + location.pathname + '" target="_blank" rel="noopener">Open the full page ↗</a>';
+    document.body.insertBefore(popBar, document.body.firstChild);
+  }
+  document.querySelectorAll("[data-pop-row]").forEach(function (row) {
+    if (popped || !matchMedia("(min-width: 900px) and (pointer: fine)").matches) return;
+    row.hidden = false;
+    row.querySelector("[data-pop]").addEventListener("click", function () {
+      var h = Math.min(980, (screen.availHeight || 900) - 40);
+      var w = window.open(location.pathname + "?pop=1" + location.hash, "mcg-pop", "popup=yes,width=460,height=" + h);
+      if (w) { try { w.focus(); } catch (e) {} toast("Popped out. Drag it next to the game."); }
+      else toast("Your browser blocked the window. Allow pop-ups for this site, then try again.");
+    });
+  });
 
   // ---- Copy-link buttons on section headings and secret cards
   document.querySelectorAll("main h2[id], main article[id]").forEach(function (el) {
@@ -313,7 +336,7 @@
     });
   }
 
-  // ---- EXP calculator (/tools/)
+  // ---- EXP calculator (/leveling/#exp)
   var xc = document.getElementById("expcalc");
   if (xc) {
     var T = JSON.parse(document.getElementById("exp-data").textContent).toNext;
@@ -374,7 +397,7 @@
     setInterval(tick, 30000); tick(); calc();
   }
 
-  // ---- Scroll simulator (/tools/)
+  // ---- Scroll simulator (/classic-rules/#scrolls)
   var ss = document.getElementById("scrollsim");
   if (ss) {
     var G = { lesser: { p: 1, n: "Lesser" }, inter: { p: 0.6, n: "Intermediate" }, greater: { p: 0.1, n: "Greater" }, chaos: { p: 0.1, n: "Chaos", boom: 0.5 } };
@@ -423,7 +446,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) setMore(false); });
   }
 
-  // ---- Event countdowns (/news/) and the home launch banner
+  // ---- Event countdowns (/events/) and the home launch banner
   var nowT = Date.now();
   document.querySelectorAll("[data-at]").forEach(function (el) {
     var at = Date.parse(el.dataset.at), card = el.closest(".evt"), badge = card && card.querySelector(".evt-live");
@@ -810,7 +833,7 @@
     h += '<div class="box"><h3>⏭️ Next up</h3><p>' + esc(next) + "</p></div>";
     h += '<a class="btn btn-primary full" href="/jobs/' + state.job + '/">Full ' + esc(job.name) + " build →</a>";
     h += '<button type="button" class="btn btn-ghost full share-run">🔗 Share my run</button>';
-    if (lv < 100) h += '<a class="btn btn-ghost full" href="/tools/?lv=' + lv + '#exp">⏱ How long until level ' + (lv + 1) + '?</a>';
+    if (lv < 100) h += '<a class="btn btn-ghost full" href="/leveling/?lv=' + lv + '#exp">⏱ How long until level ' + (lv + 1) + '?</a>';
     out.innerHTML = h;
   }
   document.querySelector(".classes").addEventListener("click", function (e) {

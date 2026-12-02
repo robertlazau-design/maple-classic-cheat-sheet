@@ -3,7 +3,7 @@
  "weekISO": "2026-12-01",
  "source": "NiaDB Price Check",
  "sourceUrl": "https://meowdb.com/msclassic/price-check",
- "note": "Drop rates aren't public, so these picks show where the money is this week, not a promise of mesos per hour.",
+ "note": "Drop rates aren't public, so these picks show where the money is right now, not a promise of mesos per hour.",
  "sites": [
   [
    "NiaDB",
@@ -50,14 +50,6 @@
    90,
    "usual price on Dec 1 (NiaDB)"
   ],
-  "Mithril Ore": [
-   75,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Sapphire Ore": [
-   120,
-   "usual price on Dec 1 (NiaDB)"
-  ],
   "Black Crystal Ore": [
    3300,
    "usual price on Dec 1 (NiaDB)"
@@ -82,120 +74,8 @@
    9999,
    "usual price on Dec 1 (NiaDB)"
   ],
-  "Fairy Wing": [
-   59999,
-   "usual price on Dec 1 (NiaDB); about 71,500 over the last 14 days"
-  ],
-  "Piece of Ice": [
-   59000,
-   "usual price on Dec 1 (NiaDB); about 40,000 over the last 14 days"
-  ],
-  "Moon Rock": [
-   19000,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Amethyst Ore": [
-   250,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Aquamarine Ore": [
-   78,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Opal Ore": [
-   160,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Gold Ore": [
-   65,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Emerald Ore": [
-   80,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Silver Ore": [
-   80,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Bronze Ore": [
-   50,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Orihalcon Ore": [
-   99,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Topaz Ore": [
-   80,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Adamantium Ore": [
-   60,
-   "usual price on Dec 1 (NiaDB)"
-  ],
   "Fragment of Magic": [
    165,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Iron Hog's Metal Hoof": [
-   50,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Lorang Claw": [
-   42,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Cursed Doll": [
-   52,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Animal Fur Bundle": [
-   50,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Curse Eye Tail": [
-   38,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Blue Mushroom Cap": [
-   30,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Ligator Skin": [
-   35,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Stirge Wing": [
-   25,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Jr. Necki Skin": [
-   29,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Pig's Ribbon": [
-   45,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Firewood": [
-   23,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Tree Branch": [
-   40,
-   "usual price on Dec 1 (NiaDB); about 33 over the last 14 days"
-  ],
-  "Green Mushroom Cap": [
-   20,
-   "usual price on Dec 1 (NiaDB)"
-  ],
-  "Orange Mushroom Cap": [
-   88,
-   "usual price on Dec 1 (NiaDB); a one-day spike, about 30 over the last 14 days"
-  ],
-  "Squishy Liquid": [
-   13,
    "usual price on Dec 1 (NiaDB)"
   ],
   "Rotten Mushmom Cap": [
@@ -270,8 +150,8 @@
   "Check what things actually sold for, not what people ask in megaphones. Asking prices run high.",
   "Look at two sites before you sell anything rare. If they disagree, the lower number is closer to what you'll get.",
   "Keep ores, leather and screws. Players pay far more than NPCs do.",
-  "Got a Piece of Ice, Fairy Wing or Moon Rock? Those are the priciest crafting materials on this page (about 59,000, 60,000 and 19,000 mesos today; Piece of Ice was nearer 40,000 over the last 14 days). Sell them to players, never to an NPC.",
-  "Most ores kept sliding: Garnet Ore is about 76 now (121 on Nov 12) and Mithril about 75 (125). Black Crystal Ore went the other way, up to about 3,300. Sell common ores as you go instead of waiting for a bounce.",
+  "Got a Piece of Ice, Fairy Wing or Moon Rock? They're some of the priciest crafting materials around. Sell them to players, never to an NPC, and check the live price first.",
+  "Common ores kept sliding: Garnet Ore is about 76 now (121 on Nov 12). Black Crystal Ore went the other way, up to about 3,300. Sell common ores as you go instead of waiting for a bounce.",
   "Rotten Mushmom Caps are dropping fast: about 9,000 today, after a 14-day usual near 30,000. If you won't use one, sell it soon.",
   "Price Check doesn't say which world a sale came from. Zenith opened on Nov 18 with an empty market, so check what's selling on your own world before you price.",
   "Undercut by a little, not a lot. A few mesos under the cheapest shop is enough to sell fast."

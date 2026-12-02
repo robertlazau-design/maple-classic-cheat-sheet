@@ -849,3 +849,14 @@ abbr[title]:focus-visible,.chip[title]:focus-visible{outline:2px solid var(--map
 .wn-foot a:not(.btn){font-weight:800;font-size:14px;color:var(--maple-deep)}
 @media (max-width:760px){.wn{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-height:55vh;transition:opacity .25s,translate .25s,bottom .25s}.tb-hidden .wn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.wn{transition:none}}
+
+/* Pop out: a narrow window that sits beside the game (wide screens only; site.js adds .pop on <html>) */
+.pop-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0;font-size:13.5px}
+.pop .site-h,.pop .site-f,.pop .tabbar,.pop .leaves,.pop .side,.pop .crumbs,.pop .tipjar,.pop .fb,.pop .linkbtn{display:none!important}
+.pop body{padding:0}
+.pop .frame{max-width:none;border-radius:0;box-shadow:none}
+.pop .wrap{padding:0 14px}
+.pop main{padding-top:10px}
+.pop-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;font:700 12.5px var(--font);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.pop-bar a{color:var(--muted);text-decoration:none}
+.pop .wn{display:none!important}

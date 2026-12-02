@@ -8,7 +8,7 @@ Read this first, then `notes/game-facts.md` before you write any game content.
   - Founder's Access opened Oct 6, 2026. Grand Launch is Oct 21, 2026 at 11 AM PDT.
 - **Owner:** Robert Lazau (Golden Boy Productions), robertlazau@gmail.com. Never use any other address for him.
 - **Funding:** no ads, ever. It runs on donations through Buy Me a Coffee (`COFFEE` in build.py).
-- **Audience:** players with the guide open on their phone while they play. Mobile comes first.
+- **Audience:** players with the guide open while they play. About 3 in 4 visitors are on a computer, most likely next to the game (Vercel, Dec 2, 2026); the rest are on phones. Every page must still work well on a phone, and walkthroughs and the leveling route have a "Pop out" button for a narrow side window (`POP_BTN`).
 
 ## Voice: fun, clear, easy to read
 
@@ -53,19 +53,23 @@ Robert's standing ask is "fun, clear, and easy to understand and read."
 - `jobs.json`, `leveling.json`, `secrets.json` (the Rules page is `SEC["mechanics"]`), `crafting.json`, `tiers.json`, `exp.json`, `images.json` (mob, NPC and map IDs), `updates.json` (the What's new changelog).
 - `directions.json`: map-by-map walks from the nearest town, checked with NiaMeowDB's Pathfinder (`?from=<id>&to=<id>`, 9-digit Classic map IDs). `maps` is keyed by the exact map name used in route text; `alias` maps other spellings; `bosses` maps a boss id to its map. `go_html()` renders one walk and `route_go()` finds map names inside leveling, secrets and farm text. No working route yet for Florina Beach.
 - `questguides.json`: one step-by-step walkthrough per quest card (matched by `name`; `quests` keeps guides.json order). `build_quest_pages()` writes `/quests/<slug>/`, and `build_quests()` takes the card's task, rewards, EXP, mesos and note from here, so fix quest facts in this file, not in `guides.json` → `quests`. Its `icons` merge into the icon lookup. Classic NPC and mob IDs differ from GMS: only use maplestory.io IDs checked by exact name (`start.npcId` overrides the card's NPC sprite).
-- `prices.json`: the /prices/ page. `prices` holds NiaMeowDB "usual price, last 24 hours" quotes (individual prices with credit are OK under their reuse terms; never copy their data files). `picks` are this week's money farms, `popular` the chips, `sites` the live-price links.
+- `prices.json`: the /prices/ page. `prices` holds NiaMeowDB "usual price, last 24 hours" quotes (individual prices with credit are OK under their reuse terms; never copy their data files), and only for the items the four `picks` drop plus the `popular` chips (cut from 44 to 14 on Dec 2: the page had about 120 visitors in its first 7 weeks). `picks` are the current money farms, `popular` the chips, `sites` the live-price links. Everything else gets its live price through the search box.
 
 **Pages**
 
 | Pages | Built by |
 |---|---|
 | `/` | `build_home`: hero, News bar, deadline bar, "Your run" picker, tiles |
-| `/news/`, `/events/`, `/leveling/` (with `#endgame` and `#hit`) | their own builders |
+| `/events/`: events, the 30-second version, roadmap (`#events`, `#e-<event>`), deadlines, patch notes (`#patches`, `#p<date>`), rule changes and FAQ. The old News page was folded in on Dec 2 (`news_parts()` renders `guides.json` → `news`), and `/news/` redirects here in `vercel.json` | `build_events` |
+| `/leveling/` (with `#endgame`, `#hit` and the EXP calculator at `#exp`) | `build_leveling` |
 | `/jobs/` + 10 job pages, `/tier-list/`, `/bosses/`, `/party-quest/` | their own builders |
 | `/quests/`, `/citizenship/`, `/money-making/`, `/free-market/` | their own builders |
-| `/quests/<slug>/` (37 walkthroughs, ticks saved in `mccs-steps`; finishing every step marks the quest done in `mccs-quests`) | `build_quest_pages` |
-| `/crafting/`, `/tools/`, `/job-advancement/`, `/secrets/`, `/classic-rules/` | their own builders |
+| `/quests/<slug>/` (45 walkthroughs; an entry's own `checked` date overrides the file's on its stamp; ticks saved in `mccs-steps`; finishing every step marks the quest done in `mccs-quests`) | `build_quest_pages` |
+| `/crafting/`, `/job-advancement/`, `/secrets/`, `/classic-rules/` (the scroll simulator sits at `#scrolls`, under the scroll topic) | their own builders |
 | `/updates/`, `/about/`, `/privacy/` | their own builders |
+| `/go/coffee/`: noindex pass-through page; every coffee button goes here so Web Analytics counts the tap as a pageview, then it forwards to Buy Me a Coffee | `build_go` |
+
+The Tools page was split up on Dec 2 (`exp_calc_html()`, `scroll_sim_html()`), and `/tools/` redirects to `/leveling/` (site.js sends `#scrolls` on to `/classic-rules/#scrolls`). The tip jar text comes from `TIP_ASK` at the top of build.py: name the next thing players are waiting for after each patch; past its `until` date it falls back to `TIP_PLAIN`.
 
 **Adding a page:** write a builder and call it in `main()`. Add it to:
 
@@ -87,7 +91,8 @@ Bump `CHECKED` and `CHECKED_ISO` at the top of build.py when data is re-verified
 ## Analytics, events and Speed Insights
 
 - `page()` in build.py loads Vercel Web Analytics (`/_vercel/insights/script.js`, with the `window.va` queue snippet) and Speed Insights (`/_vercel/speed-insights/script.js`, `data-sample-rate="0.5"`). The free Speed Insights allowance is 10,000 events per 30 days for the whole team and pauses collection on every site when it runs out, so keep Maple sampled.
-- Custom events (Vercel Pro) from `ev()` in src/site.js: `Coffee Click` (page + spot: tipjar, header, footer or page), `Page Vote` (page + up/down from "Was this page right?") and `Fix Sent` (page). Two properties at most, and never anything the visitor typed.
+- Custom events (Vercel Pro) from `ev()` in src/site.js: `Coffee Click` (page + spot: tipjar, header, footer or page), `Page Vote` (page + up/down from "Was this page right?") and `Fix Sent` (page). Two properties at most, and never anything the visitor typed. **The team is on the free plan, so these are most likely not recorded at all** (0 since launch, Dec 2 check). Coffee taps are counted instead as pageviews of `/go/coffee/` (Web Analytics → Pages).
+- Fix reports: the feedback form posts to Web3Forms only when the `WEB3FORMS_KEY` environment variable is set in Vercel (Robert adds it himself; never handle the key). Without it the form opens the visitor's email app, which on most computers does nothing.
 - The Privacy page's Analytics paragraph describes these. Update it if you add more.
 
 ## Search and tap-to-explain
@@ -217,17 +222,19 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
   - iggm and Reddit are often unreachable.
 - **Closed-test numbers (COT1/COT2) are often stale.** Release changed a lot on Oct 6, and patches followed on Oct 8 and Oct 15. Check the date on every source.
 - **Event rewards aren't in client exports** because they're paid by scripts. Only Nexon's notes or players can confirm them.
+- **NiaDB's English quest pages are often stale** (pre-Nov 18 test data, and some quest IDs were reused). The Korean `/ko/quest-tracker/<id>` pages carry the live data and a Nov 18 change list (Dec 2 finding).
 - **Use subagents for deep research.** Have them write markdown files with [official], [multi], [single] and [anecdote] tags plus a URL for each fact, and flag contradictions explicitly. That workflow produced `notes/game-facts.md`.
 
 ## Recurring jobs
 
-- **Every week (Fri):** refresh `prices.json`: re-check each quoted price on NiaDB Price Check, update `week`/`weekISO` and every note date, re-pick the four `picks` from what sells best, and fix any tip that quotes a number. Do not scrape MesoWatch or Henesys.gg: their terms forbid it. Permission emails went to MeowDB and MesoWatch on Oct 23; if either says yes, switch to their feed.
+- **Twice a month (the 1st and 15th; cut from weekly on Dec 2):** refresh `prices.json`: re-pick the four `picks` from what sells best, keep `prices` to the items those picks drop plus the `popular` chips, re-check each of those on NiaDB Price Check, update `week`/`weekISO` and every note date, and fix any tip that quotes a number. The "Maple price refresh (1st and 15th)" scheduled task reminds Robert. Do not scrape MesoWatch or Henesys.gg: their terms forbid it. Permission emails went to MeowDB and MesoWatch on Oct 23; if either says yes, switch to their feed.
   - Since late November, Price Check shows "usual price, last 24 hours" and "last 14 days". It no longer prints a 7-day number, so notes quote the 14-day one.
   - NiaDB's reuse policy (meowdb.com/reuse, Nov 9) asks for credit as "NiaDB" and says bots crawling the site or its API need permission. Look items up one at a time in the Price Check page; don't script calls to its API.
   - NiaDB's "Free Market Today" page (most searched, most sold) is the best guide for re-picking the farms.
 
 - **After every patch or maintenance:**
-  - Add the patch to `guides.json` → `news.patches` (oldest first; the page reverses it).
+  - Add the patch to `guides.json` → `news.patches` (oldest first; /events/#patches reverses it).
+  - Point `TIP_ASK` in build.py at the next thing players are waiting for.
   - Fix the affected pages.
   - Add an `updates.json` entry.
   - Bump `CHECKED`.
@@ -236,7 +243,9 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 - **Nov 18:** done Dec 1. v2.0.0 (Forgotten Hollow, Zenith) and v2.1.0 (Nov 24) are in `news.patches`; the research with sources is in `notes/research-2026-12-01.md`.
 - **Nov 30:** done Dec 1. The Founder's banner is gone; The New Journey Begins leads the deadline bar.
 - **Dec 8, Dec 9, Dec 16:** Thanksgiving, Moon Bunny and The New Journey Begins end. Move their cards to `events.past` and swap the `main` deadline.
-- **Dec 9:** guilds, the Forgotten Hollow PQ and Happyville. Add a guild guide and a Hollow PQ guide, and re-check the Echoes of the Abyss and A Fragile Sanctuary quest guides (Metaroad says those chains change that day).
+- **Dec 9:** guilds, the Forgotten Hollow PQ and Happyville. Add a guild guide and a Hollow PQ guide, and re-check the Echoes of the Abyss and A Fragile Sanctuary quest guides (Metaroad says those chains change that day). A one-time scheduled task ("Maple Dec 9 guides: guilds + Hollow PQ", Dec 9 at 2:40 PM PT) researches this and opens the PR.
+- **Promo jobs paused Dec 2:** the daily Instagram post drafts and the YouTube help replies. 49 linked replies brought 0 visits from youtube.com, and Instagram sent 13 visitors in 7 weeks. Robert checks one posted reply in a signed-out window first: YouTube often hides comments with links. Both jobs still point at `/tools/` and `/news/` in their prompts; fix those links if they're turned back on.
+- **Still open:** The Road Home walkthrough looks stale: maplestory-classic.com shows different EXP and a new third quest, A Step Toward Home (details in `notes/research-2026-12-02-hollow-quests.md`, "Flags for existing site content"). Check NiaDB's Korean (`/ko/`) quest pages before changing it: the English ones are often the pre-Nov 18 test data.
 - **Still open:** NiaDB lists lower citizenship thresholds for grades 4-10 (4,000 to 8,500) on an undated page. Confirm before changing the citizenship table.
 
 ## Open ideas backlog
