@@ -573,7 +573,7 @@ def build_adv():
 
 def spoil(inner, s):
     if "Forgotten Hollow" in (s.get("name", "") + s.get("region", "") + s.get("howToGet", "")):
-        return f'<details class="spoiler"><summary>Spoiler: new content (opens Nov 18). Tap to show</summary>{inner}</details>'
+        return f'<details class="spoiler"><summary>Spoiler: Forgotten Hollow (new Nov 18). Tap to show</summary>{inner}</details>'
     return inner
 
 SECRET_GROUPS = {"jump quest": "Jump quests", "boss map": "Boss maps", "hidden hunting ground": "Hunting spots", "deep dungeon": "Hunting spots",
