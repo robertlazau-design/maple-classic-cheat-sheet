@@ -397,16 +397,21 @@ def route_li(r):
     mm = next((v for k, v in IMG["routeMaps"].items() if k in r["map"]), None)
     pics = f'<div class="pics">{map_img(mm, tidy(r["map"]).split(" / ")[0].split(" (")[0]) if mm else ""}<div class="sprites">{sprites}</div></div>' if (sprites or mm) else ""
     go = route_go(r["map"])
+    # "Too crowded?" backups: [map, why] pairs from leveling.json. Channel-hopping comes first; these are for when every channel is full.
+    alts = r.get("crowded") or []
+    crowd = (f'<span class="crowd"><b>Too crowded?</b> Change channel first. Still packed? Try '
+             + "; or ".join(f'<b>{e(m)}</b> ({e(tidy(w))})' for m, w in alts) + ".</span>") if alts else ""
     return f'''<li class="{cls}" id="lv-{r["from"]}-{r["to"]}" data-from="{r["from"]}" data-to="{r["to"]}"{" data-all" if "all" in (r.get("bestFor") or []) else ""} data-best="{e("|".join(r.get("bestFor") or []))}"><span class="lv">Lv {lv}{xp}</span>{pics}
 <span class="map">{e(tidy(r["map"]))} {conf(r.get("confidence"))}</span>
 <span class="sub">{e(r.get("region",""))} · {e(r.get("monsters",""))} (lv {e(r.get("monsterLevel",""))}){" · " + e(best) if best else ""}</span>
-<span class="tip">{e(tidy(r.get("tip","")))}</span>{go}</li>'''
+<span class="tip">{e(tidy(r.get("tip","")))}</span>{crowd}{go}</li>'''
 
 def build_home():
     route = sorted([r for r in LEV["route"]], key=lambda r: ("Nov 18" in r["map"], r["from"], r["to"]))
     fdata = {"route": [{"from": r["from"], "to": r["to"], "map": tidy(r["map"]), "monsters": r.get("monsters", ""), "monsterLevel": r.get("monsterLevel", ""), "confidence": r.get("confidence", "medium"),
                         "region": r.get("region", "").replace("Victoria Island - ", ""), "mm": next((v for k, v in IMG["routeMaps"].items() if k in r["map"]), None),
                         "opens": "2026-11-18T16:00:00Z" if "Nov 18" in r["map"] else None,
+                        "alt": (r.get("crowded") or [[None]])[0][0],  # first "Too crowded?" backup, shown on the home finder card
                         "best": r.get("bestFor") or [], "who": and_list([BEST_NAMES.get(t, t) for t in r.get("bestFor") or [] if t != "all"] or ["everyone"]),
                         "sprites": [IMG["mobs"][m] for m in mobs_in(r.get("monsters", ""), 2)]} for r in route],
              "gloss": {k: GLOSSARY[k] for k in ("AP", "SP", "STR", "DEX", "INT", "LUK", "HP", "MP")},

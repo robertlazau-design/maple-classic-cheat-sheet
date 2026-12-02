@@ -823,7 +823,7 @@
     h += '<div class="box grind"><h3>🗺️ Grind here rn</h3>' + (spots.length ? spots.map(function (r) {
       var mm = r.mm ? '<img class="spot-mm" src="' + D.api + "/map/" + r.mm + '/minimap" alt="Minimap: ' + esc(r.map) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "";
       return '<div class="spot"><div class="spr">' + r.sprites.map(sprite).join("") + '</div><div>' + fitTag(r) + '<b>' + esc(r.map) + '</b><span>' + (r.region ? esc(r.region) + " · " : "") + esc(r.monsters) +
-        '</span><span>Monsters are lv ' + esc(String(r.monsterLevel).replace("-", "–")) + "</span>" + mm + '<a href="/leveling/#lv-' + r.from + "-" + r.to + '">How to get there →</a></div></div>';
+        '</span><span>Monsters are lv ' + esc(String(r.monsterLevel).replace("-", "–")) + "</span>" + (r.alt ? "<span>Too crowded? Try " + esc(r.alt) + "</span>" : "") + mm + '<a href="/leveling/#lv-' + r.from + "-" + r.to + '">How to get there →</a></div></div>';
     }).join("") : "<p>No set spot at this level yet. Grind wherever you kill fastest.</p>") + soon.map(function (r) {
       return '<p class="soon">🔒 Opens ' + new Date(r.opens).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + ': <a href="/leveling/#lv-' + r.from + "-" + r.to + '">' + esc(r.map.split(" (")[0]) + "</a> (lv " + r.from + "–" + r.to + ")</p>";
     }).join("") + "</div>";
