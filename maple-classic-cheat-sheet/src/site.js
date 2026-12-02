@@ -182,7 +182,8 @@
     "1st": ["first"], first: ["1st"], "2nd": ["second"], second: ["2nd"], "3rd": ["third"], third: ["3rd"], "4th": ["fourth"],
     money: ["mesos", "meso"], meso: ["mesos"], cash: ["nx"], nx: ["cash shop"], train: ["grind", "leveling"], grind: ["train", "leveling"], leveling: ["grind", "train"], xp: ["exp"],
     boat: ["maple island"], pq: ["party quest"], jq: ["jump quest"], hpq: ["moon bunny"], home: ["housing", "house"], house: ["housing"], shop: ["store", "free market"],
-    fm: ["free market"], jobup: ["advancement"], advance: ["advancement"], founders: ["founder"], noob: ["beginner", "new player"], newbie: ["beginner"] };
+    fm: ["free market"], jobup: ["advancement"], advance: ["advancement"], founders: ["founder"], noob: ["beginner", "new player"], newbie: ["beginner"],
+    ranking: ["tier list", "rankings"], rankings: ["tier list"], rank: ["tier list", "rankings"], ranks: ["tier list"] };
   var TRY = ["lvl 35", "Halloween", "Iron Ore", "best class", "KPQ", "2nd job"];
   function norm(s) { return " " + String(s || "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9%/+]+/g, " ").trim() + " "; }
   // Words match at the start of a word ("mush" finds Mushmom); 1-2 letter words must match a whole word ("sp" isn't "Spearman")

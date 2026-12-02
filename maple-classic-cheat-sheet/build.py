@@ -666,6 +666,7 @@ def build_tiers():
     body = f"""<h1>MapleStory Classic Tier List: Best Class for How You Play</h1>
 <p class="lede">There's no single best class in Classic. So we ranked all 10 jobs four ways: solo grinding, bossing, party play and how forgiving they are for new players.</p>
 <p class="stamp"><b>✓ Checked {CHECKED}</b><span>Level 70, 1st + 2nd job, launch build. {conf(TIERS["meta"]["confidence"])} We re-rank after launch.</span></p>
+<p class="callout" id="rankings">🏆 <b>Looking for player rankings?</b> Nexon's ranking site doesn't list Classic World yet (we checked Dec 2). The fan-run <a href="https://classicrank.com/" target="_blank" rel="noopener nofollow">ClassicRank</a> lists Windia and Zenith characters by level, fame and job, but it isn't official. This page ranks the 10 jobs, not players.</p>
 <h2 id="picks">Quick picks</h2><div class="picks">{picks}</div>
 <div class="toc">{toc}</div>
 {lists}
@@ -678,8 +679,8 @@ def build_tiers():
     schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TIERS["faq"]]}
     side = '<div class="card"><h3>Job builds</h3>' + "".join(f'<p><a href="/jobs/{e(j["id"])}/">{e(j["name"])}</a></p>' for _, j in ALLJOBS) + "</div>"
-    write("/tier-list/", page("/tier-list/", "MapleStory Classic Tier List (2026): Best Class to Pick",
-                              "MapleStory Classic tier list for all 10 jobs: best class for solo grinding, bossing, party play and beginners, with quick picks and FAQ.", body,
+    write("/tier-list/", page("/tier-list/", "MapleStory Classic Tier List: Best Class & Rankings (2026)",
+                              "MapleStory Classic tier list and class rankings for all 10 jobs: best class for grinding, bossing, party play and beginners, and where to see player rankings.", body,
                               crumbs=[("/", "Guide"), (None, "Tier list")], schema=schema, side_extra=side))
 
 def tipjar(path):
@@ -913,8 +914,8 @@ def build_kpq():
 {srcs(K["src"])}
 <h2 id="faq">FAQ</h2>{faq_html(K["faq"])}"""
     side = '<div class="card"><h3>KPQ stages</h3>' + "".join(f'<p><a href="#stage-{s["n"]}">{s["n"]}. {e(s["title"])}</a></p>' for s in K["stages"]) + '<p><a href="/bosses/#king-slime">King Slime →</a></p></div>'
-    write("/party-quest/", page("/party-quest/", "KPQ Guide: Kerning City Party Quest in MapleStory Classic",
-                                "MapleStory Classic KPQ guide: level 21+, Cloto's coupon answers, every rope, kitten and barrel combo, King Slime and the rewards worth farming.", body,
+    write("/party-quest/", page("/party-quest/", "KPQ Guide & Answers: Kerning City PQ in MapleStory Classic",
+                                "MapleStory Classic KPQ guide with every answer: Cloto's coupon questions, rope, kitten and barrel combos, King Slime and the rewards worth farming. Level 21+.", body,
                                 crumbs=[("/", "Guide"), (None, "Party quest")], schema=faq_schema(K["faq"]), side_extra=side))
 
 VERDICT = {"must": ("Must do", "v-must"), "good": ("Worth it", "v-good"), "fun": ("For fun", "v-fun"), "skip": ("Skip it", "v-skip"), "future": ("Not out yet", "v-future")}
@@ -1104,9 +1105,10 @@ def build_quest_pages():
                 + (f'<a class="nx" href="{qhref(nxt)}"><span>Lv {nxt["lv"]} →</span>{e(nxt["name"])}</a>' if nxt else "<span></span>")
                 + "</nav>")
 
-        title = quest_title(card["name"])
+        title = g.get("title") or quest_title(card["name"])  # an entry's own title/desc win (written from what people search, e.g. Bing)
         desc = f"How to do {card['name']} in MapleStory Classic, step by step: start at {st['npc']} in {st['town'] or st['map']} (Lv {lv}), what to bring, where it drops and every reward."
         if len(desc) > 160: desc = f"{card['name']} in MapleStory Classic, step by step: where to start, what to bring, every step and every reward."
+        desc = g.get("desc") or desc
         ingame = f'{e(g["inGame"]).rstrip(".")}. ' if g["inGame"] else ""
         body = (f'<h1>{e(card["name"])}: step-by-step guide</h1><p class="lede">{e(g["summary"])}</p>'
                 f'<p class="stamp" data-pagefind-ignore><b>✓ Checked {g.get("checked") or QG["checked"]}</b><span>{ingame}How sure we are: {conf(g["conf"])}</span></p>'
