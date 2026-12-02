@@ -369,7 +369,7 @@
           "name": "Cleric",
           "leveling": [
             "Train on undead. Heal damages Zombie Mushrooms, Jr. Wraiths, Zombie Lupins and Wraiths, so it's your group attack on those maps.",
-            "A Cleric route: Line 1 Area 1 in the Kerning subway at 30, Ant Tunnel II at 41, Line 1 Area 2 at 50. Forgotten Hollow maps take over from Nov 18.",
+            "A Cleric route: Line 1 Area 1 in the Kerning subway at 30, Ant Tunnel II at 41, Line 1 Area 2 at 50. From 56, Forgotten Hollow's Rotten Mushrooms are undead too, and Sporewoods are weak to holy.",
             "Malady and Dark Stone Golem are weak to holy, so Holy Arrow hits harder there. Fairies resist holy, so skip them.",
             "Heal was cut in Classic: it restores 100% (it was 300%) and its range shrank on Oct 8. Use it to fight undead and keep your party alive, not as your only attack.",
             "Party up whenever you can. KPQ opens at 21, and every party wants a healer.",
@@ -701,7 +701,7 @@
     "Six crafting professions (Smithing, Weaponcrafting, Tailoring, Woodcrafting, Leatherworking, Arcforge), from Lv10; bows mostly crafted.",
     "Citizenship at Lv12 (Henesys or Kerning) for shop/taxi discounts.",
     "Separate economy from modern MapleStory; only NX is shared.",
-    "Forgotten Hollow (monsters Lv39-59, plus the Lv60 Rotten Mushmom) arrives in a Nov 18 update."
+    "Forgotten Hollow (monsters Lv39-59, plus the Lv60 Rotten Mushmom) opened on Nov 18."
   ],
   "unverified": [
     "All per-job data relies on one community source (MeowDB); I could not cross-check against maplestory-classic.wiki or the official Nexon release notes (the official URL was blocked for fetching).",

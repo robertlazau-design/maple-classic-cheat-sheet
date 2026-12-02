@@ -39,6 +39,13 @@
   "Pink Store Permit": 5140002,
   "Megaphone": 5071000,
   "Super Megaphone": 5072000,
+  "Moon Bunny Hat": 1002970,
+  "Pumpkin Pie": 2022113,
+  "Gravy": 2022264,
+  "Cranberry Sauce": 2022262,
+  "Baby Turkey Carriage": 1802042,
+  "Cromi": 1372007,
+  "Steel Slain": 1472018,
   "Bronze Arrow": 2060001,
   "Dragon Skin": 4000030,
   "Tauromacis Horn": 4000028,
@@ -271,6 +278,11 @@
  },
  "events": {
   "now": [
+   {"id": "moonbunny", "name": "Moon Bunny's Rice Cake", "emoji": "🐰", "at": "2026-11-18T18:00:00Z", "end": "2026-12-09T23:59:00Z", "when": "Nov 18 to Dec 9", "lv": "Lv 11+, 3 players", "npc": 1012112, "blurb": "A party quest for exactly 3. Plant six Primrose seeds, guard the Moon Bunny, and trade 10 seeds for the Moon Bunny Hat.", "conf": "high"},
+   {"id": "thanksgiving", "name": "Thanksgiving: Pumpkin Pie and Turkeys", "emoji": "🦃", "at": "2026-11-18T18:00:00Z", "end": "2026-12-08T23:59:00Z", "when": "Nov 18 to Dec 8", "lv": "Lv 10+", "npc": 9201029, "blurb": "Trade pie ingredients with Grandma Benson for Pumpkin Pie and harvest furniture, and catch the Turkeys that pop up in towns every hour.", "conf": "high"},
+   {"id": "newjourney", "name": "The New Journey Begins", "emoji": "🎁", "at": "2026-11-18T18:00:00Z", "end": "2026-12-16T23:59:00Z", "when": "Nov 18 to Dec 16", "lv": "Lv 10+", "npc": 9010000, "blurb": "The daily gift is back from Day 1: 30 Maple Leaves to the Maple Administrator for each of 14 gifts.", "conf": "high"}
+  ],
+  "past": [
    {
     "id": "mark",
     "name": "Mark of the Beta",
@@ -308,6 +320,9 @@
     "conf": "medium"
    }
   ],
+  "moonbunny": {"facts": [["Lv 11+", "Everyone in the party"], ["3 players", "No more, no less"], ["15 min", "Per run"], ["Dec 9", "Ends 23:59 UTC"]], "steps": [{"title": "Find Tory with a party of 3", "do": "Make a party of exactly 3, all Lv 11 or higher, and talk to Tory in Henesys Park. The PQ only runs on Windia Ch 20-30 and Zenith Ch 7-10.", "npc": 1012112}, {"title": "Plant the Primrose seeds", "do": "Stage 1 is Primrose Hill. Find the six seeds (green, purple, pink, brown, yellow and blue) and plant each one on the platform of the same color. Most are in the dirt tunnel; green and blue also turn up on the grass at the far left. Stirges, Flyeyes and Goblin Fires get in your way.", "mobs": [2300100]}, {"title": "Guard the Moon Bunny", "do": "Once the flowers bloom, the Moon Bunny comes out and makes rice cakes. Keep the monsters off it and pick up every cake before the 15 minutes run out.", "mobs": [9300061]}, {"title": "Spend your seeds with Tory", "do": "Each clear pays EXP, party points and Primrose Seeds. Trade the seeds with Tory for the hat, a statue for your house or rice cakes.", "npc": 1012112}], "shop": ["Moon Bunny Hat|Moon Bunny Hat: 10 seeds", "Moon Bunny Statue|Moon Bunny Statue: 30 seeds", "Rice Cake|5 Rice Cakes: 1 seed", "Flower Rice Cake|3 Flower Rice Cakes: 2 seeds", "Fullmoon Rice Cake|3 Fullmoon Rice Cakes: 2 seeds"], "shopNote": "The Moon Bunny Hat is a Lv 15 hat with +22 magic defense, +15 MP and 7 slots. Rice Cakes restore MP, Flower Rice Cakes add 5 accuracy and Fullmoon Rice Cakes add 5 avoid, each for 10 minutes. Rewards can be traded within your world, and rice cakes expire on Jan 6, 2027.", "tips": ["Go to the right channel first: Windia Ch 20-30 or Zenith Ch 7-10.", "Your first clear also finishes the one-time quest [Event] Moon Bunny's Rice Cake, which gives one extra Rice Cake.", "Want the hat? You need 10 seeds, and nobody knows yet how many a run gives, so plan a few runs before Dec 9."], "unknown": "Nexon hasn't said how many seeds a clear gives, how many cakes a run makes or whether there's a daily limit. Stage details come from one player guide (Metaroad, Nov 21), so the layout may differ a little."},
+  "thanksgiving": {"facts": [["Lv 10+", "To join"], ["Henesys", "Grandma Benson"], ["Every hour", "Turkeys in towns"], ["Dec 8", "Ends 23:59 UTC"]], "steps": [{"title": "Talk to Grandma Benson", "do": "She's in Henesys. Take both quests: Thanksgiving Pumpkin Pie and Escaped Thanksgiving Turkey. You can do each one once per world.", "npc": 9201029}, {"title": "Collect pie ingredients", "do": "Monsters Lv 10 and up drop Pumpkin Pieces, Pie Flour and Milk Jugs. Trade them to Grandma Benson for a Pumpkin Pie or harvest furniture: a Roast Turkey Platter, Harvest Feast Table, Harvest Hay Bale or Pumpkin Harvest Wagon. She shows what each one costs."}, {"title": "Catch the Turkeys", "do": "Since Nov 24, escaped Turkeys pop up in towns every hour, and each one leaves after 3 minutes. They're Lv 10 with 3,440 HP now, so anyone can help. Turkey Eggs you already have still hatch one."}], "foods": ["Pumpkin Pie|Pumpkin Pie: 700 HP, 400 MP and +50 defense for 10 min", "Roasted Turkey|Roasted Turkey: 35% of your HP", "Gravy|Gravy: 35% of your MP", "Turkey Leg|Turkey Leg: +30 attack for 5 min", "Cranberry Sauce|Cranberry Sauce: +30 magic attack for 5 min", "Autumn Leaf Wreath|Autumn Leaf Wreath (an equip)"], "foodNote": "Turkeys drop these. The foods expire on Jan 6, 2027 at 00:00 UTC, and the pie ingredients vanish when the event ends on Dec 8.", "tips": ["Wait in a town at the top of the hour. Each Turkey only stays 3 minutes.", "Everything you trade for is permanent and can be traded within your world, so spare furniture can sell.", "The Aurora Stamp Shop has Turkey items until Dec 8: a Turkey pet coupon (200 stamps), a Baby Turkey Carriage (100) and a Roasted Relaxer chair (300)."]},
+  "newjourney": {"how": ["Be level 10 or higher.", "Collect 30 Maple Leaves. Any level 10+ monster can drop them.", "Bring them to the Maple Administrator: far left of Henesys, or the one in Kerning City.", "Take that day's gift. It's one check-in a day, and the day resets at 00:00 UTC (4 PM PST)."], "facts": [["14 gifts", "One check-in a day"], ["30 leaves", "Per check-in"], ["4 PM PST", "Daily reset (00:00 UTC)"], ["Dec 16", "Last day (23:59 UTC)"]], "days": [[1, "Snail pet, 30 Pet Food, 30 Red Potions and 30 Blue Potions"], [2, "3 Safety Charms"], [3, "20 Blue Potions"], [4, "Regular Store Permit"], [5, "5 Return Scrolls (Nearest Town)"], [6, "3 Megaphones"], [7, "20 Cakes"], [8, "3 Atmospheric Effect Boxes"], [9, "20 Blue Potions"], [10, "3 Safety Charms"], [11, "20 Cakes"], [12, "Regular Store Permit"], [13, "3 Megaphones"], [14, "2 Item Megaphones"]], "note": "Everyone starts again at Day 1, even if you finished the launch version. It counts check-ins, not calendar days, but you need all 14 before Dec 16 ends, so start by Dec 3. The Snail pet expires on Dec 16 and can't be revived. Most gifts that aren't potions last 7 days; the potions are permanent."},
   "mark": {
    "intro": "Jay found an old adventurer's journal with the middle pages torn out. Each page is hidden somewhere on Victoria Island, and the clues are written like riddles. All 7 quests need level 25.",
    "steps": [
@@ -408,6 +423,10 @@
    "note": "Nexon's notes confirm the dates, Malady in Henesys and Kerning City, the Pumpkin Basket and the four Slime Attack towns. Metaroad and a NiaMeowDB player put the kids on the same three maps, and Metaroad found Malady's Henesys spot. Nexon cut the Maple Administrator trade-in line from the quest in the Oct 21 patch. Some guides still mention it next to the old pre-patch Pumpkin Basket stats, so we go by the current quest. Still unknown: the candy drop rate. We'll add it once several players agree."
   },
   "faq": [
+   ["How do you do Moon Bunny's Rice Cake in MapleStory Classic?", "Make a party of exactly 3 players at Lv 11+, then talk to Tory in Henesys Park on Windia Ch 20-30 or Zenith Ch 7-10. Plant the six colored Primrose seeds, then guard the Moon Bunny while it makes rice cakes. It runs until Dec 9."],
+   ["How many seeds is the Moon Bunny Hat?", "10 Primrose Seeds from Tory. It's a Lv 15 hat with +22 magic defense, +15 MP and 7 slots."],
+   ["When do the Thanksgiving Turkeys spawn?", "Every hour, in towns, since the Nov 24 patch. Each Turkey leaves after 3 minutes. The event ends Dec 8 at 23:59 UTC."],
+   ["Is The Journey Begins back in MapleStory Classic?", "Yes. The New Journey Begins runs from Nov 18 to Dec 16. Everyone starts again at Day 1, and it's still 30 Maple Leaves a check-in for 14 gifts."],
    [
     "How do you do Mark of the Beta in MapleStory Classic?",
     "Talk to Jay in Henesys at level 25. Then find the journal's missing pages: Pig Beach rocks, Someone Else's House, the old tree in Marr's Forest, a thief in Kerning (10 mesos), four scraps, and the hidden portal at the end of Ant Tunnel Park."
@@ -415,10 +434,10 @@
    ["What does Mark of the Beta give?", "A hat with +1 to all stats, 15 weapon defense and 7 slots. It's untradeable."],
    [
     "When is the MapleStory Classic Halloween event?",
-    "From Oct 27 at 5 PM PDT (Oct 28, 00:00 UTC) to Nov 18. Talk to Malady in Henesys or on the left side of Kerning City."
+    "It ran from Oct 27 at 5 PM PDT (Oct 28, 00:00 UTC) to Nov 18. You talked to Malady in Henesys or on the left side of Kerning City."
    ],
    ["Where do Halloween Candies drop?", "From any level 10+ monster while you have the quest, and from the Orange Slimes in Henesys, Ellinia, Kerning City and Perion. Accept the quest from Malady first."],
-   ["What is The Journey Begins?", "A daily launch gift from Oct 21 to Nov 18. Bring 30 Maple Leaves to the Maple Administrator once a day (per account) for 14 gifts, including a Snail pet."]
+   ["What was The Journey Begins?", "A daily launch gift that ran from Oct 21 to Nov 18. You brought 30 Maple Leaves to the Maple Administrator once a day (per account) for 14 gifts, including a Snail pet."]
   ],
   "src": [
    "https://www.nexon.com/maplestory/news/general/46506/grand-launch-release-notes",
@@ -440,7 +459,12 @@
    "https://meowdb.com/msclassic/maps/010001060",
    "https://meowdb.com/msclassic/maps/010002010",
    "https://metaroad.gg/maplestory-classic/walkthroughs/halloween-event-walkthrough",
-   "https://meowdb.com/msclassic/item-db/2820"
+   "https://meowdb.com/msclassic/item-db/2820",
+   "https://metaroad.gg/maplestory-classic/party-quests/maplestory-classic-world-moon-bunny-rice-cake-party-quest-guide",
+   "https://maplestory-classic.com/news/forgotten-hollow-preview-quests-boss-and-events",
+   "https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-zenith-opens-new-journey-begins",
+   "https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-v2-1-0-patch-notes",
+   "https://ms-classic.com/guides/thanksgiving-pumpkin-pie-and-turkey-event"
   ]
  },
  "market": {
@@ -463,8 +487,8 @@
    "Return Scrolls, teleport rocks and Mystic Door don't work inside, and there are no monsters."
   ],
   "permits": [
-   ["Regular Store Permit", "1,500 NX", "90 days", 12, "Always in the Cash Shop."],
-   ["Fall Store Permit", "3,000 NX", "90 days", 18, "Orange-tree shop. Sold until Nov 18."],
+   ["Regular Store Permit", "1,500 NX", "90 days", 12, "Always in the Cash Shop. 100 NX until the Dec 9 maintenance, once per world."],
+   ["Fall Store Permit", "3,000 NX", "90 days", 18, "Orange-tree shop. Left the Cash Shop on Nov 18."],
    ["Pink Store Permit", "3,000 NX", "90 days", 18, "Always in the Cash Shop."]
   ],
   "shopRules": [
@@ -617,7 +641,7 @@
    ["John's Present (3 quests)", "Lv 65", "25,900 EXP each. These are the Deep Forest of Patience jump quests; they needed level 45 in the test."],
    ["Citizen of Honor arcs", "Lv 57, grade 10", "About 80,000 EXP and the town earrings. See citizenship."],
    ["Looking for the Sage", "Lv 55", "Each job instructor has one. 9,843 EXP plus potions."],
-   ["Forgotten Hollow", "Lv 39-59, Nov 18", "New Lv 54-59 maps (Myewood, Rotten Mushroom, Sporewood) and the Rotten Mushmom."]
+   ["Forgotten Hollow", "Lv 39-59, open now", "Lv 54-59 maps with Myewoods, Rotten Mushrooms and Sporewoods, plus the Rotten Mushmom. Grendel's chain in Ellinia (Lv 39) unlocks the Hollow quests."]
   ],
   "not": "Not in Classic yet: Mixed Golems, Ice and Dark Drakes, and anything in Ossyria or Aqua Road. Some guides list them anyway. New at Grand Launch: the Excavation Site skeletons and masks in Perion (levels not published yet).",
   "src": [
@@ -635,16 +659,14 @@
  },
  "deadlines": [
   {
-   "what": "Founder's Package: claim everything from your mailbox",
-   "when": "Nov 30, 23:59 UTC",
-   "end": "2026-11-30T23:59:00Z",
+   "what": "The New Journey Begins: claim all 14 gifts",
+   "when": "Dec 16, 23:59 UTC",
+   "end": "2026-12-16T23:59:00Z",
    "main": true,
-   "tip": "Leave Maple Island first or the mail won't show. Open each claimed box within 30 days."
+   "tip": "One gift a day for 30 Maple Leaves, so start by Dec 3 to get all 14. Everyone restarted at Day 1."
   },
-  {"what": "Frieren collection claims (bought before Oct 7)", "when": "Oct 23 to Nov 3", "end": "2026-11-03T23:59:00Z"},
-  {"what": "Founder's Fashion Crate and Mystery coupons leave the Cash Shop", "when": "Oct 28", "end": "2026-10-28T07:59:00Z"},
-  {"what": "Teddy Bear Fashion Crate, Fall Store Permit and equip covers leave the Cash Shop", "when": "Nov 18", "end": "2026-11-18T17:59:00Z"},
-  {"what": "Launch events end: The Journey Begins, Mark of the Beta and Halloween", "when": "Nov 18, 23:59 UTC", "end": "2026-11-18T23:59:00Z"},
-  {"what": "Mystery Hair and Face Coupons: the Nov 11 style set ends", "when": "Nov 24, 11:59 PM PST", "end": "2026-11-25T07:59:00Z"}
+  {"what": "Thanksgiving ends: last Pumpkin Pie trades and Turkeys", "when": "Dec 8, 23:59 UTC", "end": "2026-12-08T23:59:00Z"},
+  {"what": "100 NX Store Permit and the Mystery Hair and Face set leave the Cash Shop", "when": "Dec 9, maintenance", "end": "2026-12-09T08:00:00Z"},
+  {"what": "Moon Bunny's Rice Cake ends: get 10 seeds for the hat", "when": "Dec 9, 23:59 UTC", "end": "2026-12-09T23:59:00Z"}
  ]
 }

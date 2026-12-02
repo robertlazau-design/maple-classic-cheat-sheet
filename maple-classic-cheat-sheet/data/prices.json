@@ -1,12 +1,12 @@
 {
- "week": "Nov 12, 2026",
- "weekISO": "2026-11-12",
- "source": "NiaMeowDB Price Check",
+ "week": "Dec 1, 2026",
+ "weekISO": "2026-12-01",
+ "source": "NiaDB Price Check",
  "sourceUrl": "https://meowdb.com/msclassic/price-check",
  "note": "Drop rates aren't public, so these picks show where the money is this week, not a promise of mesos per hour.",
  "sites": [
   [
-   "NiaMeowDB",
+   "NiaDB",
    "https://meowdb.com/msclassic/price-check",
    "Price check with charts, from player shops and sales"
   ],
@@ -24,179 +24,191 @@
  "popular": [
   "Iron Ore",
   "Black Crystal Ore",
+  "Cromi",
+  "Steel Slain",
   "Squishy Shoes",
-  "Emerald Earrings",
-  "Garnet Ore",
-  "Screw",
-  "Mithril Ore",
   "Leather",
-  "Fairy Wing",
-  "Moon Rock"
+  "Fragment of Magic",
+  "Screw",
+  "Emerald Earrings",
+  "Rotten Mushmom Cap"
  ],
  "prices": {
   "Iron Ore": [
-   310,
-   "usual price on Nov 12 (NiaMeowDB)"
+   260,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Garnet Ore": [
-   121,
-   "usual price on Nov 12 (NiaMeowDB)"
+   76,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Diamond Ore": [
-   260,
-   "usual price on Nov 12 (NiaMeowDB)"
+   250,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Leather": [
-   120,
-   "usual price on Nov 12 (NiaMeowDB)"
+   90,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Mithril Ore": [
-   125,
-   "usual price on Nov 12 (NiaMeowDB)"
+   75,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Sapphire Ore": [
-   130,
-   "usual price on Nov 12 (NiaMeowDB)"
+   120,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Black Crystal Ore": [
-   2600,
-   "usual price on Nov 12 (NiaMeowDB); about 2,000 over the last 7 days"
+   3300,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Drake Skull": [
-   56,
-   "usual price on Nov 12 (NiaMeowDB)"
+   50,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Stiff Feather": [
-   29,
-   "usual price on Nov 12 (NiaMeowDB)"
+   15,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Screw": [
-   175,
-   "usual price on Nov 12 (NiaMeowDB)"
+   169,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Squishy Shoes": [
-   20000,
-   "usual price on Nov 12 (NiaMeowDB)"
+   28999,
+   "usual price on Dec 1 (NiaDB); about 22,000 over the last 14 days"
   ],
   "Emerald Earrings": [
-   17777,
-   "usual price on Nov 12 (NiaMeowDB)"
+   9999,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Fairy Wing": [
-   60000,
-   "usual price on Nov 12 (NiaMeowDB)"
+   59999,
+   "usual price on Dec 1 (NiaDB); about 71,500 over the last 14 days"
   ],
   "Piece of Ice": [
-   70000,
-   "usual price on Nov 12 (NiaMeowDB); about 45,000 over the last 7 days"
+   59000,
+   "usual price on Dec 1 (NiaDB); about 40,000 over the last 14 days"
   ],
   "Moon Rock": [
-   22222,
-   "usual price on Nov 12 (NiaMeowDB)"
+   19000,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Amethyst Ore": [
    250,
-   "usual price on Nov 12 (NiaMeowDB)"
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Aquamarine Ore": [
-   120,
-   "usual price on Nov 12 (NiaMeowDB)"
+   78,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Opal Ore": [
-   169,
-   "usual price on Nov 12 (NiaMeowDB)"
+   160,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Gold Ore": [
-   80,
-   "usual price on Nov 12 (NiaMeowDB)"
+   65,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Emerald Ore": [
-   90,
-   "usual price on Nov 12 (NiaMeowDB)"
+   80,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Silver Ore": [
-   85,
-   "usual price on Nov 12 (NiaMeowDB)"
+   80,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Bronze Ore": [
-   70,
-   "usual price on Nov 12 (NiaMeowDB)"
+   50,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Orihalcon Ore": [
-   95,
-   "usual price on Nov 12 (NiaMeowDB)"
+   99,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Topaz Ore": [
-   88,
-   "usual price on Nov 12 (NiaMeowDB)"
+   80,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Adamantium Ore": [
-   70,
-   "usual price on Nov 12 (NiaMeowDB)"
+   60,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Fragment of Magic": [
-   150,
-   "usual price on Nov 12 (NiaMeowDB); about 100 over the last 7 days"
+   165,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Iron Hog's Metal Hoof": [
-   51,
-   "usual price on Nov 12 (NiaMeowDB)"
+   50,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Lorang Claw": [
-   44,
-   "usual price on Nov 12 (NiaMeowDB)"
+   42,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Cursed Doll": [
-   51,
-   "usual price on Nov 12 (NiaMeowDB)"
+   52,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Animal Fur Bundle": [
-   41,
-   "usual price on Nov 12 (NiaMeowDB)"
+   50,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Curse Eye Tail": [
-   41,
-   "usual price on Nov 12 (NiaMeowDB)"
+   38,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Blue Mushroom Cap": [
-   38,
-   "usual price on Nov 12 (NiaMeowDB)"
+   30,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Ligator Skin": [
-   39,
-   "usual price on Nov 12 (NiaMeowDB)"
+   35,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Stirge Wing": [
-   39,
-   "usual price on Nov 12 (NiaMeowDB); about 25 over the last 7 days"
+   25,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Jr. Necki Skin": [
    29,
-   "usual price on Nov 12 (NiaMeowDB)"
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Pig's Ribbon": [
    45,
-   "usual price on Nov 12 (NiaMeowDB)"
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Firewood": [
-   22,
-   "usual price on Nov 12 (NiaMeowDB)"
+   23,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Tree Branch": [
-   21,
-   "usual price on Nov 12 (NiaMeowDB)"
+   40,
+   "usual price on Dec 1 (NiaDB); about 33 over the last 14 days"
   ],
   "Green Mushroom Cap": [
-   23,
-   "usual price on Nov 12 (NiaMeowDB)"
+   20,
+   "usual price on Dec 1 (NiaDB)"
   ],
   "Orange Mushroom Cap": [
-   30,
-   "usual price on Nov 12 (NiaMeowDB)"
+   88,
+   "usual price on Dec 1 (NiaDB); a one-day spike, about 30 over the last 14 days"
   ],
   "Squishy Liquid": [
    13,
-   "usual price on Nov 12 (NiaMeowDB); about 10 over the last 7 days"
+   "usual price on Dec 1 (NiaDB)"
+  ],
+  "Rotten Mushmom Cap": [
+   8944,
+   "usual price on Dec 1 (NiaDB); about 30,000 over the last 14 days and falling"
+  ],
+  "Cromi": [
+   1500000,
+   "usual price on Dec 1 (NiaDB); a wand, so the price depends on its stats"
+  ],
+  "Steel Slain": [
+   1552778,
+   "usual price on Dec 1 (NiaDB); a claw, so the price depends on its stats"
   ]
  },
  "picks": [
@@ -210,21 +222,35 @@
     "Black Crystal Ore",
     "Drake Skull"
    ],
-   "why": "Black Crystal Ore is still the priciest ore by far, around 2,600 mesos each today (about 2,000 over the week). Copper Drakes are weak to ice, so I/L Wizards clear them fastest. Maladies in The Forest of Evil II drop it too if you're 55+."
+   "why": "Black Crystal Ore went up while most ores fell: about 3,300 mesos each today, up from 2,600 on Nov 12, and it's one of the most-sold gems. Copper Drakes are weak to ice, so I/L Wizards clear them fastest. Maladies in The Forest of Evil II drop it too if you're 55+."
   },
   {
-   "title": "Fire Boars for four kinds of loot",
+   "title": "Myewoods for a shot at Cromi and Steel Slain",
+   "mob": "Myewood",
+   "lv": 54,
+   "from": 50,
+   "map": "Forgotten Hollow",
+   "drops": [
+    "Cromi",
+    "Steel Slain",
+    "Fragment of Magic",
+    "Iron Ore"
+   ],
+   "why": "Cromi and Steel Slain are two of the most-searched items this week, at about 1.5 million mesos each. NiaDB's player-voted drop list puts both on Myewoods in the new Forgotten Hollow. Nobody knows the drop rate, so treat them as a bonus and count on the steady loot: Fragment of Magic, Iron Ore and Emerald Ore. Myewoods are weak to fire."
+  },
+  {
+   "title": "Fire Boars for the most-sold loot",
    "mob": "Fire Boar",
    "lv": 32,
    "from": 32,
    "map": "The Burnt Land V",
    "drops": [
     "Iron Ore",
+    "Leather",
     "Diamond Ore",
-    "Garnet Ore",
-    "Leather"
+    "Garnet Ore"
    ],
-   "why": "Almost everything a Fire Boar drops sells, and Iron Ore (about 310) is still the priciest common ore. Great for warriors and bowmen right after 2nd job."
+   "why": "Iron Ore and Leather were the two best sellers on NiaDB's farm-loot lists in the last 24 hours. They're down a bit since Nov 12 (about 260 and 90), but they always move. Great for warriors and bowmen right after 2nd job."
   },
   {
    "title": "Stirges for Iron Ore early",
@@ -237,27 +263,17 @@
     "Garnet Ore",
     "Stiff Feather"
    ],
-   "why": "The earliest way to farm Iron Ore. Stirges fly, so ranged and magic attacks have it easiest. Transfer Area in the Kerning subway has them too."
-  },
-  {
-   "title": "Bubblings for Mithril while you level",
-   "mob": "Bubbling",
-   "lv": 15,
-   "from": 15,
-   "map": "Line 1 <Area 1>",
-   "drops": [
-    "Mithril Ore",
-    "Sapphire Ore"
-   ],
-   "why": "You're already here for EXP from 15 to 20, so keep the ores. Mithril and Sapphire both sell for about 125 to 130 each, more than most drops this low."
+   "why": "The earliest way to farm Iron Ore, still the best-selling ore. Stirges fly, so ranged and magic attacks have it easiest. Nexon said Dangerous Steam had fewer monsters than intended after Nov 18 and fixed it on Nov 24. Transfer Area in the Kerning subway has them too."
   }
  ],
  "tips": [
   "Check what things actually sold for, not what people ask in megaphones. Asking prices run high.",
   "Look at two sites before you sell anything rare. If they disagree, the lower number is closer to what you'll get.",
   "Keep ores, leather and screws. Players pay far more than NPCs do.",
-  "Got a Piece of Ice, Fairy Wing or Moon Rock? Those are the priciest crafting materials on this page (about 70,000, 60,000 and 22,000 mesos today; Piece of Ice was nearer 45,000 over the week). Sell them to players, never to an NPC.",
-  "Most ores kept sliding: Garnet Ore is about 120 now (220 on Oct 23) and Mithril about 125 (230). Sell as you go instead of sitting on a big stack waiting for a bounce.",
+  "Got a Piece of Ice, Fairy Wing or Moon Rock? Those are the priciest crafting materials on this page (about 59,000, 60,000 and 19,000 mesos today; Piece of Ice was nearer 40,000 over the last 14 days). Sell them to players, never to an NPC.",
+  "Most ores kept sliding: Garnet Ore is about 76 now (121 on Nov 12) and Mithril about 75 (125). Black Crystal Ore went the other way, up to about 3,300. Sell common ores as you go instead of waiting for a bounce.",
+  "Rotten Mushmom Caps are dropping fast: about 9,000 today, after a 14-day usual near 30,000. If you won't use one, sell it soon.",
+  "Price Check doesn't say which world a sale came from. Zenith opened on Nov 18 with an empty market, so check what's selling on your own world before you price.",
   "Undercut by a little, not a lot. A few mesos under the cheapest shop is enough to sell fast."
  ]
 }

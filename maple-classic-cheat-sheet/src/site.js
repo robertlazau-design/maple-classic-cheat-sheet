@@ -475,10 +475,11 @@
     drawG();
   }
 
-  // ---- The Journey Begins gift tracker (/events/)
+  // ---- Daily gift tracker (/events/). data-jb names the storage key, so each run of the event starts empty.
   var jbEl = document.querySelector("[data-jb]");
   if (jbEl) {
-    var got = store.get("mccs-jb") || [], jbBtns = jbEl.querySelectorAll(".jb-g button"), jbOut = document.getElementById("jb-out");
+    var jbKey = jbEl.dataset.jb || "mccs-jb";
+    var got = store.get(jbKey) || [], jbBtns = jbEl.querySelectorAll(".jb-g button"), jbOut = document.getElementById("jb-out");
     var drawJb = function () {
       jbBtns.forEach(function (b, i) { b.setAttribute("aria-pressed", String(got.indexOf(i) > -1)); });
       jbOut.textContent = got.length + " of 14 claimed" + (got.length === 14 ? " 🎉" : "");
@@ -487,7 +488,7 @@
       b.addEventListener("click", function () {
         var k = got.indexOf(i);
         if (k > -1) got.splice(k, 1); else { got.push(i); toast(got.length === 14 ? "All 14 gifts! Nice." : "Gift claimed! +1 EXP"); }
-        store.set("mccs-jb", got); drawJb();
+        store.set(jbKey, got); drawJb();
       });
     });
     drawJb();
