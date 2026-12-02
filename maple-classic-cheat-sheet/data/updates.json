@@ -2,6 +2,16 @@
  "entries": [
   {
    "date": "2026-12-02",
+   "title": "A fresh coat of pixels 🎮",
+   "items": [
+    "New pixel-style headings, and every grind spot now has a game-style EXP bar showing where it sits on the road to 100.",
+    "On a computer, monsters walk when you hover their card, and cards light up under your mouse.",
+    "Want sounds? Tap the speaker at the top for a level-up chime when you finish a quest. It's off until you turn it on.",
+    "Moving between pages and scrolling down feels smoother too."
+   ]
+  },
+  {
+   "date": "2026-12-02",
    "title": "Spot taken? Every grind spot has a backup now 🗺️",
    "items": [
     "Grind spots now has a \"Too crowded?\" line under each level range, with a backup map or two.",

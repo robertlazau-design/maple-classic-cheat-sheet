@@ -90,6 +90,24 @@ Bump `CHECKED` and `CHECKED_ISO` at the top of build.py when data is re-verified
 
 `.card`, `.grid`, `.grid.two`, `.facts` (four stat tiles), `ol.musts` (numbered tips), `.callout` / `.callout.warn`, `ol.stages > li.stage` (numbered steps with sprites), `.kp` (icon + text row), `.rws > .rw` (icon chips via `rw("Name|label")`), `.tbl.compact` (stays a table on mobile; use `.hide-sm` / `.show-sm`), `.evt` cards with `data-at` / `data-end` countdowns, `.toc`, `details.faq`, `srcs([...])`, `faq_html` / `faq_schema`.
 
+## Look and motion (cinema pass, Dec 2)
+
+Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, ported to vanilla CSS/JS and retinted to `--maple`). The styles sit at the end of `src/style.css` and the behavior in the "Game feel" block of `src/site.js`. Motion rules: animate only transform and opacity (plus paint-only touches), reveals use `--reveal` and opening/closing uses `--cut`, every effect has a reduced-motion fallback, mouse effects need `(hover: hover) and (pointer: fine)`, and nothing is hidden before JavaScript runs.
+
+| Effect | Where | How |
+|---|---|---|
+| Pixel headings | h1 and h2 only | Pixelify Sans (OFL, `src/fonts/pixelify-sans-latin.woff2`, license next to it), preloaded. Its `unicode-range` leaves out digits so numbers fall back to Nunito (its 5 reads like an S); small text stays Nunito (its C reads like an O). |
+| Level bands + EXP bars | /leveling/ route cards | `route_li()` adds `b1`-`b4` (green <30, maple <60, gold <80, red 80+) and a `.xpbar` (fill = levels 1 to `from`, bright segment = the spot's own range). |
+| Game-window frames | route cards and Your run | bevelled border plus a title-bar strip in the band color (`::before`/`::after`). |
+| Walking sprites | any card with a mob sprite, mouse only | swaps `/render/stand` for `/render/move` on hover, only after the walking GIF has loaded (the `onerror="this.remove()"` images would vanish otherwise). |
+| Title sweep | home hero h1 | one light sweep, CSS only. |
+| Logo draw | header leaf (`LEAF_DRAW`) | an inline `<head>` script adds `html.draw-logo` on the first page of a visit (`mccs-drawn` in sessionStorage), before paint. |
+| Card light + focus pull | tiles, card grids, quest cards, route cards | `--gx`/`--gy` set on pointermove; `:has(:hover)` dims the rest of the grid. |
+| Magnetic buttons | hero "Start here", "Show me where", coffee buttons | CSS `translate`, clamped to 8px. |
+| Scroll reveals | cards below the fold | IntersectionObserver arms only cards below the fold at load; skipped for #anchors, reload, back/forward, reduced motion and bots/headless browsers. |
+| Page cross-fades | every page | `@view-transition { navigation: auto }` (browsers without it just load the page). |
+| Game sounds | header speaker button | Web Audio, OFF until turned on (`mccs-sfx`): tick on a quest step, chime on quest done and level-up milestones, hop when you poke a hero monster. |
+
 ## Analytics, events and Speed Insights
 
 - `page()` in build.py loads Vercel Web Analytics (`/_vercel/insights/script.js`, with the `window.va` queue snippet) and Speed Insights (`/_vercel/speed-insights/script.js`, `data-sample-rate="0.5"`). The free Speed Insights allowance is 10,000 events per 30 days for the whole team and pauses collection on every site when it runs out, so keep Maple sampled.

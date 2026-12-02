@@ -605,7 +605,7 @@
       b.addEventListener("click", function () {
         var v = !done[q.dataset.q]; if (v) done[q.dataset.q] = 1; else delete done[q.dataset.q];
         store.set("mccs-quests", done); set(v); drawBands();
-        if (v) toast("Quest complete! +EXP");
+        if (v) { toast("Quest complete! +EXP"); sfxPlay("quest"); }
       });
     });
     drawBands();
@@ -640,11 +640,12 @@
         mine = mine.filter(function (x) { return x !== i; }); if (b.checked) mine.push(i);
         allSteps[qkey] = mine; store.set("mccs-steps", allSteps);
         b.closest("li").classList.toggle("ok", b.checked); drawQ();
-        if (b.checked && mine.length === boxes.length) { setQ(true); toast("Quest complete! +EXP"); }
+        if (b.checked && mine.length === boxes.length) { setQ(true); toast("Quest complete! +EXP"); sfxPlay("quest"); }
+        else if (b.checked) sfxPlay("tick");
       });
     });
     setQ(!!qdone[qkey]); drawQ();
-    qbtn.addEventListener("click", function () { var v = !qdone[qkey]; setQ(v); if (v) toast("Quest complete! +EXP"); });
+    qbtn.addEventListener("click", function () { var v = !qdone[qkey]; setQ(v); if (v) { toast("Quest complete! +EXP"); sfxPlay("quest"); } });
   }
 
   // ---- Leveling (/leveling/): "I'm level __" picks the best spot, highlights it and scrolls there
@@ -742,6 +743,120 @@
     if (asked) { pcQ.value = asked; pcShow(asked); }
   }
 
+  // ==== Game feel: sounds, walking sprites, card light, magnetic buttons, scroll reveals =========================
+  // Ported from the cinema-pass kit (Kyree Films effects.tsx / sfx.ts), retinted to maple orange. Only transform and
+  // opacity move; everything settles into its finished state for "reduce motion"; mouse effects need a real mouse.
+  var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+  var calm = mq("(prefers-reduced-motion: reduce)"), mouse = mq("(hover: hover) and (pointer: fine)");
+
+  // ---- Game sounds: made on the fly with Web Audio (no files). OFF until the visitor turns them on (mccs-sfx).
+  var actx = null;
+  function sfxOn() { return store.get("mccs-sfx") === true; }
+  function audio() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    actx = actx || new AC(); if (actx.state === "suspended") actx.resume();
+    return actx;
+  }
+  function tone(a, type, f, start, len, vol, endF) {
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, start);
+    if (endF) o.frequency.exponentialRampToValueAtTime(endF, start + len);
+    g.gain.setValueAtTime(0.0001, start); g.gain.exponentialRampToValueAtTime(vol, start + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, start + len);
+    o.connect(g).connect(a.destination); o.start(start); o.stop(start + len + 0.02);
+  }
+  // kind: "tick" (a step ticked), "quest" (quest done), "level" (level-up milestone), "hop" (poked a monster), "blip" (sound turned on)
+  function sfxPlay(kind, force) {
+    if (!force && !sfxOn()) return;
+    var a; try { a = audio(); } catch (e) { return; } if (!a) return;
+    var t = a.currentTime;
+    if (kind === "tick") tone(a, "square", 1320, t, 0.05, 0.035);
+    else if (kind === "hop") tone(a, "square", 330, t, 0.16, 0.05, 990);
+    else if (kind === "blip") tone(a, "square", 880, t, 0.09, 0.06, 1320);
+    else if (kind === "quest") { [659.25, 783.99, 1046.5].forEach(function (f, i) { tone(a, "square", f, t + i * 0.08, 0.13, 0.06); }); }
+    else if (kind === "level") { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(a, "square", f, t + i * 0.07, 0.12, 0.07); }); tone(a, "square", 1567.98, t + 0.3, 0.28, 0.05); }
+  }
+  document.querySelectorAll("[data-sfx]").forEach(function (b) {
+    var draw = function () { var on = sfxOn(); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Game sounds (on)" : "Game sounds (off)"; };
+    draw();
+    b.addEventListener("click", function () { var on = !sfxOn(); store.set("mccs-sfx", on); draw(); if (on) sfxPlay("blip", true); toast(on ? "Sounds on 🔊" : "Sounds off"); });
+  });
+  document.querySelectorAll(".cast img").forEach(function (img) { img.addEventListener("click", function () { sfxPlay("hop"); }); });
+
+  // ---- Monsters walk when you hover their card (maplestory.io serves a "move" animation next to "stand").
+  // A swap only happens once the walking GIF has loaded, so a monster with no walk never disappears.
+  if (mouse && !calm) {
+    var walkOK = {};
+    var CARD = ".card, .quest, .route li, .spot, .stage, .tier li, .boss, .kp, .evt";
+    var swap = function (card, walk) {
+      card.querySelectorAll('img[src*="/mob/"]').forEach(function (img) {
+        var src = img.getAttribute("src");
+        if (walk && /\/render\/stand$/.test(src)) {
+          var to = src.replace(/\/render\/stand$/, "/render/move");
+          var go = function () { if (card.matches(":hover")) { img.dataset.stand = src; img.setAttribute("src", to); } };
+          if (walkOK[to] === true) go();
+          else if (walkOK[to] !== false) { var t = new Image(); t.referrerPolicy = "no-referrer"; t.onload = function () { walkOK[to] = true; go(); }; t.onerror = function () { walkOK[to] = false; }; t.src = to; }
+        } else if (!walk && img.dataset.stand) { img.setAttribute("src", img.dataset.stand); delete img.dataset.stand; }
+      });
+    };
+    document.addEventListener("pointerover", function (e) { var c = e.target.closest && e.target.closest(CARD); if (c && !c.contains(e.relatedTarget)) swap(c, true); });
+    document.addEventListener("pointerout", function (e) { var c = e.target.closest && e.target.closest(CARD); if (c && !c.contains(e.relatedTarget)) swap(c, false); });
+  }
+
+  // ---- Card light (a soft maple light follows the mouse) and magnetic buttons (they lean toward the cursor)
+  if (mouse) {
+    var GLOW = ".tiles .card, .grid > .card, .qgrid .quest, .route li, .picks .pick";
+    var MAG = [].slice.call(document.querySelectorAll(".hero .btn-primary, #pick-go, .tipjar .coffee, .coffee.big"));
+    var leans = new Map(), leanFrame = 0;
+    var stepLean = function () {
+      leanFrame = 0;
+      leans.forEach(function (s, el) {
+        s.cx += (s.tx - s.cx) * 0.22; s.cy += (s.ty - s.cy) * 0.22;
+        if (!s.tx && !s.ty && Math.abs(s.cx) < 0.1 && Math.abs(s.cy) < 0.1) { el.style.translate = ""; leans.delete(el); return; }
+        el.style.translate = s.cx.toFixed(2) + "px " + s.cy.toFixed(2) + "px";
+      });
+      if (leans.size) leanFrame = requestAnimationFrame(stepLean);
+    };
+    var lean = function (el, tx, ty) { var s = leans.get(el) || { tx: 0, ty: 0, cx: 0, cy: 0 }; s.tx = tx; s.ty = ty; leans.set(el, s); if (!leanFrame) leanFrame = requestAnimationFrame(stepLean); };
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var card = e.target.closest && e.target.closest(GLOW);
+      if (card) { var r = card.getBoundingClientRect(); card.style.setProperty("--gx", (e.clientX - r.left) + "px"); card.style.setProperty("--gy", (e.clientY - r.top) + "px"); }
+      if (calm) return;
+      var m = MAG.filter(function (el) { return el.contains(e.target); })[0];
+      leans.forEach(function (_, el) { if (el !== m) lean(el, 0, 0); });
+      if (m) {
+        var b = m.getBoundingClientRect(), clamp = function (v) { return Math.max(-8, Math.min(8, v)); };
+        lean(m, clamp((e.clientX - (b.left + b.width / 2)) * 0.25), clamp((e.clientY - (b.top + b.height / 2)) * 0.25));
+      }
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () { leans.forEach(function (_, el) { lean(el, 0, 0); }); });
+  }
+
+  // ---- Scroll reveals: cards that start below the fold ease in the first time they're scrolled to.
+  // Anything on screen at load is never touched, and without JavaScript nothing is hidden at all.
+  // (Skipped when the page opens at an #anchor: the browser jumps there after this runs, so "below the fold" isn't known yet.)
+  // Also skipped on reload and back/forward, where the browser restores an old scroll position after this runs.
+  var navType = ""; try { navType = (performance.getEntriesByType("navigation")[0] || {}).type || ""; } catch (e) {}
+  // And skipped for search engines and test browsers, so every card is visible to them without scrolling.
+  var robot = /bot|crawl|spider|slurp|bingpreview|lighthouse|headless|google/i.test(navigator.userAgent) || navigator.webdriver;
+  if (!calm && !robot && !location.hash && navType !== "reload" && navType !== "back_forward" && "IntersectionObserver" in window) {
+    var RV =".tiles > .card, .grid > .card, .qgrid > .quest, .route > li, .picks > .pick, .evt, ol.stages > li.stage";
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { en.target.classList.add("rv-in"); }); });
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    var below = 0;
+    document.querySelectorAll(RV).forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.style.setProperty("--i", String(below++ % 4)); el.classList.add("rv"); io.observe(el);
+    });
+    // the reveal transition must not slow down the card light or hover lifts later
+    document.addEventListener("transitionend", function (e) { if (e.target.classList && e.target.classList.contains("rv-in")) e.target.classList.remove("rv", "rv-in"); });
+  }
+
   // ---- Your run (home page)
   var dataEl = document.getElementById("finder-data");
   if (!dataEl) return;
@@ -761,6 +876,7 @@
     var el = document.createElement("div"); el.className = "levelup"; el.setAttribute("role", "status");
     el.innerHTML = "<b>LEVEL UP!</b><span>" + esc(MILESTONES[hit]) + "</span>";
     box.appendChild(el); setTimeout(function () { el.remove(); }, 2600);
+    sfxPlay("level");
   }
 
   // Base stats at a level, read off the build's checkpoints (job.at = [[level, stat1, stat2], ...]; points go in evenly between them)

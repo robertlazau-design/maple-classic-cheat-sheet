@@ -136,6 +136,14 @@ def secret_img(name):
     return ""
 
 LEAF = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--maple)" d="M16 2l2.6 5.4 4.2-2-1 5.6 5.2-1.6-2.6 4.6 4.6 1.6-6 3.6 1.4 3.2-6.2-1.2.4 6.8h-5.2l.4-6.8-6.2 1.2 1.4-3.2-6-3.6 4.6-1.6L5 9.4l5.2 1.6-1-5.6 4.2 2z"/><path stroke="var(--ink)" stroke-width="1.6" d="M16 12v18" fill="none"/></svg>'
+# Header logo: the same leaf plus an outline copy, so it can draw itself on the first page of a visit (see .lg-line in style.css)
+_LEAF_D = "M16 2l2.6 5.4 4.2-2-1 5.6 5.2-1.6-2.6 4.6 4.6 1.6-6 3.6 1.4 3.2-6.2-1.2.4 6.8h-5.2l.4-6.8-6.2 1.2 1.4-3.2-6-3.6 4.6-1.6L5 9.4l5.2 1.6-1-5.6 4.2 2z"
+LEAF_DRAW = (f'<svg viewBox="0 0 32 32" aria-hidden="true"><path class="lg-fill" fill="var(--maple)" d="{_LEAF_D}"/>'
+             f'<path class="lg-line" pathLength="1" d="{_LEAF_D}"/><path stroke="var(--ink)" stroke-width="1.6" d="M16 12v18" fill="none"/></svg>')
+# Sound switch (header). Game sounds stay off until the visitor turns them on; the choice is saved as mccs-sfx.
+SFX_BTN = ('<button class="sfx-btn" type="button" data-sfx aria-pressed="false" aria-label="Game sounds" title="Game sounds (off)">'
+           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/>'
+           '<path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>')
 
 LEAVES = '<div class="leaves" aria-hidden="true">' + "".join(
     f'<i style="right:{r}%;top:{t}px;--s:{sz}px;--rot:{rot}deg"></i>' for r, t, sz, rot in
@@ -215,7 +223,9 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script>try{{if(!sessionStorage.getItem("mccs-drawn")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{document.documentElement.classList.add("draw-logo");sessionStorage.setItem("mccs-drawn","1")}}}}catch(e){{}}</script>
 <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js" data-sample-rate="0.5"></script>
@@ -225,9 +235,9 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 <a class="skip" href="#main">Skip to content</a>
 <div class="frame">{LEAVES}
 <header class="site-h"><div class="wrap">
-<a class="brand" href="/">{LEAF}<span>Maple Classic <span>Guide</span></span></a>
+<a class="brand" href="/">{LEAF_DRAW}<span>Maple Classic <span>Guide</span></span></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
-<button class="search-btn" type="button" data-search aria-label="Search the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
+<button class="search-btn" type="button" data-search aria-label="Search the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>{SFX_BTN}
 </div></header>
 {hero}
 <div class="wrap">
@@ -390,6 +400,11 @@ def stats_at(at, lv):
 
 def route_li(r):
     cls = "future" if "Nov 18" in r["map"] or "from Nov" in r["map"] else ("wall" if r["from"] >= 80 else "")
+    band = "b1" if r["from"] < 30 else "b2" if r["from"] < 60 else "b3" if r["from"] < 80 else "b4"  # level band color (style.css)
+    cls = f"{cls} {band}".strip()
+    # EXP bar: the fill runs from level 1 to where this spot starts; the bright segment is this spot's own range
+    xpbar = (f'<span class="xpbar" aria-hidden="true"><b style="width:{r["from"]}%"></b>'
+             f'<i style="left:{r["from"]}%;width:{max(1, r["to"] - r["from"])}%"></i></span>')
     lv = f'{r["from"]}–{r["to"]}'
     best = best_for(r.get("bestFor"))
     xp = f'<small data-tip="EXP to go from level {r["from"]} to {r["to"]}">{fmt_exp(band_exp(r["from"], r["to"]))} EXP</small>'
@@ -401,7 +416,7 @@ def route_li(r):
     alts = r.get("crowded") or []
     crowd = (f'<span class="crowd"><b>Too crowded?</b> Change channel first. Still packed? Try '
              + "; or ".join(f'<b>{e(m)}</b> ({e(tidy(w))})' for m, w in alts) + ".</span>") if alts else ""
-    return f'''<li class="{cls}" id="lv-{r["from"]}-{r["to"]}" data-from="{r["from"]}" data-to="{r["to"]}"{" data-all" if "all" in (r.get("bestFor") or []) else ""} data-best="{e("|".join(r.get("bestFor") or []))}"><span class="lv">Lv {lv}{xp}</span>{pics}
+    return f'''<li class="{cls}" id="lv-{r["from"]}-{r["to"]}" data-from="{r["from"]}" data-to="{r["to"]}"{" data-all" if "all" in (r.get("bestFor") or []) else ""} data-best="{e("|".join(r.get("bestFor") or []))}"><span class="lv">Lv {lv}{xp}</span>{xpbar}{pics}
 <span class="map">{e(tidy(r["map"]))} {conf(r.get("confidence"))}</span>
 <span class="sub">{e(r.get("region",""))} · {e(r.get("monsters",""))} (lv {e(r.get("monsterLevel",""))}){" · " + e(best) if best else ""}</span>
 <span class="tip">{e(tidy(r.get("tip","")))}</span>{crowd}{go}</li>'''
@@ -411,7 +426,7 @@ def build_home():
     fdata = {"route": [{"from": r["from"], "to": r["to"], "map": tidy(r["map"]), "monsters": r.get("monsters", ""), "monsterLevel": r.get("monsterLevel", ""), "confidence": r.get("confidence", "medium"),
                         "region": r.get("region", "").replace("Victoria Island - ", ""), "mm": next((v for k, v in IMG["routeMaps"].items() if k in r["map"]), None),
                         "opens": "2026-11-18T16:00:00Z" if "Nov 18" in r["map"] else None,
-                        "alt": (r.get("crowded") or [[None]])[0][0],  # first "Too crowded?" backup, shown on the home finder card
+                        "alt": next((m for m, _ in r.get("crowded") or [] if m not in r["map"]), None),  # first "Too crowded?" backup that isn't already in the spot's own name
                         "best": r.get("bestFor") or [], "who": and_list([BEST_NAMES.get(t, t) for t in r.get("bestFor") or [] if t != "all"] or ["everyone"]),
                         "sprites": [IMG["mobs"][m] for m in mobs_in(r.get("monsters", ""), 2)]} for r in route],
              "gloss": {k: GLOSSARY[k] for k in ("AP", "SP", "STR", "DEX", "INT", "LUK", "HP", "MP")},
@@ -1491,7 +1506,7 @@ def build_static():
 <h2>Not affiliated with Nexon</h2><p>This is an unofficial fan site. MapleStory and related names are trademarks of Nexon Korea Corporation and Nexon America Inc.</p>'''
     write("/about/", page("/about/", "About & Sources | Maple Classic Guide", "Where the Maple Classic Guide gets its MapleStory Classic data, how we mark what's confirmed, and how to send us a fix. No ads, kept alive by players.", about, crumbs=[("/", "Guide"), (None, "About")]))
     priv = f'''<h1>Privacy policy</h1><p>Last updated {CHECKED}.</p>
-<p>This site doesn't ask for accounts or personal information. Your last job and level in the "Your run" picker are saved only in your own browser.</p>
+<p>This site doesn't ask for accounts or personal information. Your last job and level in the "Your run" picker, your quest ticks and whether you turned game sounds on are saved only in your own browser.</p>
 <h2>Analytics</h2><p>We use Vercel Web Analytics to count page views and a few anonymous taps, like the coffee button and "Was this page right?". The coffee button first opens a short page on this site, so the tap counts as one page view, then sends you on to Buy Me a Coffee. Vercel Speed Insights measures how fast pages load on some visits. Neither uses cookies or tracks you across sites, and neither records what you type.</p>
 <h2>No ads</h2><p>This site runs no ads and no ad trackers. It's kept alive by player donations through <a href="https://buymeacoffee.com/goldenboypro" rel="noopener">Buy Me a Coffee</a>, which has its own privacy policy if you choose to donate.</p>
 <h2>Contact</h2><p><a href="mailto:robertlazau@gmail.com">robertlazau@gmail.com</a></p>'''
