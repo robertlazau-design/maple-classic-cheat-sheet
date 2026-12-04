@@ -2,6 +2,16 @@
  "entries": [
   {
    "date": "2026-12-04",
+   "title": "Where to train, right on your build page 🗺️",
+   "items": [
+    "Every build page now has its own Where to train list for levels 30 to 70.",
+    "Each pick is a map where monsters die in one or two hits, so it can sit below your level.",
+    "Under 30, the main leveling route still works for every class.",
+    "Find it with the new Where to train link at the top of any build."
+   ]
+  },
+  {
+   "date": "2026-12-04",
    "title": "You asked: who drops Amethyst? 💎",
    "items": [
     "A player asked who drops Amethyst, so the Crafting page answers it now.",
