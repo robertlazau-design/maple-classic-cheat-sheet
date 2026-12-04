@@ -2,7 +2,7 @@
   "meta": {
     "confidence": "medium",
     "note": "Recipes and EXP from NiaMeowDB's crafting database (290 recipes usable at launch). Drop sources are community-reported on NiaMeowDB, so treat them as good places to look, not exact rates.",
-    "sources": ["https://meowdb.com/msclassic/crafting", "https://meowdb.com/msclassic/crafting/exp-table", "https://meowdb.com/msclassic/item-db/safe-to-sell", "https://meowdb.com/msclassic/guides/crafting-efficiency-guide"]
+    "sources": ["https://meowdb.com/msclassic/crafting", "https://meowdb.com/msclassic/crafting/exp-table", "https://meowdb.com/msclassic/item-db/safe-to-sell", "https://meowdb.com/msclassic/guides/crafting-efficiency-guide", "https://meowdb.com/msclassic/item-db/321"]
   },
   "items": {
     "Bronze Ore": {"icon": 4010000, "from": ["Horny Mushroom", "Snail", "Orange Mushroom", "Stump"]},
@@ -14,6 +14,7 @@
     "Gold Ore": {"icon": 4010006, "from": ["Zombie Mushroom", "Blue Mushroom", "Pig", "Cold Eye"]},
     "Garnet Ore": {"icon": 4020000, "from": ["Stirge", "Dark Stump", "Fire Boar", "Snail"]},
     "Topaz Ore": {"icon": 4020006, "from": ["Horny Mushroom", "Curse Eye", "Jr. Necki", "Pig"]},
+    "Amethyst Ore": {"icon": 4020001, "from": ["Zombie Lupin", "Ribbon Pig", "Raffle", "Skeledog", "Tortie", "Blue Snail"]},
     "Emerald Ore": {"icon": 4020003, "from": ["Green Mushroom", "Zombie Mushroom", "Stump", "Lupin"]},
     "Aquamarine Ore": {"icon": 4020002, "from": ["Octopus", "Ligator", "Shroom"]},
     "Sapphire Ore": {"icon": 4020005, "from": ["Evil Eye", "Slime", "Bubbling", "Iron Hog"]},
@@ -47,7 +48,7 @@
     "Piece of Ice": {"icon": 4003002},
     "Fairy Wing": {"icon": 4003003}
   },
-  "mobs": {"Stirge": 2300100, "Dark Stump": 1110101, "Fire Boar": 3210100, "Blue Snail": 100101, "Stump": 130100, "Axe Stump": 1130100, "Dark Axe Stump": 2130100, "Ribbon Pig": 1210101, "Pig": 1210100, "Horny Mushroom": 2110200, "Snail": 100100, "Green Mushroom": 1110100, "Octopus": 1120100, "Jr. Necki": 2130103, "Zombie Mushroom": 2230101, "Blue Mushroom": 2220100, "Evil Eye": 2230100, "Slime": 210100, "Bubbling": 1210103, "Curse Eye": 3230100, "Wild Boar": 2230102, "Iron Hog": 4230103, "Jr. Wraith": 3230101, "Ligator": 3110100, "Copper Drake": 4130100, "Red Snail": 130101, "Orange Mushroom": 1210102, "Lupin": 3210800, "Shroom": 120100, "Cold Eye": 4230100, "Drake": 5130100, "Lorang": 3230102, "Malady": 5300100, "Stone Golem": 5130101},
+  "mobs": {"Stirge": 2300100, "Dark Stump": 1110101, "Fire Boar": 3210100, "Blue Snail": 100101, "Stump": 130100, "Axe Stump": 1130100, "Dark Axe Stump": 2130100, "Ribbon Pig": 1210101, "Pig": 1210100, "Horny Mushroom": 2110200, "Snail": 100100, "Green Mushroom": 1110100, "Octopus": 1120100, "Jr. Necki": 2130103, "Zombie Mushroom": 2230101, "Blue Mushroom": 2220100, "Evil Eye": 2230100, "Slime": 210100, "Bubbling": 1210103, "Curse Eye": 3230100, "Wild Boar": 2230102, "Iron Hog": 4230103, "Jr. Wraith": 3230101, "Ligator": 3110100, "Copper Drake": 4130100, "Red Snail": 130101, "Orange Mushroom": 1210102, "Lupin": 3210800, "Shroom": 120100, "Cold Eye": 4230100, "Drake": 5130100, "Lorang": 3230102, "Malady": 5300100, "Stone Golem": 5130101, "Zombie Lupin": 4230101, "Skeledog": 4230125, "Tortie": 4130101},
   "basics": [
     "Crafting opens at level 10. Each profession starts with a quest from its mentor; any character can learn all six.",
     "Crafting levels 2 to 8 need character level 5 × the crafting level (crafting 4 needs character 20, crafting 8 needs 40). Crafting is capped at level 8 at launch.",
@@ -97,7 +98,7 @@
     {"id": "arcforge", "name": "Arcforge", "emoji": "✨", "mentor": "Chrishrama", "town": "Sleepywood",
      "makes": "Cut gems from ore, Lesser scrolls for hats, tops, bottoms, shields, shoes and capes (defense), Magician wands and staffs, and the Fairy Wand. Cape stat and glove scrolls need Arcforge Lv 9-10, so they're locked until the cap rises.",
      "goodFor": "Magicians (wands and staffs), and anyone who wants to make their own scrolls",
-     "keep": [["Fragment of Magic", "10 per scroll. About 180 across the scroll recipes."], ["Leather", "3 Leather = 1 Processed Parchment, one per scroll."], ["Topaz Ore", "HP scrolls, Wizard Wand, Fairy Wand."], ["Emerald Ore", "MP scrolls and the Emerald Staff."], ["Garnet Ore", "Accuracy scrolls."], ["Diamond Ore", "DEF scrolls and the Fairy Wand (cut at level 6)."], ["Black Crystal Ore", "Earring stat scrolls (level 8). Cut Black Crystal also makes about +800 mesos."], ["Sapphire Ore", "Cape Magic DEF scroll, Sapphire Staff, Fairy Wand."], ["Aquamarine Ore", "Shoes Jump scroll, Mithril Wand."], ["Mithril Ore", "Ice Wand, Mithril Wand, Wizard Wand."], ["Silver Ore", "Sapphire, Emerald and Wizard Staffs."], ["Blue Mushroom Cap", "30 for the Metal Wand."], ["Piece of Ice", "One for the Ice Wand."], ["Fairy Wing", "One for the Fairy Wand."]],
+     "keep": [["Fragment of Magic", "10 per scroll. About 180 across the scroll recipes."], ["Leather", "3 Leather = 1 Processed Parchment, one per scroll."], ["Topaz Ore", "HP scrolls, Wizard Wand, Fairy Wand."], ["Emerald Ore", "MP scrolls and the Emerald Staff."], ["Garnet Ore", "Accuracy scrolls."], ["Amethyst Ore", "Cut it at level 5 for the Wizard Staff and the Shoes Speed scroll (level 6). Tailors need cut Amethyst for the Purple Morrican and Purple Salt Shoes."], ["Diamond Ore", "DEF scrolls and the Fairy Wand (cut at level 6)."], ["Black Crystal Ore", "Earring stat scrolls (level 8). Cut Black Crystal also makes about +800 mesos."], ["Sapphire Ore", "Cape Magic DEF scroll, Sapphire Staff, Fairy Wand."], ["Aquamarine Ore", "Shoes Jump scroll, Mithril Wand."], ["Mithril Ore", "Ice Wand, Mithril Wand, Wizard Wand."], ["Silver Ore", "Sapphire, Emerald and Wizard Staffs."], ["Blue Mushroom Cap", "30 for the Metal Wand."], ["Piece of Ice", "One for the Ice Wand."], ["Fairy Wing", "One for the Fairy Wand."]],
      "tip": "Arcforge is the gem cutter: ore → gem costs 200 to 1,200 mesos per gem, and every other profession needs gems. Each Lesser scroll costs a 10,000-meso fee plus 10 Fragment of Magic, so they're EXP crafts first.",
      "bases": "",
      "money": "Cutting Black Crystal (level 6) is profit-positive at about +800 per craft."}
@@ -107,6 +108,7 @@
     ["Can you learn every crafting profession?", "Yes. Any character can learn all six once they reach level 10, by doing each mentor's starter quest."],
     ["What is the max crafting level in Classic?", "Level 8 at launch. Each crafting level from 2 to 8 needs your character to be 5× that level, so crafting 8 needs character level 40."],
     ["What items should I not sell in MapleStory Classic?", "Ores (especially Iron, Mithril, Bronze and Gold), Leather, Animal Fur Bundles, Screws and gem ores are used by the most recipes. Snail shells and mushroom caps are needed for early hats."],
+    ["Who drops Amethyst in MapleStory Classic?", "Monsters drop Amethyst Ore, not cut Amethyst. Cut it yourself with Arcforge level 5: 1 ore plus 1,000 mesos makes 1 Amethyst. Players have confirmed the ore from Zombie Lupin (Lv 41, best at Tree Dungeon, Monkey Forest II), Ribbon Pig (Lv 10, The Rain-Forest East of Henesys), Raffle (Lv 40, Primeval Forest III), Skeledog (Lv 44, Remains <Tomb> I), Tortie (Lv 46, Hot Sand) and Blue Snail (Lv 2). It's rare, about 1 in 500 kills in old drop tables, so the Free Market is often faster: about 250 mesos per ore or 1,290 cut (NiaDB, Dec 4).", "amethyst"],
     ["How do I get Screws in MapleStory Classic?", "Weaponcrafting level 1: one Bronze Ingot plus one Iron Ingot makes 10 Screws. At level 5 you can also turn 10 Iron Hog's Metal Hooves into 3 Screws."]
   ]
 }
