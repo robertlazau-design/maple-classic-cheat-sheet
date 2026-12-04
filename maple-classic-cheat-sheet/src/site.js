@@ -95,7 +95,7 @@
 
   // ---- What's new pop-up (home page only): the newest updates.json entries, shown once per visitor per update.
   // First visit: the latest entry. Returning visitor: every entry since the one they last closed (max 2).
-  var wnData = document.getElementById("wn-data");
+  var wnData = document.getElementById("wn-data"), wnShown = false;
   if (wnData) {
     var wnList = [];
     try { wnList = JSON.parse(wnData.textContent) || []; } catch (e) {}
@@ -103,6 +103,7 @@
     wnList.forEach(function (u, i) { if (wnAt < 0 && u.k === wnSeen) wnAt = i; });
     var wnNew = wnSeen == null ? wnList.slice(0, 1) : wnList.slice(0, wnAt < 0 ? 2 : Math.min(wnAt, 2));
     if (wnNew.length) {
+      wnShown = true;
       var wn = document.createElement("aside");
       wn.className = "wn"; wn.setAttribute("role", "dialog"); wn.setAttribute("aria-labelledby", "wn-h");
       wn.innerHTML = '<div class="wn-top"><span class="wn-badge" aria-hidden="true">🍁</span><p id="wn-h"><b>What\'s new</b><span>' + esc(wnNew[0].d) + '</span></p>' +
@@ -126,6 +127,42 @@
       setTimeout(function () { wn.classList.add("on"); }, 900);
     }
   }
+
+  // ---- "We hear you" bubble: a question a player sent through the fix form, answered (PLAYER_ASK in build.py).
+  // Every page, once per visitor, until its date. Waits a page if What's new is already up, and skips the page that holds the answer.
+  var askData = document.getElementById("ask-data"), A = null;
+  try { A = askData && JSON.parse(askData.textContent); } catch (e) {}
+  var askTo = A && A.u.split("#");
+  var askToday = new Date(), askIso = askToday.getFullYear() + "-" + String(askToday.getMonth() + 1).padStart(2, "0") + "-" + String(askToday.getDate()).padStart(2, "0");
+  if (A && !wnShown && store.get("mccs-seen-ask") !== A.id && askIso <= A.until &&
+      !(location.pathname === askTo[0] && location.hash === "#" + (askTo[1] || ""))) {
+    var ask = document.createElement("aside");
+    ask.className = "ask"; ask.setAttribute("role", "dialog"); ask.setAttribute("aria-labelledby", "ask-h");
+    ask.innerHTML = '<div class="ask-top"><span class="ask-badge" aria-hidden="true">👂</span><p id="ask-h"><b>We hear you!</b><span>A player wrote in:</span></p>' +
+      '<button type="button" class="wn-x ask-x" aria-label="Close">✕</button></div>' +
+      '<p class="ask-q">“' + esc(A.q) + '”</p><p class="ask-a">' + esc(A.a) + '</p>' +
+      '<div class="ask-foot"><a class="btn btn-primary" href="' + esc(A.u) + '">' + esc(A.go || "Show me where") + ' →</a>' +
+      '<span>Ask yours with 👎 at the bottom of any page.</span></div>';
+    var askDone = function () { store.set("mccs-seen-ask", A.id); };
+    var askKey = function (ev) { if (ev.key === "Escape" && !document.querySelector(".search:not([hidden]), .more-sheet:not([hidden])")) askClose(); };
+    var askClose = function () {
+      askDone(); ask.classList.remove("on"); document.removeEventListener("keydown", askKey);
+      setTimeout(function () { ask.remove(); }, 350);
+    };
+    ask.querySelector(".ask-x").addEventListener("click", askClose);
+    ask.querySelector(".ask-foot a").addEventListener("click", function () { askDone(); if (location.pathname === askTo[0]) askClose(); });
+    document.addEventListener("keydown", askKey);
+    document.body.appendChild(ask);
+    setTimeout(function () { ask.classList.add("on"); }, 1200);
+  }
+
+  // ---- A link that points at a closed FAQ (/crafting/#amethyst) opens it, so the answer is right there
+  function openHashFaq() {
+    var t = null;
+    try { t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (t && t.tagName === "DETAILS") t.open = true;
+  }
+  openHashFaq(); addEventListener("hashchange", openHashFaq);
 
   // ---- Tap to explain: dotted words (AP, KPQ, mesos...) and the Confirmed/Likely tags open a little bubble.
   // Hover titles never show on phones, so every explanation also works with a tap or the keyboard.
@@ -322,15 +359,19 @@
       e.preventDefault();
       var msg = fbForm.message.value.trim(); if (!msg || fbForm.botcheck.checked) return;
       var subject = "Maple Guide fix: " + page;
-      if (!fbKey) { location.href = "mailto:robertlazau@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg + "\n\nPage: " + location.href); return; }
+      // Optional reply email: Web3Forms uses an "email" field as the reply-to, so Reply in Gmail goes straight to the player. Never sent to analytics.
+      var mail = fbForm.email ? fbForm.email.value.trim() : "";
+      if (!fbKey) { location.href = "mailto:robertlazau@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg + (mail ? "\n\nReply to: " + mail : "") + "\n\nPage: " + location.href); return; }
       var btn = fbForm.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+      var sendBody = { access_key: fbKey, subject: subject, from_name: "Maple Classic Guide", page: location.href, message: msg };
+      if (mail) sendBody.email = mail;
       fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: fbKey, subject: subject, from_name: "Maple Classic Guide", page: location.href, message: msg }) })
+        body: JSON.stringify(sendBody) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.success) throw new Error(d.message || "failed");
           ev("Fix Sent", { page: page });
-          fb.innerHTML = '<p class="fb-q">Got it, thank you! 🍁</p><p class="muted">We check every report against the game and log fixes on <a href="/updates/">What\'s new</a>.</p>';
+          fb.innerHTML = '<p class="fb-q">Got it, thank you! 🍁</p><p class="muted">' + (mail ? "We'll email you back. " : "") + 'We check every report against the game and log fixes on <a href="/updates/">What\'s new</a>.</p>';
           toast("Fix sent! +5 EXP");
         })
         .catch(function () { btn.disabled = false; btn.textContent = "Send fix"; toast("Couldn't send. Try again in a sec?"); });

@@ -416,6 +416,9 @@ h2:hover .linkbtn,h3:hover .linkbtn,.linkbtn:focus-visible{opacity:1}
 .fb-form label{font-weight:700;color:var(--ink)}
 .fb-form textarea{font:500 16px var(--font);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical;min-height:84px}
 .fb-form textarea:focus{outline:none;border-color:var(--maple)}
+.fb-form input[type=email]{font:500 16px var(--font);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px}
+.fb-form input[type=email]:focus{outline:none;border-color:var(--maple)}
+.fb-opt{font-weight:500;color:var(--muted)}
 .fb-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .fb-note{font-size:13px;color:var(--muted)}
 .fb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -848,6 +851,22 @@ abbr[title]:focus-visible,.chip[title]:focus-visible{outline:2px solid var(--map
 .wn-foot a:not(.btn){font-weight:800;font-size:14px;color:var(--maple-deep)}
 @media (max-width:760px){.wn{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-height:55vh;transition:opacity .25s,translate .25s,bottom .25s}.tb-hidden .wn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.wn{transition:none}}
+/* "We hear you" bubble (PLAYER_ASK in build.py): a speech bubble under the header, top right; full width on phones */
+.ask{position:fixed;top:84px;right:20px;z-index:46;width:min(340px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border-radius:18px;border:2px solid var(--maple);box-shadow:0 22px 50px -16px rgba(30,15,5,.6);padding:10px 14px 14px;opacity:0;transform:translateY(-12px) scale(.96);transform-origin:90% 0;pointer-events:none;transition:opacity .3s var(--cut,ease),transform .35s var(--cut,ease)}
+.ask::before{content:"";position:absolute;top:-9px;right:34px;width:14px;height:14px;background:var(--surface);border-left:2px solid var(--maple);border-top:2px solid var(--maple);transform:rotate(45deg);border-radius:3px 0 0 0}
+.ask.on{opacity:1;transform:none;pointer-events:auto}
+.ask-top{display:flex;align-items:center;gap:10px;margin-right:-8px}
+.ask-badge{font-size:22px;line-height:1}
+.ask-top p{margin:0;flex:1;display:flex;flex-direction:column}
+.ask-top p b{font-size:17px}
+.ask-top p span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ask-q{margin:8px 0 4px;font-weight:800;font-size:16px}
+.ask-a{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--body)}
+.ask-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ask-foot .btn{min-height:42px;padding:0 18px;font-size:15px}
+.ask-foot span{font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.ask{top:76px;left:12px;right:12px;width:auto}.ask::before{right:28px}}
+@media (prefers-reduced-motion:reduce){.ask{transition:none;transform:none}}
 
 /* Pop out: a narrow window that sits beside the game (wide screens only; site.js adds .pop on <html>) */
 .pop-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0;font-size:13.5px}
@@ -858,7 +877,7 @@ abbr[title]:focus-visible,.chip[title]:focus-visible{outline:2px solid var(--map
 .pop main{padding-top:10px}
 .pop-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;font:700 12.5px var(--font);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
 .pop-bar a{color:var(--muted);text-decoration:none}
-.pop .wn{display:none!important}
+.pop .wn,.pop .ask{display:none!important}
 /* Grind spots: "Too crowded?" backups under each route tip */
 .route .crowd{font-size:14.5px;line-height:1.5;padding:7px 11px;border-radius:10px;background:var(--gold-soft);border-left:3px solid var(--gold)}
 .route .crowd b:first-child{color:var(--gold)}

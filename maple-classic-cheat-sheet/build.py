@@ -15,6 +15,12 @@ COFFEE_GO = "/go/coffee/"  # coffee buttons go through this page so Web Analytic
 # The tip ask names the next thing players are waiting for. Update it after each patch; past "until" it falls back to the plain ask.
 TIP_ASK = {"until": "2026-12-09", "head": "Guilds and the Hollow PQ arrive Dec 9.", "text": "A coffee helps get both guides up that day. The guide has no ads and runs on players."}
 TIP_PLAIN = {"head": "No ads. Powered by players.", "text": "If this page helped, a coffee keeps the guide free and updated every patch."}
+# "We hear you" bubble: answers a question a player sent through the fix form, on every page until "until" (site.js also checks the date).
+# The fix form's email box is optional, so this bubble reaches players who left it blank. Give a new question a new "id": site.js remembers
+# the last one each visitor closed (mccs-seen-ask). Set PLAYER_ASK = None to turn it off.
+PLAYER_ASK = {"id": "2026-12-04-amethyst", "until": "2026-12-18", "q": "Who drops Amethyst?",
+              "a": "Monsters drop Amethyst Ore. Zombie Lupin, Ribbon Pig, Raffle and Skeledog are the most confirmed. Cut it into Amethyst at Arcforge Lv 5.",
+              "u": "/crafting/#amethyst", "go": "Show me where"}
 # Most visitors read on a computer next to the game, so walkthroughs and the leveling route can open in a narrow side window. site.js shows it on wide screens only.
 POP_BTN = '<p class="pop-row" data-pop-row data-pagefind-ignore hidden><button type="button" class="btn btn-ghost sm" data-pop>⧉ Pop out next to the game</button><span class="muted">Opens this page in a small window you can park beside MapleStory.</span></p>'
 CHECKED = "Dec 1, 2026"
@@ -256,7 +262,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 <div class="more-sheet" id="more-sheet" hidden><div class="more-box" tabindex="-1" role="dialog" aria-modal="true" aria-label="All guides"><p class="more-h"><b>All guides</b><button type="button" class="search-x" data-more-close aria-label="Close menu">Close</button></p>{more}</div></div>
 <div class="search" id="search" hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
 <input id="q" type="search" placeholder="Try: assassin, mushmom, level 35, scrolls" autocomplete="off" aria-label="Search the guide"><button type="button" class="search-x" data-close aria-label="Close search">Esc</button>
-<ul id="hits" role="listbox"></ul></div></div>
+<ul id="hits" role="listbox"></ul></div></div>{ask_data(path)}
 <script src="/site.js" defer></script>
 </body>
 </html>"""
@@ -267,6 +273,12 @@ def coffee_btn(big=False):
 
 def tip_ask():
     return TIP_ASK if TODAY <= TIP_ASK["until"] else TIP_PLAIN
+
+def ask_data(path):
+    """The "We hear you" bubble's data (src/site.js shows it once per visitor). Empty once PLAYER_ASK is None or past its date."""
+    if not PLAYER_ASK or path in NO_INDEX or TODAY > PLAYER_ASK["until"]: return ""
+    data = json.dumps(PLAYER_ASK, ensure_ascii=False).replace("</", "<\\/")
+    return f'\n<script type="application/json" id="ask-data">{data}</script>'
 
 def build_go():
     """/go/coffee/: a pass-through page. Web Analytics records the visit, then it forwards to Buy Me a Coffee."""
@@ -718,6 +730,8 @@ def feedback(path):
 <div class="fb-btns"><button type="button" class="fb-b" data-fb="up">👍 Yep</button><button type="button" class="fb-b" data-fb="down">👎 Something's off</button></div>
 <form class="fb-form" hidden><label for="fbm">What did you see in game?</label>
 <textarea id="fbm" name="message" rows="3" maxlength="1500" required placeholder="e.g. Ant Tunnel I beats Ant Tunnel II at level 25, I get about 40k EXP an hour there"></textarea>
+<label for="fbe">Your email <span class="fb-opt">(optional, so we can answer you)</span></label>
+<input id="fbe" name="email" type="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
 <input type="checkbox" name="botcheck" class="fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="fb-row"><button type="submit" class="btn btn-primary">Send fix</button><span class="fb-note">Goes straight to us. No account needed.</span></div></form>
 </section>"""
@@ -795,7 +809,9 @@ def build_crafting():
 <p>{e(p["makes"])} <b>Best for:</b> {e(p["goodFor"])}.</p>
 <h3>Leveling {e(p["name"])}? Keep these</h3>
 <ul class="keep">{keep}</ul>{extra}</section>'''
-    faq = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in C["faq"])
+    # An FAQ entry can carry a third value, an anchor id (e.g. "amethyst" → /crafting/#amethyst); site.js opens it on arrival
+    faq_id = lambda f: f' id="{e(f[2])}"' if len(f) > 2 else ""
+    faq = "".join(f'<details class="faq"{faq_id(f)}><summary>{e(f[0])}</summary><p>{e(f[1])}</p></details>' for f in C["faq"])
     body = f"""<h1>MapleStory Classic Crafting Guide: What to Keep for Every Profession</h1>
 <p class="lede">Six professions, 290 launch recipes, and one rule: stop vendoring the wrong drops. Pick your profession and see exactly which items to hold on to, and which monsters drop them.</p>
 <p class="stamp"><b>✓ Checked {CHECKED}</b><span>Launch recipes, crafting levels 1 to 8. {conf(C["meta"]["confidence"])}</span></p>
@@ -811,7 +827,7 @@ def build_crafting():
 <p class="muted" style="margin-top:16px">{e(C["meta"]["note"])} Item and monster art from maplestory.io (classic sprites; a few Classic-only items use a stand-in icon).</p>
 {srcs(C["meta"]["sources"])}"""
     schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in C["faq"]]}
+        {"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1]}} for f in C["faq"]]}
     side = '<div class="card"><h3>Professions</h3>' + "".join(f'<p><a href="#{p["id"]}">{p["emoji"]} {e(p["name"])}</a></p>' for p in C["professions"]) + "</div>"
     write("/crafting/", page("/crafting/", "MapleStory Classic Crafting Guide: What to Keep and Sell",
                              "MapleStory Classic crafting: what to keep for Smithing, Weaponcrafting, Tailoring, Woodcrafting, Leatherworking and Arcforge, and where it drops.", body,
@@ -1506,8 +1522,9 @@ def build_static():
 <h2>Not affiliated with Nexon</h2><p>This is an unofficial fan site. MapleStory and related names are trademarks of Nexon Korea Corporation and Nexon America Inc.</p>'''
     write("/about/", page("/about/", "About & Sources | Maple Classic Guide", "Where the Maple Classic Guide gets its MapleStory Classic data, how we mark what's confirmed, and how to send us a fix. No ads, kept alive by players.", about, crumbs=[("/", "Guide"), (None, "About")]))
     priv = f'''<h1>Privacy policy</h1><p>Last updated {CHECKED}.</p>
-<p>This site doesn't ask for accounts or personal information. Your last job and level in the "Your run" picker, your quest ticks and whether you turned game sounds on are saved only in your own browser.</p>
+<p>This site doesn't ask for accounts. Your last job and level in the "Your run" picker, your quest ticks and whether you turned game sounds on are saved only in your own browser.</p>
 <h2>Analytics</h2><p>We use Vercel Web Analytics to count page views and a few anonymous taps, like the coffee button and "Was this page right?". The coffee button first opens a short page on this site, so the tap counts as one page view, then sends you on to Buy Me a Coffee. Vercel Speed Insights measures how fast pages load on some visits. Neither uses cookies or tracks you across sites, and neither records what you type.</p>
+<h2>Fixes and questions</h2><p>When you send something with "Something's off", your message and the page you were on reach us through Web3Forms, a form service. Adding your email is optional. If you add it, we use it only to answer you.</p>
 <h2>No ads</h2><p>This site runs no ads and no ad trackers. It's kept alive by player donations through <a href="https://buymeacoffee.com/goldenboypro" rel="noopener">Buy Me a Coffee</a>, which has its own privacy policy if you choose to donate.</p>
 <h2>Contact</h2><p><a href="mailto:robertlazau@gmail.com">robertlazau@gmail.com</a></p>'''
     write("/privacy/", page("/privacy/", "Privacy Policy | Maple Classic Guide", "Privacy policy for the Maple Classic Guide: no accounts, no ads, no ad trackers and cookie-free analytics. Your settings stay on your own device.", priv, crumbs=[("/", "Guide"), (None, "Privacy")]))
@@ -1569,6 +1586,7 @@ def main():
             {"t": "KPQ: Kerning City Party Quest guide", "u": "/party-quest/", "k": "page", "x": "kpq party quest cloto coupons king slime squishy shoes combos"},
             {"t": "Quests: best quests by level", "u": "/quests/", "k": "page", "x": "quest exp rewards citizenship"},
             {"t": "Price check: what's my item worth?", "u": "/prices/", "k": "page", "x": "price check prices worth value item cost sell mesos live market"},
+            {"t": "Who drops Amethyst (and Amethyst Ore)?", "u": "/crafting/#amethyst", "k": "Crafting", "d": "Zombie Lupin, Ribbon Pig, Raffle, Skeledog and more. Cut it at Arcforge Lv 5", "x": "amethyst ore gem purple drop drops dropped who where get farm arcforge cut"},
             {"t": "This week's best money farms", "u": "/prices/#farms", "k": "Mesos", "x": "farm farming money mesos best mob drops profit weekly"},
             {"t": "Money making: how to make mesos", "u": "/money-making/", "k": "page", "x": "mesos money free market prices merch farm sell"},
             {"t": "Citizenship and housing", "u": "/citizenship/", "k": "page", "x": "citizenship housing house home grade henesys kerning arthur roxy donation community board"},
