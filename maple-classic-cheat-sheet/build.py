@@ -157,7 +157,7 @@ LEAVES = '<div class="leaves" aria-hidden="true">' + "".join(
 HOUSE = '<svg class="house" viewBox="0 0 120 110" aria-hidden="true"><path fill="currentColor" d="M60 4C28 4 6 24 6 46c0 6 4 9 10 9h88c6 0 10-3 10-9C114 24 92 4 60 4z"/><rect x="26" y="55" width="68" height="48" rx="10" fill="currentColor"/><rect x="50" y="70" width="20" height="33" rx="10" fill="#fff" opacity=".5"/></svg>'
 LEAF_SM = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2l2.6 5.4 4.2-2-1 5.6 5.2-1.6-2.6 4.6 4.6 1.6-6 3.6 1.4 3.2-6.2-1.2.4 6.8h-5.2l.4-6.8-6.2 1.2 1.4-3.2-6-3.6 4.6-1.6L5 9.4l5.2 1.6-1-5.6 4.2 2z"/></svg>'
 
-NAV = [("/", "Home"), ("/events/", "Events & patches"), ("/leveling/", "Grind spots"), ("/jobs/", "Builds"), ("/tier-list/", "Tier list"), ("/bosses/", "Bosses"), ("/party-quest/", "KPQ"), ("/quests/", "Quests"), ("/citizenship/", "Citizenship"), ("/money-making/", "Mesos"), ("/prices/", "Price check"), ("/free-market/", "Market"), ("/crafting/", "Crafting"), ("/job-advancement/", "Job up"), ("/secrets/", "Secrets"), ("/classic-rules/", "Rules")]
+NAV = [("/", "Home"), ("/events/", "Events & patches"), ("/leveling/", "Leveling guide"), ("/jobs/", "Builds"), ("/tier-list/", "Tier list"), ("/bosses/", "Bosses"), ("/party-quest/", "KPQ"), ("/quests/", "Quests"), ("/citizenship/", "Citizenship"), ("/money-making/", "Mesos"), ("/prices/", "Price check"), ("/free-market/", "Market"), ("/crafting/", "Crafting"), ("/job-advancement/", "Job up"), ("/secrets/", "Secrets"), ("/classic-rules/", "Rules")]
 
 MORE_EMOJI = {"/events/": "📰", "/citizenship/": "🏠", "/free-market/": "🏪", "/leveling/": "🗺️", "/jobs/": "⚔️", "/tier-list/": "🏆", "/bosses/": "👑", "/party-quest/": "🎟️", "/quests/": "📜", "/money-making/": "💰", "/prices/": "🔎",
               "/crafting/": "⚒️", "/job-advancement/": "⬆️", "/secrets/": "🤫", "/classic-rules/": "📏"}
@@ -166,7 +166,7 @@ MORE_EMOJI = {"/events/": "📰", "/citizenship/": "🏠", "/free-market/": "�
 # Dec 2: News folded into Events, and the two tools moved onto the pages they serve (EXP calculator → /leveling/#exp, scroll simulator → /classic-rules/#scrolls).
 NAV_GROUPS = [
     ("News", [("/events/", "Events & patch notes", "What's on, patch notes, key dates"), ("/updates/", "What's new", "Changes to this guide")]),
-    ("Leveling", [("/leveling/", "Grind spots", "Where to train, plus the EXP calculator"), ("/quests/", "Quests", "Best quests by level"), ("/party-quest/", "KPQ", "Party quest: every answer and combo"), ("/bosses/", "Bosses", "Respawn timers and drops")]),
+    ("Leveling", [("/leveling/", "Leveling guide", "Where to train, plus the EXP calculator"), ("/quests/", "Quests", "Best quests by level"), ("/party-quest/", "KPQ", "Party quest: every answer and combo"), ("/bosses/", "Bosses", "Respawn timers and drops")]),
     ("Classes", [("/jobs/", "Builds", "AP and SP for all 10 jobs"), ("/tier-list/", "Tier list", "Best class for how you play"), ("/job-advancement/", "Job up", "1st and 2nd job tests")]),
     ("Mesos", [("/prices/", "Price check", "What it's worth + the money farms"), ("/money-making/", "Mesos", "What sells and what to keep"), ("/free-market/", "Market", "Shops, prices and scams"), ("/crafting/", "Crafting", "What each profession needs"), ("/citizenship/", "Citizenship", "Grades, perks and housing")]),
     ("More", [("/secrets/", "Secrets", "Hidden maps and jump quests"), ("/classic-rules/", "Rules", "How Classic works, scroll simulator")]),
@@ -449,7 +449,7 @@ def build_home():
              "fits": {j["id"]: [c["id"], j["id"]] + (["magician (ice)"] if j["id"] == "il-wizard" else []) for c, j in ALLJOBS},
              "tagNames": BEST_NAMES,
              "api": API}
-    cards = [("/leveling/", "🗺️ Grind spots", "Where to train at every level, 1 to 100, and how long each level takes.", "mob/1210103"),
+    cards = [("/leveling/", "🗺️ Leveling guide", "Where to train at every level, 1 to 100, and how long each level takes.", "mob/1210103"),
              ("/jobs/", "⚔️ Builds", "AP + SP for all 10 jobs. Resets cost 7,000 NX, so don't wing it.", "npc/1012100"),
              ("/tier-list/", "🏆 Tier list", "Best class for grinding, bossing, parties or your first run.", "npc/1022000"),
              ("/crafting/", "⚒️ Crafting", "What to keep for each profession, and where it drops. Stop vendoring Iron Ore.", "npc/1022003"),
@@ -473,7 +473,7 @@ def build_home():
             ("npc", 1022000, "npc", 2, 58, 1.9, 0), ("npc", 1032001, "npc", 27, 50, 1.6, .6), ("npc", 1012100, "npc", 49, 58, 1.9, 1.1), ("npc", 1072003, "npc", 72, 56, 2.0, 1.6)]
     castimg = "".join(f'<img src="{API}/{kind}/{i}/render/stand" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()" style="left:{left}%;top:{top}%;--k:{k};--d:{d}s">' for _, i, kind, left, top, k, d in cast)
     hero = f'''<section class="hero"><div class="wrap">
-<div class="hero-copy">{HOUSE}<p class="kicker" data-launch>Classic World · launches Oct 21</p><h1>MapleStory Classic<br>Guide</h1>
+<div class="hero-copy">{HOUSE}<p class="kicker" data-launch>Classic World · launches Oct 21</p><h1>MapleStory Classic <br>Guide</h1>
 <p class="sub">Pick your class. Get your build, your grind spot and the secrets. That's it.</p>
 <div class="btns"><a class="btn btn-primary" href="#run">Start here {LEAF_SM}</a><button class="btn btn-ghost" type="button" data-search>Search anything</button></div>
 {stamp()}</div>
@@ -498,7 +498,7 @@ def build_home():
 <div class="facts" style="margin-top:28px"><div><b>Lv 100</b><span>Level cap</span></div><div><b>1st + 2nd job</b><span>3rd job planned for 2027</span></div><div><b>Victoria Island</b><span>Plus Maple Island; no Ossyria yet</span></div><div><b>7,000 NX</b><span>Per AP or SP reset</span></div></div>
 <details style="margin-top:20px"><summary>What's different in Classic (60-second version)</summary><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in JOBS["classicChanges"][:8])}</ul></details>'''
     write("/", page("/", "MapleStory Classic Guide: Leveling, Builds & Secrets (2026)",
-                    "MapleStory Classic World guide: pick your class and level, then get your build, where to train and the secrets you'll miss. All 10 jobs, made for phones.", body, hero=hero))
+                    "MapleStory Classic World guide: pick your class and level, then get your build, where to train, quests and events. All 10 jobs, free and no ads.", body, hero=hero))
 
 def build_leveling():
     route = sorted(LEV["route"], key=lambda r: (r["from"], r["to"]))
@@ -511,7 +511,7 @@ def build_leveling():
     more = [("/party-quest/", "🎟️ KPQ from level 21", "Grab 3 friends. Half a level a run in your low 20s, and every answer's on the page.", "npc/9020000"),
             ("/quests/", "📜 Quests worth doing", "Free EXP and gear by level, plus the ones to skip.", "npc/1012101"),
             ("/bosses/", "👑 Bosses and timers", "Where each boss spawns, how to walk there and when it's back.", "mob/6130101")]
-    body = f'''<h1>Where to Train in MapleStory Classic, Level 1 to 100</h1>
+    body = f'''<h1>MapleStory Classic Leveling Guide: Where to Train, Level 1 to 100</h1>
 <p class="lede">Tell us your level. We'll show you the spot, how to walk there map by map, and what to hit. Want to know how long a level takes? Try the <a href="#exp">EXP calculator</a>.</p>
 {stamp()}{POP_BTN}
 <div class="lvpick" id="quick"><label for="pick-lv">I'm level</label><div class="pick-row"><input id="pick-lv" type="number" inputmode="numeric" min="1" max="100" placeholder="23" aria-describedby="pick-out"><button type="button" class="btn btn-primary" id="pick-go">Show me where</button></div><p class="pick-out" id="pick-out" aria-live="polite">Or tap a level range below.</p></div>
@@ -526,10 +526,11 @@ def build_leveling():
 {endgame_html()}
 <h2 id="tips">Tips that save you time</h2><ul>{tips}</ul>
 <details id="map" style="margin-top:20px"><summary>What's in the game right now</summary><table class="tbl" style="margin-top:10px"><thead><tr><th>Region</th><th>Status</th><th>Notes</th></tr></thead><tbody>{regions}</tbody></table></details>'''
-    write("/leveling/", page("/leveling/", "MapleStory Classic Training Spots: Where to Level 1–100",
-                             "Type your level and get the best MapleStory Classic training spot, the monsters there and the walk from town, map by map. Levels 1 to 100, every class.", body,
+    # Bing (Dec 4): "leveling guide" and "training guide" are this page's top searches, so the title and H1 lead with them.
+    write("/leveling/", page("/leveling/", "MapleStory Classic Leveling Guide: Training Spots 1–100",
+                             "MapleStory Classic leveling and training guide: type your level and get the best spot, the monsters there and the walk from town, map by map. Lv 1 to 100.", body,
                              crumbs=[("/", "Guide"), (None, "Leveling")],
-                             schema={"@context": "https://schema.org", "@type": "Article", "headline": "MapleStory Classic Training Spots: Where to Level 1–100"}))
+                             schema={"@context": "https://schema.org", "@type": "Article", "headline": "MapleStory Classic Leveling Guide: Training Spots 1–100"}))
 
 def mage_pick_html():
     MP = JOBS["magicianPick"]
@@ -543,6 +544,21 @@ def glance(j):
     if not at: return ""
     pts = " · ".join(f"Lv{lv} {'{}/{}'.format(*stats_at(at, lv))}" for lv in (10, 20, 30, 40, 50, 60, 70))
     return f'<p class="callout" style="margin-top:12px"><b>Base {names[0]} / {names[1]} at a glance:</b> {pts}. Before gear.</p>'
+
+def train_html(j):
+    """Where to train from 30 to 70 on a job's own page, from its picks in leveling.json classNotes (also on /leveling/#class-<job>).
+    Bing sends clicks to the job pages, so each one carries its own training spots instead of only linking out."""
+    n = next((x for x in LEV["classNotes"] if x["job"] == j["id"]), None)
+    if not n: return ""
+    a = "an" if j["name"][0] in "AEIOU" else "a"
+    rows = "".join(f'<li><b>Lv {lo if lo == hi else f"{lo}–{hi}"}:</b> {e(tidy(t))}</li>' for lo, hi, t in n["lines"])
+    return (f'<h2 id="where-to-train">Where to train as {a} {e(j["name"])} 🗺️</h2>'
+            f'<p>Under level 30, follow the <a href="/leveling/#route">main leveling route</a>. It works for every class. From 30, these are the {e(j["name"])} picks. {e(tidy(n["note"]))} {conf(n.get("confidence"))}</p>'
+            f'<ul>{rows}</ul>'
+            '<p class="muted">Each pick is a map where a sample build kills everything in one or two hits, so it can sit below your level. Fast, safe kills beat slow fights. '
+            f'The level 70 picks assume endgame gear{", and most of the Cleric set isn&#39;t out until Ossyria opens" if j["id"] == "cleric" else ""}. '
+            f'Need the walk from town, or a backup when a map is packed? The <a href="/leveling/">leveling guide</a> has both for its route spots, plus <a href="/leveling/#class-{e(j["id"])}">the picks for every class</a>.</p>'
+            + srcs(n.get("source")))
 
 def build_jobs():
     CR = JOBS["creation"]
@@ -565,12 +581,12 @@ def build_jobs():
         blocks += f'''<h2 id="{e(c["id"])}">{e(c["name"])}</h2><div class="npc-row">{npc_img(cn[0], cn[1])}<span>{e(cn[1])}, {e(fj["town"])}</span></div>
 <p><b>1st job:</b> level {e(fj["level"])} with {e(fj["npc"])} in {e(fj["town"])}. {e(tidy(fj["notes"]))}</p>
 <div class="grid">{jobs}</div>{mage_pick_html() if c["id"] == "magician" else ""}'''
-    body = f'''<h1>MapleStory Classic Job Builds</h1>
+    body = f'''<h1>MapleStory Classic Classes &amp; Job Builds</h1>
 <p class="lede">Where your first 9 points go when you make a character, then AP and SP plans for every 2nd job. You place every point by hand in Classic, and a reset costs 7,000 NX, so plan before you click. Still choosing? See the <a href="/tier-list/">tier list</a>.</p>
 {stamp()}<div class="toc"><a href="#start">New character</a>{"".join(f'<a href="#{e(c["id"])}">{e(c["name"])}</a>' for c in JOBS["classes"])}</div>{start_html}{blocks}
 <h2>What changed for jobs in Classic</h2><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in JOBS["classicChanges"])}</ul>'''
-    write("/jobs/", page("/jobs/", "MapleStory Classic Builds: Stats & Skills for All 10 Jobs",
-                         "MapleStory Classic builds for all 10 jobs: starting stats, then where to put your stats (AP) and skills (SP) for every Warrior, Magician, Bowman and Thief.", body,
+    write("/jobs/", page("/jobs/", "MapleStory Classic Classes & Builds for All 10 Jobs",
+                         "MapleStory Classic classes and builds: starting stats, then where to put your stats (AP) and skills (SP) for all 10 Warrior, Magician, Bowman and Thief jobs.", body,
                          crumbs=[("/", "Guide"), (None, "Job builds")]))
     for c, j in ALLJOBS:
         def steps(lst):
@@ -592,7 +608,7 @@ def build_jobs():
 <div><dt>Job up</dt><dd>Level {e(adv["level"])}, {e(adv["npc"])} in {e(adv["town"])}</dd></div>
 <div><dt>Good at</dt><dd>{e(tidy(j["pros"][0]))}</dd></div>
 <div><dt>Watch out</dt><dd>{e(tidy(j["cons"][0]))}</dd></div></dl></section>
-<div class="toc">{'<a href="#how-to-level">How to level</a>' if j.get("leveling") else ""}<a href="#ap">AP build</a><a href="#sp">SP build</a><a href="#adv">Job advancement</a><a href="#pros">Pros &amp; cons</a>{'<a href="#which-magician">Which Magician?</a>' if c["id"] == "magician" else ""}</div>
+<div class="toc">{'<a href="#how-to-level">How to level</a>' if j.get("leveling") else ""}<a href="#ap">AP build</a><a href="#sp">SP build</a><a href="#adv">Job advancement</a><a href="#where-to-train">Where to train</a><a href="#pros">Pros &amp; cons</a>{'<a href="#which-magician">Which Magician?</a>' if c["id"] == "magician" else ""}</div>
 {f'<h2 id="how-to-level">How to level a {e(j["name"])} 📈</h2><ol class="musts">{"".join(f"<li>{e(x)}</li>" for x in j["leveling"])}</ol>' if j.get("leveling") else ""}
 <h2 id="ap">AP build</h2><p class="callout">{e(tidy(j["ap"]["summary"]))}</p>
 <ol class="steps" style="margin-top:12px">{steps(j["ap"]["steps"])}</ol>
@@ -602,12 +618,13 @@ def build_jobs():
 <h2 id="adv">Job advancement</h2><div class="pics">{map_img(IMG["testMap"][c["id"]], "2nd job test map")}<div class="sprites">{npc_img(IMG["classNpc"][c["id"]][0], IMG["classNpc"][c["id"]][1])}</div></div><p><b>1st job:</b> level {e(c["firstJob"]["level"])}, {e(c["firstJob"]["npc"])} in {e(c["firstJob"]["town"])}.</p>
 <p><b>2nd job:</b> level {e(adv["level"])}, {e(adv["npc"])} in {e(adv["town"])}. {e(tidy(adv["test"]))}</p>
 {mage_pick_html() if c["id"] == "magician" else ""}
+{train_html(j)}
 <h2 id="pros">Pros &amp; cons</h2><div class="pc"><div class="card"><h3>Pros</h3><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in j["pros"])}</ul></div><div class="card"><h3>Cons</h3><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in j["cons"])}</ul></div></div>
 <p style="margin-top:20px">How does {e(j["name"])} rank? See the <a href="/tier-list/">MapleStory Classic tier list</a>.</p>
 <p>Other {e(c["name"])} jobs: {" · ".join(f'<a href="/jobs/{e(x["id"])}/">{e(x["name"])}</a>' for x in c["jobs"] if x["id"] != j["id"])}</p>
 {srcs(j.get("sources"))}'''
         write(f"/jobs/{j['id']}/", page(f"/jobs/{j['id']}/", job_title(j["name"]),
-                                        f"MapleStory Classic {j['name']} build: where to put your stats (AP) each level, skill order (SP) for 1st and 2nd job, job advancement, pros and cons.", body,
+                                        f"MapleStory Classic {j['name']} build: stats (AP) and skills (SP) for 1st and 2nd job, where to train from 30 to 70, job advancement, pros and cons.", body,
                                         crumbs=[("/", "Guide"), ("/jobs/", "Job builds"), (None, j["name"])], side_extra=side,
                                         schema={"@context": "https://schema.org", "@type": "Article", "headline": f"{j['name']} Build Guide: MapleStory Classic"}))
 
@@ -1142,8 +1159,13 @@ def build_quest_pages():
                 + "</nav>")
 
         title = g.get("title") or quest_title(card["name"])  # an entry's own title/desc win (written from what people search, e.g. Bing)
-        desc = f"How to do {card['name']} in MapleStory Classic, step by step: start at {st['npc']} in {st['town'] or st['map']} (Lv {lv}), what to bring, where it drops and every reward."
+        tail = f"start at {st['npc']} in {st['town'] or st['map']} (Lv {lv}), what to bring, where it drops and every reward."
+        desc = f"How to do {card['name']} in MapleStory Classic, step by step: {tail}"
         if len(desc) > 160: desc = f"{card['name']} in MapleStory Classic, step by step: where to start, what to bring, every step and every reward."
+        if not 120 <= len(desc) <= 158:  # search snippets cut past 158, and under 120 wastes the space; pages already in range keep their text
+            desc = next((d for d in (f"{card['name']} in MapleStory Classic, step by step: {tail}",
+                                     f"{card['name']} in MapleStory Classic (Lv {lv}+), step by step: who to talk to, what to bring, where it drops and every reward.")
+                         if 120 <= len(d) <= 158), desc)
         desc = g.get("desc") or desc
         ingame = f'{e(g["inGame"]).rstrip(".")}. ' if g["inGame"] else ""
         body = (f'<h1>{e(card["name"])}: step-by-step guide</h1><p class="lede">{e(g["summary"])}</p>'
@@ -1388,7 +1410,7 @@ def build_events():
         hsteps += f'<li class="stage"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3>{f"<div class=sprites>{art}</div>" if art else ""}<p>{e(s["do"])}</p></div></li>'
     maybe = "".join(rw(x) for x in Hw["maybe"])
     NP = news_parts()
-    body = f"""<h1>MapleStory Classic Events &amp; Patch Notes</h1>
+    body = f"""<h1>MapleStory Classic News, Events &amp; Patch Notes</h1>
 <p class="lede">What's on in Classic World right now, how to finish each event fast, every patch in plain words, and the dates that matter.</p>
 {guide_stamp("Nexon's notices, patch notes and Discord posts, plus community recaps and player guides. ", CHECKED)}
 <div class="toc"><a href="#launch">Right now</a><a href="#now">On now</a><a href="#events">Coming up</a><a href="#deadlines">Deadlines</a><a href="#moonbunny">Moon Bunny</a><a href="#thanksgiving">Thanksgiving</a><a href="#newjourney">Daily gifts</a><a href="#patches">Patch notes</a><a href="#rules">Rule changes</a><a href="#past">Past events</a><a href="#faq">FAQ</a></div>
@@ -1436,8 +1458,8 @@ def build_events():
     side = ('<div class="card"><h3>On now</h3>' + "".join(f'<p><a href="#{ev["id"]}">{ev["emoji"]} {e(ev["name"])}</a> <span class="muted">{e(ev["when"])}</span></p>' for ev in V["now"])
             + '<h3>Coming up</h3>' + NP["side"]
             + '<h3>Ended</h3>' + "".join(f'<p><a href="#{ev["id"]}">{ev["emoji"]} {e(ev["name"])}</a></p>' for ev in V["past"]) + '<p><a href="#patches">Patch notes →</a></p></div>')
-    write("/events/", page("/events/", "MapleStory Classic Events & Patch Notes: What's On Now",
-                           "MapleStory Classic events and patch notes: Moon Bunny PQ (until Dec 9), Thanksgiving (until Dec 8), daily gifts, every patch and the key deadlines.", body,
+    write("/events/", page("/events/", "MapleStory Classic News, Events & Patch Notes",
+                           "MapleStory Classic news and events: Moon Bunny PQ (to Dec 9), Thanksgiving (to Dec 8), daily gifts, guilds on Dec 9, every patch note and key deadlines.", body,
                            crumbs=[("/", "Guide"), (None, "Events & patch notes")], schema=faq_schema(NP["faq"] + V["faq"]), side_extra=side))
 
 def build_market():
