@@ -646,7 +646,7 @@
       b.addEventListener("click", function () {
         var v = !done[q.dataset.q]; if (v) done[q.dataset.q] = 1; else delete done[q.dataset.q];
         store.set("mccs-quests", done); set(v); drawBands();
-        if (v) { toast("Quest complete! +EXP"); sfxPlay("quest"); }
+        if (v) { toast("Quest complete! +EXP"); sfxPlay("quest"); celebrate(); }
       });
     });
     drawBands();
@@ -681,12 +681,12 @@
         mine = mine.filter(function (x) { return x !== i; }); if (b.checked) mine.push(i);
         allSteps[qkey] = mine; store.set("mccs-steps", allSteps);
         b.closest("li").classList.toggle("ok", b.checked); drawQ();
-        if (b.checked && mine.length === boxes.length) { setQ(true); toast("Quest complete! +EXP"); sfxPlay("quest"); }
+        if (b.checked && mine.length === boxes.length) { setQ(true); toast("Quest complete! +EXP"); sfxPlay("quest"); celebrate(); }
         else if (b.checked) sfxPlay("tick");
       });
     });
     setQ(!!qdone[qkey]); drawQ();
-    qbtn.addEventListener("click", function () { var v = !qdone[qkey]; setQ(v); if (v) { toast("Quest complete! +EXP"); sfxPlay("quest"); } });
+    qbtn.addEventListener("click", function () { var v = !qdone[qkey]; setQ(v); if (v) { toast("Quest complete! +EXP"); sfxPlay("quest"); celebrate(); } });
   }
 
   // ---- Leveling (/leveling/): "I'm level __" picks the best spot, highlights it and scrolls there
@@ -813,6 +813,7 @@
     if (kind === "tick") tone(a, "square", 1320, t, 0.05, 0.035);
     else if (kind === "hop") tone(a, "square", 330, t, 0.16, 0.05, 990);
     else if (kind === "blip") tone(a, "square", 880, t, 0.09, 0.06, 1320);
+    else if (kind === "quest" && xmas) { [0, 0.14, 0.28].forEach(function (d, i) { tone(a, "square", 659.25, t + d, i === 2 ? 0.3 : 0.11, 0.06); }); [2637, 3136, 3520].forEach(function (f, i) { tone(a, "sine", f, t + 0.02 + i * 0.06, 0.3, 0.02); }); } // "Jin-gle bells" plus a little sleigh-bell shimmer
     else if (kind === "quest") { [659.25, 783.99, 1046.5].forEach(function (f, i) { tone(a, "square", f, t + i * 0.08, 0.13, 0.06); }); }
     else if (kind === "level") { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(a, "square", f, t + i * 0.07, 0.12, 0.07); }); tone(a, "square", 1567.98, t + 0.3, 0.28, 0.05); }
   }
@@ -898,6 +899,51 @@
     document.addEventListener("transitionend", function (e) { if (e.target.classList && e.target.classList.contains("rv-in")) e.target.classList.remove("rv", "rv-in"); });
   }
 
+  // ==== Maplemas: <html class="maplemas"> is set in <head> (SEASON in build.py: Dec 9 to Jan 5, or ?maplemas=1) ==========
+  // Falling snow (vendor/snowflakes.min.js, MIT) and a confetti burst when you finish a quest or hit a level milestone
+  // (vendor/confetti.min.js, ISC). Both load only in season, only when needed, never in the pop-out window and never for
+  // reduced motion. The snowflake button in the header turns the snow off and remembers it (mccs-snow).
+  var xmas = document.documentElement.classList.contains("maplemas");
+  var snow = null;
+  function loadJs(src, cb) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = cb; document.head.appendChild(s); }
+  function snowWanted() { return xmas && !calm && !popped && store.get("mccs-snow") !== false; }
+  function snowStart() {
+    if (!snowWanted()) return;
+    if (snow) { snow.show(); snow.start(); return; }
+    var small = mq("(max-width: 760px)") || mq("(pointer: coarse)");
+    loadJs("/vendor/snowflakes.min.js", function () {
+      if (!window.Snowflakes || snow || !snowWanted()) return;
+      // zIndex 30: above the page, below the tab bar (40), the floating windows (46+) and toasts (60)
+      snow = new window.Snowflakes({ color: "#f6f1ea", count: small ? 14 : 26, minOpacity: 0.3, maxOpacity: 0.85, minSize: 8, maxSize: 18, speed: 0.6, wind: true, rotation: true, zIndex: 30 });
+    });
+  }
+  function snowStop() { if (snow) { snow.stop(); snow.hide(); } }
+  function celebrate() {
+    if (!xmas || calm) return;
+    var fire = function () {
+      if (!window.confetti) return;
+      var base = { particleCount: 55, spread: 70, startVelocity: 42, ticks: 220, scalar: 0.9, zIndex: 58, disableForReducedMotion: true,
+                   colors: ["#e0533d", "#6fbf5f", "#f0c45e", "#f6f1ea"], shapes: ["circle", "square", "star"] };
+      window.confetti(Object.assign({}, base, { angle: 60, origin: { x: 0.08, y: 0.8 } }));
+      window.confetti(Object.assign({}, base, { angle: 120, origin: { x: 0.92, y: 0.8 } }));
+    };
+    if (window.confetti) fire(); else loadJs("/vendor/confetti.min.js", fire);
+  }
+  if (xmas) {
+    document.querySelectorAll("a.coffee").forEach(function (a) { a.textContent = "☕ Buy me a hot cocoa"; });
+    document.querySelectorAll("[data-snow]").forEach(function (b) {
+      var draw = function () { var on = store.get("mccs-snow") !== false; b.setAttribute("aria-pressed", String(on)); b.title = on ? "Snow (on)" : "Snow (off)"; };
+      draw();
+      b.addEventListener("click", function () {
+        var on = store.get("mccs-snow") === false; store.set("mccs-snow", on); draw();
+        if (on) snowStart(); else snowStop();
+        toast(on ? "Let it snow ❄" : "Snow off. Stay cozy.");
+      });
+    });
+    var later = function () { if (window.requestIdleCallback) window.requestIdleCallback(snowStart, { timeout: 2000 }); else setTimeout(snowStart, 400); };
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+  }
+
   // ---- Your run (home page)
   var dataEl = document.getElementById("finder-data");
   if (!dataEl) return;
@@ -917,7 +963,7 @@
     var el = document.createElement("div"); el.className = "levelup"; el.setAttribute("role", "status");
     el.innerHTML = "<b>LEVEL UP!</b><span>" + esc(MILESTONES[hit]) + "</span>";
     box.appendChild(el); setTimeout(function () { el.remove(); }, 2600);
-    sfxPlay("level");
+    sfxPlay("level"); celebrate();
   }
 
   // Base stats at a level, read off the build's checkpoints (job.at = [[level, stat1, stat2], ...]; points go in evenly between them)

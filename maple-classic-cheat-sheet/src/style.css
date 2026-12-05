@@ -952,6 +952,32 @@ html.draw-logo .site-h .brand .lg-fill{animation:mcg-fade-in .5s ease .95s both}
 .sfx-btn .on{display:none}
 .sfx-btn[aria-pressed=true]{color:var(--maple-ink);background:var(--maple)}
 .sfx-btn[aria-pressed=true] .on{display:inline}.sfx-btn[aria-pressed=true] .off{display:none}
+.brand .lg{position:relative;display:inline-flex;flex:none}
+
+/* ==== Maplemas: html.maplemas is set in <head> (SEASON in build.py: Dec 9 to Jan 5, or ?maplemas=1).
+   Snow (vendor/snowflakes.min.js) and the quest confetti (vendor/confetti.min.js) are started by site.js.
+   All decoration: aria-hidden, never blocks a click, and holds still for reduced motion. */
+.mm-hat,.mm-lights,.snow-btn,.mm-card{display:none}
+.maplemas .site-h .mm-hat{display:block;position:absolute;left:-1px;top:-12px;width:27px;height:20px;transform:rotate(-14deg);transform-origin:30% 90%;pointer-events:none}
+html.draw-logo.maplemas .site-h .mm-hat{animation:mm-hat-in .8s var(--reveal) 1.2s both}
+@keyframes mm-hat-in{from{opacity:0;transform:translateY(-16px) rotate(-45deg)}}
+.maplemas .snow-btn{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:999px;background:var(--surface);color:var(--muted);box-shadow:var(--shadow);cursor:pointer;margin-left:8px}
+.snow-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snow-btn[aria-pressed=true]{color:#22160e;background:#f6f1ea}
+.maplemas .mm-lights{display:flex;justify-content:space-between;position:absolute;left:0;right:0;bottom:-12px;height:15px;padding:0 3%;pointer-events:none;background:linear-gradient(#5a3a24,#5a3a24) 0 3px/100% 2px no-repeat}
+.mm-lights i{width:7px;height:10px;margin-top:4px;border-radius:50% 50% 45% 45%;background:var(--c,#e0533d);box-shadow:0 0 9px var(--c,#e0533d);animation:mm-twinkle 2.4s ease-in-out infinite}
+.mm-lights i:nth-child(4n+2){--c:#6fbf5f;animation-delay:-.6s}.mm-lights i:nth-child(4n+3){--c:#f0c45e;animation-delay:-1.2s}.mm-lights i:nth-child(4n){--c:#f6f1ea;animation-delay:-1.8s}
+.mm-lights i:nth-child(3n){animation-duration:3.2s}
+@media (max-width:760px){.mm-lights i:nth-child(n+19){display:none}}
+@keyframes mm-twinkle{50%{opacity:.3}}
+/* Snow caps on the home tiles and card grids; snow on top of the game-window title bars */
+.maplemas .tiles>.card::before,.maplemas .grid>.card::before,.maplemas .mm-card::before{content:"";position:absolute;z-index:1;top:-6px;left:16px;right:36%;height:12px;border-radius:999px;background:#f6f1ea;box-shadow:26px 6px 0 -3px #f6f1ea,60px 5px 0 -4px #f6f1ea;pointer-events:none}
+.maplemas .route li::before,.maplemas .run::before{background:linear-gradient(#f6f1ea,#f6f1ea) 0 0/100% 4px no-repeat,radial-gradient(circle at 9px 4px,#f6f1ea 3px,transparent 3.6px) 0 0/23px 9px repeat-x,linear-gradient(90deg,var(--band,var(--maple)),color-mix(in srgb,var(--band,var(--maple)) 22%,transparent) 72%);opacity:1}
+.maplemas .mm-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;position:relative;margin:0 0 18px;padding:18px 20px;border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);border:2px solid color-mix(in srgb,var(--green) 45%,var(--line))}
+.mm-card>svg{width:54px;height:54px;flex:none;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mm-card>div{flex:1 1 260px;min-width:0}.mm-card h2{margin:0 0 4px}.mm-card p{margin:0}
+.maplemas .hero .kicker::after{content:" · Happy Maplemas!"}
+@media (max-width:760px){.maplemas .sfx-btn,.maplemas .snow-btn{width:36px;height:36px;margin-left:6px}}
 
 @media (prefers-reduced-motion:reduce){
   .hero h1{animation:none;background-position:100% 0,0 0}
@@ -959,4 +985,7 @@ html.draw-logo .site-h .brand .lg-fill{animation:mcg-fade-in .5s ease .95s both}
   html.draw-logo .site-h .brand .lg-fill{animation:none}
   .rv{opacity:1;transform:none}
   @view-transition{navigation:none}
+  .mm-lights i{animation:none}
+  html.draw-logo.maplemas .site-h .mm-hat{animation:none}
+  .maplemas .snow-btn{display:none}
 }

@@ -42,6 +42,7 @@ Robert's standing ask is "fun, clear, and easy to understand and read."
 | `.../data/*.json` | All content (see below). |
 | `.../src/site.js` | Vanilla JS in one IIFE. `store.get` / `store.set` wrap localStorage with `mccs-*` keys, and `toast()` shows the little game-style popups. |
 | `.../src/style.css` | CSS variables (`--maple`, `--ink`, `--surface`, `--green-soft` and so on) plus components. |
+| `.../src/vendor/` | Open-source libraries copied in with their licenses (snow, confetti). site.js loads them on demand; see "Seasons" below. |
 
 **Data files**
 
@@ -108,6 +109,16 @@ Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, p
 | Scroll reveals | cards below the fold | IntersectionObserver arms only cards below the fold at load; skipped for #anchors, reload, back/forward, reduced motion and bots/headless browsers. |
 | Page cross-fades | every page | `@view-transition { navigation: auto }` (browsers without it just load the page). |
 | Game sounds | header speaker button | Web Audio, OFF until turned on (`mccs-sfx`): tick on a quest step, chime on quest done and level-up milestones, hop when you poke a hero monster. |
+
+**Seasons (Maplemas, Dec 5).** `SEASON` at the top of build.py sets a date window (UTC). A tiny `<head>` script (`season_js()`) adds `html.maplemas` before paint while the visitor's clock is inside it, so the look switches on and off by itself with no deploy. `?maplemas=1` previews it for that tab (`=0` turns it off; kept in sessionStorage `mccs-season`). Maplemas runs Dec 9 to the end of Jan 5 Pacific (Happyville's press-release dates). It adds:
+
+- a Santa hat on the header leaf (`MM_HAT`), twinkling lights under the header (`MM_LIGHTS`) and a snowflake switch (`SNOW_BTN`, `mccs-snow`);
+- snow caps on the home tiles and card grids, snow on the route and Your run title bars;
+- the "Happyville is open" card on the home page (`mm_card`, kept out of Pagefind);
+- "Buy me a hot cocoa" on every coffee button, " · Happy Maplemas!" after the hero kicker;
+- site.js (the "Maplemas" block above "Your run"): falling snow from `src/vendor/snowflakes.min.js` (magic-snowflakes 7.1.0, MIT), a confetti burst from `src/vendor/confetti.min.js` (canvas-confetti 1.9.4, ISC) on quest done and level milestones (`celebrate()`), and a "Jingle bells" quest sound when game sounds are on.
+
+Both libraries are vendored with their licenses (`src/vendor/README.md`; build.py copies `.js` and `.txt` to `/vendor/`) and load only in season, only when needed, never in the pop-out window and never for reduced motion. Snow sits at z-index 30, under the tab bar, the floating windows and toasts. For the next season, change `SEASON` and the CSS under `html.<id>`; set `SEASON = None` to drop the markup.
 
 ## Analytics, events and Speed Insights
 
@@ -272,6 +283,7 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 - **Nov 18:** done Dec 1. v2.0.0 (Forgotten Hollow, Zenith) and v2.1.0 (Nov 24) are in `news.patches`; the research with sources is in `notes/research-2026-12-01.md`.
 - **Nov 30:** done Dec 1. The Founder's banner is gone; The New Journey Begins leads the deadline bar.
 - **Dec 8, Dec 9, Dec 16:** Thanksgiving, Moon Bunny and The New Journey Begins end. Move their cards to `events.past` and swap the `main` deadline.
+- **Dec 9 to Jan 5:** the Maplemas look runs on its own (see "Seasons"). If Nexon's patch notes give Happyville other dates, move `SEASON["until"]` to match. After Jan 6, set `SEASON = None` in the next PR.
 - **Dec 9:** guilds, the Forgotten Hollow PQ and Happyville. Add a guild guide and a Hollow PQ guide, and re-check the Echoes of the Abyss and A Fragile Sanctuary quest guides (Metaroad says those chains change that day). A one-time scheduled task ("Maple Dec 9 guides: guilds + Hollow PQ", Dec 9 at 2:40 PM PT) researches this and opens the PR. Nexon's Dec 2 preview (in `notes/research-2026-12-04-hearth-and-hollow.md`) names the party quest **The Road Home**. Zelya's older walkthrough was renamed A Step Toward Home on Dec 4, and `/quests/the-road-home/` redirects to it with `permanent: false` in vercel.json, so the party quest guide can take that address: remove the redirect when it does.
 - **Promo jobs paused Dec 2:** the daily Instagram post drafts and the YouTube help replies. 49 linked replies brought 0 visits from youtube.com, and Instagram sent 13 visitors in 7 weeks. Robert checks one posted reply in a signed-out window first: YouTube often hides comments with links. Both jobs still point at `/tools/` and `/news/` in their prompts; fix those links if they're turned back on.
 - **Dec 4:** done. Zelya's walkthrough is now A Step Toward Home (`/quests/a-step-toward-home/`) with maplestory-classic.com's live numbers. Still unpublished: how many Aqumanders and Echopuses its third quest asks for.
