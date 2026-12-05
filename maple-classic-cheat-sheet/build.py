@@ -160,6 +160,9 @@ MM_HAT = ('<svg class="mm-hat" viewBox="0 0 30 22" aria-hidden="true"><path d="M
           '<circle cx="26.5" cy="8.5" r="3.1" fill="#f6f1ea"/></svg>')
 SNOW_BTN = ('<button class="snow-btn" type="button" data-snow aria-pressed="true" aria-label="Snow" title="Snow (on)">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.2 12 6.2l2.5-2M9.5 19.8l2.5-2 2.5 2"/></svg></button>')
+# Phones have no room in the header row, so the snow switch sits in the More sheet there
+SNOW_SHEET = ('<button class="snow-btn sheet" type="button" data-snow aria-pressed="true" title="Snow (on)">'
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.2 12 6.2l2.5-2M9.5 19.8l2.5-2 2.5 2"/></svg>Snow</button>')
 MM_LIGHTS = '<div class="mm-lights" aria-hidden="true">' + "<i></i>" * 36 + "</div>"
 MM_TREE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 5H13l4 6h-3l4.2 6H5.8l4.2-6H7l4-6H8.8z"/><path d="M12 19.5v2.5"/></svg>'
 
@@ -280,7 +283,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 </div></footer>
 </div>
 <nav class="tabbar" aria-label="Quick nav">{tabbar}</nav>
-<div class="more-sheet" id="more-sheet" hidden><div class="more-box" tabindex="-1" role="dialog" aria-modal="true" aria-label="All guides"><p class="more-h"><b>All guides</b><button type="button" class="search-x" data-more-close aria-label="Close menu">Close</button></p>{more}</div></div>
+<div class="more-sheet" id="more-sheet" hidden><div class="more-box" tabindex="-1" role="dialog" aria-modal="true" aria-label="All guides"><p class="more-h"><b>All guides</b>{SNOW_SHEET if SEASON else ""}<button type="button" class="search-x" data-more-close aria-label="Close menu">Close</button></p>{more}</div></div>
 <div class="search" id="search" hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
 <input id="q" type="search" placeholder="Try: assassin, mushmom, level 35, scrolls" autocomplete="off" aria-label="Search the guide"><button type="button" class="search-x" data-close aria-label="Close search">Esc</button>
 <ul id="hits" role="listbox"></ul></div></div>{ask_data(path)}

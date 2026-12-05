@@ -914,7 +914,7 @@
     loadJs("/vendor/snowflakes.min.js", function () {
       if (!window.Snowflakes || snow || !snowWanted()) return;
       // zIndex 30: above the page, below the tab bar (40), the floating windows (46+) and toasts (60)
-      snow = new window.Snowflakes({ color: "#f6f1ea", count: small ? 14 : 26, minOpacity: 0.3, maxOpacity: 0.85, minSize: 8, maxSize: 18, speed: 0.6, wind: true, rotation: true, zIndex: 30 });
+      snow = new window.Snowflakes({ color: "#f6f1ea", count: small ? 14 : 26, minOpacity: 0.45, maxOpacity: 0.95, minSize: 9, maxSize: 21, speed: 0.6, wind: true, rotation: true, zIndex: 30 });
     });
   }
   function snowStop() { if (snow) { snow.stop(); snow.hide(); } }
@@ -931,11 +931,13 @@
   }
   if (xmas) {
     document.querySelectorAll("a.coffee").forEach(function (a) { a.textContent = "☕ Buy me a hot cocoa"; });
-    document.querySelectorAll("[data-snow]").forEach(function (b) {
-      var draw = function () { var on = store.get("mccs-snow") !== false; b.setAttribute("aria-pressed", String(on)); b.title = on ? "Snow (on)" : "Snow (off)"; };
-      draw();
+    // Two switches share one setting: the header button (computers) and the one in the More sheet (phones)
+    var snowBtns = [].slice.call(document.querySelectorAll("[data-snow]"));
+    var drawSnow = function () { var on = store.get("mccs-snow") !== false; snowBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.title = on ? "Snow (on)" : "Snow (off)"; }); };
+    drawSnow();
+    snowBtns.forEach(function (b) {
       b.addEventListener("click", function () {
-        var on = store.get("mccs-snow") === false; store.set("mccs-snow", on); draw();
+        var on = store.get("mccs-snow") === false; store.set("mccs-snow", on); drawSnow();
         if (on) snowStart(); else snowStop();
         toast(on ? "Let it snow ❄" : "Snow off. Stay cozy.");
       });

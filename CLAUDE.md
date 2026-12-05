@@ -112,7 +112,7 @@ Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, p
 
 **Seasons (Maplemas, Dec 5).** `SEASON` at the top of build.py sets a date window (UTC). A tiny `<head>` script (`season_js()`) adds `html.maplemas` before paint while the visitor's clock is inside it, so the look switches on and off by itself with no deploy. `?maplemas=1` previews it for that tab (`=0` turns it off; kept in sessionStorage `mccs-season`). Maplemas runs Dec 9 to the end of Jan 5 Pacific (Happyville's press-release dates). It adds:
 
-- a Santa hat on the header leaf (`MM_HAT`), twinkling lights under the header (`MM_LIGHTS`) and a snowflake switch (`SNOW_BTN`, `mccs-snow`);
+- a Santa hat on the header leaf (`MM_HAT`), twinkling lights under the header (`MM_LIGHTS`) and a snowflake switch (`mccs-snow`): `SNOW_BTN` in the header on computers, `SNOW_SHEET` in the More sheet on phones, where the header row has no room;
 - snow caps on the home tiles and card grids, snow on the route and Your run title bars;
 - the "Happyville is open" card on the home page (`mm_card`, kept out of Pagefind);
 - "Buy me a hot cocoa" on every coffee button, " · Happy Maplemas!" after the hero kicker;
