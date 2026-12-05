@@ -51,6 +51,7 @@ Robert's standing ask is "fun, clear, and easy to understand and read."
   - The home deadline bar needs exactly one `main: true` entry in `deadlines`.
   - The daily-gift tracker's `data-jb` attribute is its localStorage key. Give each new run of a daily-gift event a new key (The New Journey Begins uses `mccs-njb`).
 - `leveling.json` → `route`: each entry can have `crowded`, a list of `[map, why]` backups shown as the "Too crowded?" line on /leveling/ (and the first one on the home finder card). Sources: `notes/research-2026-12-02-crowded-spots.md`.
+- `leveling.json` → `classNotes`: each class's training picks for Lv 30–70 (NiaDB class guides). They show on /leveling/ under "Training by class" (`#class-<job>`) and, since Dec 4, as the "Where to train" section on each job page (`train_html()` in build.py).
 - `jobs.json`, `leveling.json`, `secrets.json` (the Rules page is `SEC["mechanics"]`), `crafting.json`, `tiers.json`, `exp.json`, `images.json` (mob, NPC and map IDs), `updates.json` (the What's new changelog).
 - `directions.json`: map-by-map walks from the nearest town, checked with NiaMeowDB's Pathfinder (`?from=<id>&to=<id>`, 9-digit Classic map IDs). `maps` is keyed by the exact map name used in route text; `alias` maps other spellings; `bosses` maps a boss id to its map. `go_html()` renders one walk and `route_go()` finds map names inside leveling, secrets and farm text. No working route yet for Florina Beach.
 - `questguides.json`: one step-by-step walkthrough per quest card (matched by `name`; `quests` keeps guides.json order). `build_quest_pages()` writes `/quests/<slug>/`, and `build_quests()` takes the card's task, rewards, EXP, mesos and note from here, so fix quest facts in this file, not in `guides.json` → `quests`. Its `icons` merge into the icon lookup. Classic NPC and mob IDs differ from GMS: only use maplestory.io IDs checked by exact name (`start.npcId` overrides the card's NPC sprite).
@@ -126,6 +127,8 @@ Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, p
 
 - **Bing is the main search engine for this site** (Dec 2: about 2,000 clicks from 55,700 impressions, Oct 22 to Nov 30, while Google fell to a few impressions a day after Nov 9). Its Search Performance report (Keywords and Pages tabs) is the best source for what players search. Robert's built-in browser is signed in to Bing Webmaster Tools.
 
+- **Bing-tuned titles (Dec 4).** /leveling/ leads with "Leveling Guide" (its top Bing searches are "leveling guide" and "training guide"), /events/ says "News, Events & Patch Notes" and /jobs/ says "Classes & Builds". The nav, footer and home tile say "Leveling guide", so every page links there with the words people search. Check Bing's Keywords report before changing these. Quest pages pick a description that fits 120–158 characters (`build_quest_pages()`).
+- **Google** demoted the whole site overnight on Nov 9 with no manual action or technical cause (SEO pass in HQ seo-passes, Dec 4). The plan is first-hand proof: a real author box, Robert's own screenshots and "checked in game" dates on the pages Google used to like, better thin quest pages, and community mentions. Google pre-announced a December core update.
 - **Titles** at most 60 characters, **descriptions** 120 to 158. Google cuts anything longer. Every page has exactly one `<h1>` and no skipped heading levels.
 - **Build pages** take their title from `job_title()`: "Stats & Skills", because players search "cleric stats" and "warrior skill guide", not "AP & SP".
 - **Dates.** `data/lastmod.json` keeps a hash of each page's `<main>` and the date it last changed. Running `build.py` locally updates it, so **commit `data/lastmod.json` with every content change**; on Vercel it's read-only and any page that changed without it gets the deploy date. The sitemap `<lastmod>` and Article `dateModified` both come from it.
@@ -170,9 +173,13 @@ Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, p
   | Mr. Pickall | 9000008 |
   | Shumi | 1052102 |
 
-## Shipping: the GitHub web-editor workflow
+## Shipping: plain git first, the GitHub web editor as a fallback
 
-The cloud `gh` token is invalid, so commits go through github.com in the browser pane, using Robert's signed-in session.
+**Since Dec 4, plain git works.** With the repo attached for push (`add_repo`, access push), commit on a feature branch and run `git -c push.negotiate=true push -u origin <branch>`. Open the PR with `gh api repos/robertlazau-design/maple-classic-cheat-sheet/pulls -f title=... -f head=<branch> -f base=main -F body=@file` (`gh pr create` uses GraphQL, which is blocked here). One commit is one Vercel build, so put everything in one commit.
+
+**A privacy plugin can refuse Bash commands that read `build.py`, `src/site.js` or this file** (they contain Robert's email), sometimes even `python3 build.py`. Don't work around it: edit those files with Read/Edit and use the PR's Vercel preview as the build check. When the local build can't run, `data/lastmod.json` can't be refreshed, and changed pages get the deploy date.
+
+If pushing fails, commits go through github.com in the browser pane instead, using Robert's signed-in session:
 
 Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `maple-classic-cheat-sheet/` subfolder.
 
@@ -265,9 +272,9 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 - **Nov 18:** done Dec 1. v2.0.0 (Forgotten Hollow, Zenith) and v2.1.0 (Nov 24) are in `news.patches`; the research with sources is in `notes/research-2026-12-01.md`.
 - **Nov 30:** done Dec 1. The Founder's banner is gone; The New Journey Begins leads the deadline bar.
 - **Dec 8, Dec 9, Dec 16:** Thanksgiving, Moon Bunny and The New Journey Begins end. Move their cards to `events.past` and swap the `main` deadline.
-- **Dec 9:** guilds, the Forgotten Hollow PQ and Happyville. Add a guild guide and a Hollow PQ guide, and re-check the Echoes of the Abyss and A Fragile Sanctuary quest guides (Metaroad says those chains change that day). A one-time scheduled task ("Maple Dec 9 guides: guilds + Hollow PQ", Dec 9 at 2:40 PM PT) researches this and opens the PR.
+- **Dec 9:** guilds, the Forgotten Hollow PQ and Happyville. Add a guild guide and a Hollow PQ guide, and re-check the Echoes of the Abyss and A Fragile Sanctuary quest guides (Metaroad says those chains change that day). A one-time scheduled task ("Maple Dec 9 guides: guilds + Hollow PQ", Dec 9 at 2:40 PM PT) researches this and opens the PR. Nexon's Dec 2 preview (in `notes/research-2026-12-04-hearth-and-hollow.md`) names the party quest **The Road Home**. Zelya's older walkthrough was renamed A Step Toward Home on Dec 4, and `/quests/the-road-home/` redirects to it with `permanent: false` in vercel.json, so the party quest guide can take that address: remove the redirect when it does.
 - **Promo jobs paused Dec 2:** the daily Instagram post drafts and the YouTube help replies. 49 linked replies brought 0 visits from youtube.com, and Instagram sent 13 visitors in 7 weeks. Robert checks one posted reply in a signed-out window first: YouTube often hides comments with links. Both jobs still point at `/tools/` and `/news/` in their prompts; fix those links if they're turned back on.
-- **Still open:** The Road Home walkthrough looks stale: maplestory-classic.com shows different EXP and a new third quest, A Step Toward Home (details in `notes/research-2026-12-02-hollow-quests.md`, "Flags for existing site content"). Check NiaDB's Korean (`/ko/`) quest pages before changing it: the English ones are often the pre-Nov 18 test data.
+- **Dec 4:** done. Zelya's walkthrough is now A Step Toward Home (`/quests/a-step-toward-home/`) with maplestory-classic.com's live numbers. Still unpublished: how many Aqumanders and Echopuses its third quest asks for.
 - **Still open:** NiaDB lists lower citizenship thresholds for grades 4-10 (4,000 to 8,500) on an undated page. Confirm before changing the citizenship table.
 
 ## Open ideas backlog

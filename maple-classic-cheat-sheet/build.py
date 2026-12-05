@@ -13,7 +13,7 @@ NAME = "Maple Classic Guide"
 COFFEE = "https://buymeacoffee.com/goldenboypro"  # your Buy Me a Coffee link, e.g. "https://buymeacoffee.com/yourname". Empty = hidden.
 COFFEE_GO = "/go/coffee/"  # coffee buttons go through this page so Web Analytics counts the tap as a pageview (custom events need Vercel Pro)
 # The tip ask names the next thing players are waiting for. Update it after each patch; past "until" it falls back to the plain ask.
-TIP_ASK = {"until": "2026-12-09", "head": "Guilds and the Hollow PQ arrive Dec 9.", "text": "A coffee helps get both guides up that day. The guide has no ads and runs on players."}
+TIP_ASK = {"until": "2026-12-09", "head": "Guilds and The Road Home party quest arrive Dec 9.", "text": "A coffee helps get both guides up that day. The guide has no ads and runs on players."}
 TIP_PLAIN = {"head": "No ads. Powered by players.", "text": "If this page helped, a coffee keeps the guide free and updated every patch."}
 # "We hear you" bubble: answers a question a player sent through the fix form, on every page until "until" (site.js also checks the date).
 # The fix form's email box is optional, so this bubble reaches players who left it blank. Give a new question a new "id": site.js remembers
@@ -480,7 +480,7 @@ def build_home():
 <div class="cast" aria-hidden="true">{castimg}</div>
 </div></section>'''
     classes = "".join(f'<button type="button" class="cls" data-cls="{e(c["id"])}" aria-pressed="false"><img src="{API}/npc/{IMG["classNpc"][c["id"]][0]}/render/stand" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>{e(c["name"])}</b></button>' for c in JOBS["classes"])
-    body = f'''<a class="newsbar" href="/events/"><span class="nb-dot" aria-hidden="true"></span><b>Forgotten Hollow is open. Guilds arrive Dec 9</b><span>Events, patch notes and deadlines →</span></a>
+    body = f'''<a class="newsbar" href="/events/"><span class="nb-dot" aria-hidden="true"></span><b>Guilds, Happyville and a new party quest arrive Dec 9</b><span>Events, patch notes and deadlines →</span></a>
 {deadline_bar()}
 <section class="run" id="run" aria-labelledby="runh">
 <h2 id="runh">Your run</h2>
@@ -1578,7 +1578,7 @@ def main():
         with open(b64) as f, open(os.path.join(OUT, "og.png"), "wb") as g:
             g.write(base64.b64decode(f.read()))
     build_home(); build_leveling(); build_jobs(); build_tiers(); build_crafting(); build_bosses(); build_kpq(); build_quests(); build_quest_pages(); build_money(); build_prices(); build_citizenship(); build_events(); build_market(); build_updates(); build_adv(); build_secrets(); build_rules(); build_static(); build_go()
-    idx = [{"t": "Home: pick your class and level", "u": "/", "k": "page"}, {"t": "Grind spots: leveling route 1–100", "u": "/leveling/", "k": "page"},
+    idx = [{"t": "Home: pick your class and level", "u": "/", "k": "page"}, {"t": "Leveling guide: where to train, Lv 1–100", "u": "/leveling/", "k": "page", "x": "grind spots training route leveling guide"},
            {"t": "Builds: all 10 jobs", "u": "/jobs/", "k": "page"}, {"t": "Tier list: best class for you", "u": "/tier-list/", "k": "page", "x": "best class ranking grinding bossing party beginner"}, {"t": "EXP calculator: time to next level", "u": "/leveling/#exp", "k": "Tool", "x": "exp table hours level 100 calculator tools"}, {"t": "Scroll simulator", "u": "/classic-rules/#scrolls", "k": "Tool", "x": "scroll chaos intermediate lesser greater success rate tools"}, {"t": "What's new", "u": "/updates/", "k": "page", "x": "changelog updates patch"}, {"t": "Crafting: what to keep for each profession", "u": "/crafting/", "k": "page", "x": "crafting smithing weaponcrafting tailoring woodcrafting leatherworking arcforge ore screw leather keep sell"}, {"t": "Job up: 1st and 2nd job advancement", "u": "/job-advancement/", "k": "page"},
            {"t": "Secrets: hidden maps and jump quests", "u": "/secrets/", "k": "page"}, {"t": "Rules: scrolls, EXP, crafting, mesos", "u": "/classic-rules/", "k": "page"}]
     MAIN_STAT = {"warrior": "str strength", "magician": "int intelligence mage wizard", "bowman": "dex dexterity archer", "thief": "luk luck"}
@@ -1615,7 +1615,7 @@ def main():
             {"t": "Citizenship grades and unlocks", "u": "/citizenship/#grades", "k": "Citizenship", "x": "grade points discount storage resident's chair"},
             {"t": "Housing: how to get a house", "u": "/citizenship/#housing", "k": "Citizenship", "x": "house home furniture storage crafting station grade 2"},
             {"t": "Citizenship donation items", "u": "/citizenship/#points", "k": "Citizenship", "x": "donate weekly daily greeting community board"},
-            {"t": "Events & patch notes: what's on now", "u": "/events/", "k": "page", "x": "event news patch notes moon bunny thanksgiving turkey pumpkin pie journey begins gift halloween mark beta guild launch deadline maintenance"},
+            {"t": "News, events & patch notes", "u": "/events/", "k": "page", "x": "event news patch notes moon bunny thanksgiving turkey pumpkin pie journey begins gift halloween mark beta guild launch deadline maintenance hearth hollow happyville christmas new year winter box king clang road home"},
             {"t": "Moon Bunny's Rice Cake PQ guide", "u": "/events/#moonbunny", "k": "Event", "x": "moon bunny hpq henesys party quest tory primrose seeds rice cake hat 3 players"},
             {"t": "Thanksgiving: Pumpkin Pie and Turkeys", "u": "/events/#thanksgiving", "k": "Event", "x": "thanksgiving turkey turkeys grandma benson pumpkin pie gravy cranberry sauce turkey leg wreath"},
             {"t": "The New Journey Begins daily gifts", "u": "/events/#newjourney", "k": "Event", "x": "new journey begins maple leaves maple administrator daily gift 14 snail pet check-in"},
