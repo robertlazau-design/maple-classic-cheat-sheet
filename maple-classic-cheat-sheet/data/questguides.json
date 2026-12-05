@@ -5080,11 +5080,11 @@
    ]
   },
   {
-   "name": "The Road Home",
-   "slug": "the-road-home",
-   "inGame": "In game: Zelya's Map, Natural Adhesive and The Road Back Home",
-   "summary": "Help the cave fairy Zelya get home in three quests: map fragments from Glowshrooms, petals from Raffles, then a hunt west of her village. You get 16,199 EXP, 3,537 mesos, 20 Blue Potions, 2 Return Scrolls to Forgotten Hollow and a Greater earring stat scroll.",
-   "card": "Help Zelya get home: Glowshroom map fragments, Raffle petals, then 50 Aqumanders and 50 Echopuses in the Forgotten Hollow.",
+   "name": "A Step Toward Home",
+   "slug": "a-step-toward-home",
+   "inGame": "In game: Zelya's Map, Natural Adhesive and A Step Toward Home",
+   "summary": "Help the cave fairy Zelya find her way home in three quests: map fragments from Glowshrooms, petals from Raffles, then a hunt west of her village. You get 25,040 EXP, 3,786 mesos, 20 Blue Potions, 2 Return Scrolls to Forgotten Hollow and a Greater earring stat scroll.",
+   "card": "Help Zelya get home: Glowshroom map fragments, Raffle petals, then Aqumanders and Echopuses west of her village in the Forgotten Hollow.",
    "cardRewards": [
     "Armor scroll|Greater earring stat scroll (random)",
     "Return Scroll|x2 to Forgotten Hollow",
@@ -5113,8 +5113,8 @@
      "level": 39
     },
     {
-     "name": "The Road Back Home",
-     "level": 43
+     "name": "A Step Toward Home",
+     "level": 42
     }
    ],
    "repeatable": false,
@@ -5162,7 +5162,7 @@
     },
     {
      "monster": "Aqumander",
-     "count": 50,
+     "count": 0,
      "maps": [
       "Collision of Ice and Fire",
       "Primeval Forest I",
@@ -5171,7 +5171,7 @@
     },
     {
      "monster": "Echopus",
-     "count": 50,
+     "count": 0,
      "maps": [
       "Perilous Descent I",
       "Perilous Descent II",
@@ -5201,19 +5201,19 @@
      "map": "Forgotten Entrance II"
     },
     {
-     "text": "At level 43, accept The Road Back Home from Zelya.",
+     "text": "At level 42, accept A Step Toward Home from Zelya.",
      "npc": "Zelya",
      "map": "Cave Fairy Sanctuary"
     },
     {
-     "text": "Kill 50 Aqumanders and 50 Echopuses west of the village, then report to Zelya for a random Greater earring scroll.",
+     "text": "Defeat the Aqumanders and Echopuses west of the village (older data says 50 of each), then report to Zelya for a random Greater earring scroll.",
      "npc": "Zelya",
      "map": "Collision of Ice and Fire"
     }
    ],
    "rewards": {
-    "exp": 16199,
-    "mesos": 3537,
+    "exp": 25040,
+    "mesos": 3786,
     "fame": 0,
     "items": [
      {
@@ -5235,7 +5235,7 @@
       "count": 1,
       "choice": false,
       "random": true,
-      "note": "The Road Back Home: you get one of the four"
+      "note": "A Step Toward Home: you get one of the four"
      },
      {
       "name": "Earring DEX Scroll: Greater",
@@ -5259,25 +5259,29 @@
       "note": ""
      }
     ],
-    "other": "Zelya's Map: 5,062 EXP and 1,140 mesos. Natural Adhesive: 5,062 EXP and 1,140 mesos. The Road Back Home (Lv43): 6,075 EXP and 1,257 mesos."
+    "other": "Zelya's Map: 7,990 EXP and 1,228 mesos. Natural Adhesive: 7,990 EXP and 1,228 mesos. A Step Toward Home (Lv 42): 9,060 EXP and 1,330 mesos."
    },
    "missable": "",
    "tips": [
     "Monster levels: Glowshroom 39, Raffle 40, Aqumander 43, Echopus 45.",
     "The 50 Raffle kills and 25 Raffle Petals come from the same hunt, so grab petals as you go.",
-    "Keep the 2 Return Scrolls to Forgotten Hollow. The Hollow is a long walk from Ellinia."
+    "Keep the 2 Return Scrolls to Forgotten Hollow. The Hollow is a long walk from Ellinia.",
+    "Looking for The Road Home? That's the new Forgotten Hollow party quest coming Dec 9 for Lv 41+, and it needs a new quest, Light for the Road, first. Its guide goes up that day."
    ],
    "unknowns": [
     "Zelya may show up in two spots in the Hollow; which one gives the quest isn't confirmed.",
-    "Metaroad wrote its numbers from the test version. Tell us if your rewards differ."
+    "Older data, including NiaDB's English pages and Metaroad's test-version guide, shows a third quest called The Road Back Home (Lv 43) and 5,062 EXP for each of the first two. maplestory-classic.com shows the live names and numbers we use here. Tell us if your quest log differs.",
+    "How many Aqumanders and Echopuses A Step Toward Home asks for isn't published yet."
    ],
    "conf": "medium",
+   "checked": "Dec 4, 2026",
    "sources": [
+    "https://maplestory-classic.com/npcs/zelya",
+    "https://maplestory-classic.com/quests/a-step-toward-home",
     "https://meowdb.com/msclassic/quest-tracker/10600",
     "https://meowdb.com/msclassic/quest-tracker/10601",
     "https://meowdb.com/msclassic/quest-tracker/10602",
     "https://meowdb.com/msclassic/guides/forgotten-hollow-the-new-endgame-area",
-    "https://maplestory.quest/quests/10602/The-Road-Back-Home",
     "https://meowdb.com/msclassic/maps/010002071"
    ]
   },
