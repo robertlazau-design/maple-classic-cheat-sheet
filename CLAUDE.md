@@ -240,10 +240,12 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 
 - **Source tiers, best first:**
   1. A Nexon notice
-  2. A recap of one: metaroad.gg, maplestory-classic.com, planet-helper.com/gmsclassic, maplestory.quest/news (relays Nexon's Discord)
+  2. A recap of one: metaroad.gg, maplestory-classic.com, planet-helper.com/gmsclassic
   3. A database:
      - meowdb.com/msclassic, which is NiaMeowDB and is renaming itself NiaDB. Old links keep working.
-     - maplestory.quest, mapleclassic.wiki, henesys.gg
+     - mapleclassic.wiki, henesys.gg
+     - **maplestory.quest is gone.** The domain lapsed by Dec 7, 2026 and now forwards to a GoDaddy for-sale page (Afternic nameservers). On Dec 7 its 55 source links were removed, the About page names it without a link, and the two leveling route entries that cited its training guide now cite NiaDB's grind guide (which lists the same maps). Don't link it again. Plain-text credits for data it supplied at launch stay.
+     - mapleclassic.wiki didn't load on Dec 7 (DNS still on Cloudflare, so likely an outage). Its links were kept; re-check before removing them.
   4. Community posts (Steam, Reddit, YouTube)
 - **Access quirks:**
   - nexon.com pages render empty for fetchers.
