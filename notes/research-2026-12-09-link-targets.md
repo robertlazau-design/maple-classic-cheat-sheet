@@ -64,6 +64,26 @@ Semrush backlinks_refdomains, top by Authority Score (1,800 API units used, 16,5
 - **Steam guide pages:** the cached copies carried a "removed from the community... only visible to you" banner, so their visitor counts and status may be wrong. Steam's Content Guidelines for guides weren't read in full.
 - **Cached-only pages** (not re-read live): NiaDB creators list (Oct 23), NiaDB terms (Oct 26), Official MapleStory Discord (Oct 7), maplestory-classic.com About (Nov 17).
 
+## Drafts for Robert (Dec 9)
+
+Written in Robert's name, so they went through a humanizer pass (blader/humanizer v4.0.0). Each one says it's his site. Nothing is posted until he posts it himself. Facts in them: about 40 live quest walkthroughs (43 on Dec 9), walking directions from NiaDB's Pathfinder, NiaDB credited on /prices/, the "Too crowded?" backup spots, all 10 jobs, maplestory.quest offline since Dec 7.
+
+**1. MapleSecrets list (blog comment).** Check first whether you're fine sitting next to their "RMT Allowed" Discord post.
+
+> Hi! I run mapleclassicguide.com, a free Classic World guide with no ads. It has step-by-step walkthroughs for about 40 quests, a leveling route with walking directions from town, builds for all 10 jobs and the KPQ answers. If it fits, I'd love a spot under Guides. Also, maplestory.quest on your list went offline this month (the domain lapsed), in case you want to swap it out. Thanks for keeping the list going.
+
+**2. NiaDB Discord (their "Other Classic Sites" page asks for suggestions there).**
+
+> Hi! The Other Classic Sites page says to suggest sites here, so here's mine: mapleclassicguide.com, a free Classic World guide with no ads. It mostly covers things NiaDB doesn't do: quest walkthroughs you can tick off step by step, walking directions to each training spot (built with your Pathfinder, and NiaDB is credited on our price page) and backup spots for when one is crowded. If it fits the page, great. If not, no worries.
+
+**3. r/MSClassicWorld modmail.** Only after reading the sub's rules and wiki yourself (Reddit couldn't be read from here).
+
+> Hi mods! I made a free fan guide for Classic World, mapleclassicguide.com. No ads and no meso selling. Is there a resources list or wiki page where a guide site can go, or a thread you'd rather people use for that? I'll go with whatever the rules say. Thanks!
+
+**4. OSMS Discord (discord.gg/osms).** After reading #rules and finding the channel for sharing guides.
+
+> Hey all, I made a free Classic World guide: mapleclassicguide.com. It has a leveling route with walking directions from town, quest walkthroughs, builds for all 10 jobs, KPQ answers and a page on what's coming next. It's my site and it has no ads. If you spot anything wrong, tell me and I'll fix it.
+
 ## Suggested order for Robert
 
 1. Read r/MSClassicWorld's rules and wiki yourself (5 minutes); that decides whether Reddit is #1 or off the list.
