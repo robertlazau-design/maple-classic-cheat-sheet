@@ -21,6 +21,10 @@ TIP_PLAIN = {"head": "No ads. Powered by players.", "text": "If this page helped
 PLAYER_ASK = {"id": "2026-12-04-amethyst", "until": "2026-12-18", "q": "Who drops Amethyst?",
               "a": "Monsters drop Amethyst Ore. Zombie Lupin, Ribbon Pig, Raffle and Skeledog are the most confirmed. Cut it into Amethyst at Arcforge Lv 5.",
               "u": "/crafting/#amethyst", "go": "Show me where"}
+# Seasonal look: <html> gets class "maplemas" from "from" to "until" (UTC), set by a tiny <head> script before paint, so it switches
+# on and off by itself whenever the site was last deployed. Dec 9 00:00 to Jan 6 00:00 Pacific = Happyville's run (press release dates).
+# ?maplemas=1 previews it in that tab (?maplemas=0 turns it off). Snow and confetti live in src/vendor; site.js starts them. None = off.
+SEASON = {"id": "maplemas", "from": "2026-12-09T08:00:00Z", "until": "2027-01-06T08:00:00Z", "event": "Happyville, New Year and Winter Boxes"}
 # Most visitors read on a computer next to the game, so walkthroughs and the leveling route can open in a narrow side window. site.js shows it on wide screens only.
 POP_BTN = '<p class="pop-row" data-pop-row data-pagefind-ignore hidden><button type="button" class="btn btn-ghost sm" data-pop>⧉ Pop out next to the game</button><span class="muted">Opens this page in a small window you can park beside MapleStory.</span></p>'
 CHECKED = "Dec 1, 2026"
@@ -150,6 +154,26 @@ LEAF_DRAW = (f'<svg viewBox="0 0 32 32" aria-hidden="true"><path class="lg-fill"
 SFX_BTN = ('<button class="sfx-btn" type="button" data-sfx aria-pressed="false" aria-label="Game sounds" title="Game sounds (off)">'
            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/>'
            '<path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>')
+# Seasonal header extras (shown only while html.maplemas is set): a Santa hat on the logo, the snow switch (mccs-snow) and a string of lights
+MM_HAT = ('<svg class="mm-hat" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 16C5 8 11 2.5 19.5 3c3.5.3 6 2.4 7 5.5L26 15z" fill="#d9453a"/>'
+          '<path d="M19.5 3c3 .6 5.3 2.6 6.4 5.4" fill="none" stroke="#a8301f" stroke-width="1.2"/><rect x="1.5" y="13.5" width="25.5" height="6" rx="3" fill="#f6f1ea"/>'
+          '<circle cx="26.5" cy="8.5" r="3.1" fill="#f6f1ea"/></svg>')
+SNOW_BTN = ('<button class="snow-btn" type="button" data-snow aria-pressed="true" aria-label="Snow" title="Snow (on)">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.2 12 6.2l2.5-2M9.5 19.8l2.5-2 2.5 2"/></svg></button>')
+# Phones have no room in the header row, so the snow switch sits in the More sheet there
+SNOW_SHEET = ('<button class="snow-btn sheet" type="button" data-snow aria-pressed="true" title="Snow (on)">'
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.2 12 6.2l2.5-2M9.5 19.8l2.5-2 2.5 2"/></svg>Snow</button>')
+MM_LIGHTS = '<div class="mm-lights" aria-hidden="true">' + "<i></i>" * 36 + "</div>"
+MM_TREE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 5H13l4 6h-3l4.2 6H5.8l4.2-6H7l4-6H8.8z"/><path d="M12 19.5v2.5"/></svg>'
+
+def season_js():
+    """<head> script: adds the season class to <html> before paint (by date, or ?maplemas=1 / =0 for this tab)."""
+    if not SEASON: return ""
+    ms = lambda s: int(datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() * 1000)
+    sid = SEASON["id"]
+    return (f'<script>(function(){{var o=null;try{{var q=/[?&]{sid}=([01])/.exec(location.search);if(q)sessionStorage.setItem("mccs-season",q[1]);'
+            f'o=sessionStorage.getItem("mccs-season")}}catch(e){{}}var n=Date.now();if(o==="1"||(o!=="0"&&n>={ms(SEASON["from"])}&&n<{ms(SEASON["until"])}))'
+            f'document.documentElement.classList.add("{sid}")}})();</script>\n')
 
 LEAVES = '<div class="leaves" aria-hidden="true">' + "".join(
     f'<i style="right:{r}%;top:{t}px;--s:{sz}px;--rot:{rot}deg"></i>' for r, t, sz, rot in
@@ -232,7 +256,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script>try{{if(!sessionStorage.getItem("mccs-drawn")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{document.documentElement.classList.add("draw-logo");sessionStorage.setItem("mccs-drawn","1")}}}}catch(e){{}}</script>
-<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
+{season_js()}<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js" data-sample-rate="0.5"></script>
 {ldtxt}
@@ -241,10 +265,10 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 <a class="skip" href="#main">Skip to content</a>
 <div class="frame">{LEAVES}
 <header class="site-h"><div class="wrap">
-<a class="brand" href="/">{LEAF_DRAW}<span>Maple Classic <span>Guide</span></span></a>
+<a class="brand" href="/"><span class="lg">{LEAF_DRAW}{MM_HAT if SEASON else ""}</span><span>Maple Classic <span>Guide</span></span></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
-<button class="search-btn" type="button" data-search aria-label="Search the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>{SFX_BTN}
-</div></header>
+<button class="search-btn" type="button" data-search aria-label="Search the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>{SFX_BTN}{SNOW_BTN if SEASON else ""}
+</div>{MM_LIGHTS if SEASON else ""}</header>
 {hero}
 <div class="wrap">
 <div class="layout{" has-side" if side_extra else ""}">
@@ -259,7 +283,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 </div></footer>
 </div>
 <nav class="tabbar" aria-label="Quick nav">{tabbar}</nav>
-<div class="more-sheet" id="more-sheet" hidden><div class="more-box" tabindex="-1" role="dialog" aria-modal="true" aria-label="All guides"><p class="more-h"><b>All guides</b><button type="button" class="search-x" data-more-close aria-label="Close menu">Close</button></p>{more}</div></div>
+<div class="more-sheet" id="more-sheet" hidden><div class="more-box" tabindex="-1" role="dialog" aria-modal="true" aria-label="All guides"><p class="more-h"><b>All guides</b>{SNOW_SHEET if SEASON else ""}<button type="button" class="search-x" data-more-close aria-label="Close menu">Close</button></p>{more}</div></div>
 <div class="search" id="search" hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
 <input id="q" type="search" placeholder="Try: assassin, mushmom, level 35, scrolls" autocomplete="off" aria-label="Search the guide"><button type="button" class="search-x" data-close aria-label="Close search">Esc</button>
 <ul id="hits" role="listbox"></ul></div></div>{ask_data(path)}
@@ -479,9 +503,14 @@ def build_home():
 {stamp()}</div>
 <div class="cast" aria-hidden="true">{castimg}</div>
 </div></section>'''
+    # Seasonal card (CSS shows it only while html.maplemas is set). Kept out of the search index, since it's hidden most of the year.
+    mm_card = _pf_skip(f'<section class="mm-card" aria-labelledby="mmh">{MM_TREE}<div><h2 id="mmh">Happyville is open</h2>'
+                       '<p>Decorate the tree with up to 6 friends, find the lost Rudolph and trade snowballs for Magic Christmas Socks. '
+                       "Nexon's press release says it runs to Jan 5.</p></div>"
+                       f'<a class="btn btn-primary" href="/events/#e-{qslug(SEASON["event"])}">What\'s on in Happyville →</a></section>\n') if SEASON else ""
     classes = "".join(f'<button type="button" class="cls" data-cls="{e(c["id"])}" aria-pressed="false"><img src="{API}/npc/{IMG["classNpc"][c["id"]][0]}/render/stand" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>{e(c["name"])}</b></button>' for c in JOBS["classes"])
     body = f'''<a class="newsbar" href="/events/"><span class="nb-dot" aria-hidden="true"></span><b>Guilds, Happyville and a new party quest arrive Dec 9</b><span>Events, patch notes and deadlines →</span></a>
-{deadline_bar()}
+{mm_card}{deadline_bar()}
 <section class="run" id="run" aria-labelledby="runh">
 <h2 id="runh">Your run</h2>
 <p class="step"><span>1</span>Pick your class</p><div class="classes" role="group" aria-label="Class">{classes}</div>
@@ -1544,7 +1573,7 @@ def build_static():
 <h2>Not affiliated with Nexon</h2><p>This is an unofficial fan site. MapleStory and related names are trademarks of Nexon Korea Corporation and Nexon America Inc.</p>'''
     write("/about/", page("/about/", "About & Sources | Maple Classic Guide", "Where the Maple Classic Guide gets its MapleStory Classic data, how we mark what's confirmed, and how to send us a fix. No ads, kept alive by players.", about, crumbs=[("/", "Guide"), (None, "About")]))
     priv = f'''<h1>Privacy policy</h1><p>Last updated {CHECKED}.</p>
-<p>This site doesn't ask for accounts. Your last job and level in the "Your run" picker, your quest ticks and whether you turned game sounds on are saved only in your own browser.</p>
+<p>This site doesn't ask for accounts. Your last job and level in the "Your run" picker, your quest ticks, and whether you turned game sounds on or the holiday snow off are saved only in your own browser. The snow and confetti effects are free open-source code served from this site, not from anyone else's server.</p>
 <h2>Analytics</h2><p>We use Vercel Web Analytics to count page views and a few anonymous taps, like the coffee button and "Was this page right?". The coffee button first opens a short page on this site, so the tap counts as one page view, then sends you on to Buy Me a Coffee. Vercel Speed Insights measures how fast pages load on some visits. Neither uses cookies or tracks you across sites, and neither records what you type.</p>
 <h2>Fixes and questions</h2><p>When you send something with "Something's off", your message and the page you were on reach us through Web3Forms, a form service. Adding your email is optional. If you add it, we use it only to answer you.</p>
 <h2>No ads</h2><p>This site runs no ads and no ad trackers. It's kept alive by player donations through <a href="https://buymeacoffee.com/goldenboypro" rel="noopener">Buy Me a Coffee</a>, which has its own privacy policy if you choose to donate.</p>
@@ -1562,6 +1591,11 @@ def main():
         if os.path.exists(p): shutil.copy(p, OUT)
     if os.path.isdir(os.path.join(ROOT, "src", "fonts")):
         shutil.copytree(os.path.join(ROOT, "src", "fonts"), os.path.join(OUT, "fonts"))
+    vend = os.path.join(ROOT, "src", "vendor")  # open-source libraries site.js loads on demand (snow, confetti); licenses ship next to them
+    if os.path.isdir(vend):
+        os.makedirs(os.path.join(OUT, "vendor"), exist_ok=True)
+        for n in os.listdir(vend):
+            if n.endswith((".js", ".txt")): shutil.copy(os.path.join(vend, n), os.path.join(OUT, "vendor"))
     key_file = os.path.join(ROOT, "src", "indexnow-key.txt")  # IndexNow: search engines fetch /<key>.txt to check pings are ours
     if os.path.exists(key_file):
         key = open(key_file).read().strip()
