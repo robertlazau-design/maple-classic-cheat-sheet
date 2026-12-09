@@ -46,13 +46,18 @@ Robert's standing ask is "fun, clear, and easy to understand and read."
 
 **Data files**
 
-- `guides.json`: bosses, kpq, news (launch, tips, events, deadlines, rules, patches, faq), quests, citizen, money, icons, emoji.
+- `guides.json`: bosses, kpq, guild (/guilds/), roadHome (/quests/the-road-home/), news (launch, tips, events, deadlines, rules, patches, faq), quests, citizen, money, icons, emoji.
+  - A boss can go live before its numbers are out: `hp` and `exp` may be `null` (shown as "?"), `drops` may be empty ("None reported yet") and `timer: 0` hides the respawn button. King Clang (Dec 9) is like that; fill it in when players post its HP, EXP, drops and respawn.
+  - `kpq.other` cards: the 5th field is a site path for a "Full guide →" link, or any other word for none.
+  - `news.events` cards link to their guide through `EVENT_LINK` in build.py (also used by their search entries).
 - `launch.json`: citizenship and housing, events, market, endgame (Lv60+ maps and the hit checker), home deadlines, and extra item icons that merge into `G["icons"]`.
-  - `events.now` holds the live event cards and `events.past` the ended ones. Each live event has its own guide object (`moonbunny`, `thanksgiving`, `newjourney`); the ended guides (`mark`, `journey`, `halloween`) stay under "Past events". When an event ends, move its card from `now` to `past`.
+  - `events.now` holds the live event cards and `events.past` the ended ones. Each live event has its own guide object (`happyville`, which also holds `newyear` and `winter`, and `newjourney`); the ended guides (`moonbunny`, `thanksgiving`, `mark`, `journey`, `halloween`) render under "Past events". When an event ends, move its card from `now` to `past` and move its section below the Past events heading in `build_events()`.
+  - `citizenship.housing.slots`: the furniture-slot table (Dec 9: 14 to 50, gated by citizenship grade).
   - The home deadline bar needs exactly one `main: true` entry in `deadlines`.
   - The daily-gift tracker's `data-jb` attribute is its localStorage key. Give each new run of a daily-gift event a new key (The New Journey Begins uses `mccs-njb`).
 - `leveling.json` → `route`: each entry can have `crowded`, a list of `[map, why]` backups shown as the "Too crowded?" line on /leveling/ (and the first one on the home finder card). Sources: `notes/research-2026-12-02-crowded-spots.md`.
 - `leveling.json` → `classNotes`: each class's training picks for Lv 30–70 (NiaDB class guides). They show on /leveling/ under "Training by class" (`#class-<job>`) and, since Dec 4, as the "Where to train" section on each job page (`train_html()` in build.py).
+- `jobs.json` → `patch`: the latest balance patch (Dec 9, v3.0.0). `classes` is the summary on /jobs/#patch and `jobs.<id>` the "⚖️" box near the top of each build page (`patch_html()`). Replace it when the next balance patch lands.
 - `jobs.json`, `leveling.json`, `secrets.json` (the Rules page is `SEC["mechanics"]`), `crafting.json`, `tiers.json`, `exp.json`, `images.json` (mob, NPC and map IDs), `updates.json` (the What's new changelog).
 - `directions.json`: map-by-map walks from the nearest town, checked with NiaMeowDB's Pathfinder (`?from=<id>&to=<id>`, 9-digit Classic map IDs). `maps` is keyed by the exact map name used in route text; `alias` maps other spellings; `bosses` maps a boss id to its map. `go_html()` renders one walk and `route_go()` finds map names inside leveling, secrets and farm text. No working route yet for Florina Beach.
 - `questguides.json`: one step-by-step walkthrough per quest card (matched by `name`; `quests` keeps guides.json order). `build_quest_pages()` writes `/quests/<slug>/`, and `build_quests()` takes the card's task, rewards, EXP, mesos and note from here, so fix quest facts in this file, not in `guides.json` → `quests`. Its `icons` merge into the icon lookup. Classic NPC and mob IDs differ from GMS: only use maplestory.io IDs checked by exact name (`start.npcId` overrides the card's NPC sprite).
@@ -68,7 +73,9 @@ Robert's standing ask is "fun, clear, and easy to understand and read."
 | `/leveling/` (with `#endgame`, `#hit` and the EXP calculator at `#exp`) | `build_leveling` |
 | `/jobs/` + 10 job pages, `/tier-list/`, `/bosses/`, `/party-quest/` | their own builders |
 | `/quests/`, `/citizenship/`, `/money-making/`, `/free-market/` | their own builders |
-| `/quests/<slug>/` (45 walkthroughs; an entry's own `checked` date overrides the file's on its stamp; ticks saved in `mccs-steps`; finishing every step marks the quest done in `mccs-quests`) | `build_quest_pages` |
+| `/quests/<slug>/` (45 walkthroughs; an entry's own `checked` date overrides the file's on its stamp; ticks saved in `mccs-steps`; finishing every step marks the quest done in `mccs-quests`). Quest tips can link with `[label](/path/)` (`mdlink()`) | `build_quest_pages` |
+| `/quests/the-road-home/`: The Road Home, the Forgotten Hollow party quest (Dec 9). Its own layout, not a questguides.json entry; Zelya's older story chain is `/quests/a-step-toward-home/` | `build_road_home` |
+| `/guilds/` (Dec 9): costs, ranks, emblem and tag. The expansion totals are computed from Nexon's formula (10,000 mesos x the new size per +5) | `build_guilds` |
 | `/crafting/`, `/job-advancement/`, `/secrets/`, `/classic-rules/` (the scroll simulator sits at `#scrolls`, under the scroll topic) | their own builders |
 | `/updates/`, `/about/`, `/privacy/` | their own builders |
 | `/go/coffee/`: noindex pass-through page; every coffee button goes here so Web Analytics counts the tap as a pageview, then it forwards to Buy Me a Coffee | `build_go` |
@@ -110,7 +117,7 @@ Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, p
 | Page cross-fades | every page | `@view-transition { navigation: auto }` (browsers without it just load the page). |
 | Game sounds | header speaker button | Web Audio, OFF until turned on (`mccs-sfx`): tick on a quest step, chime on quest done and level-up milestones, hop when you poke a hero monster. |
 
-**Seasons (Maplemas, Dec 5).** `SEASON` at the top of build.py sets a date window (UTC). A tiny `<head>` script (`season_js()`) adds `html.maplemas` before paint while the visitor's clock is inside it, so the look switches on and off by itself with no deploy. `?maplemas=1` previews it for that tab (`=0` turns it off; kept in sessionStorage `mccs-season`). Maplemas runs Dec 9 to the end of Jan 5 Pacific (Happyville's press-release dates). It adds:
+**Seasons (Maplemas, Dec 5).** `SEASON` at the top of build.py sets a date window (UTC). A tiny `<head>` script (`season_js()`) adds `html.maplemas` before paint while the visitor's clock is inside it, so the look switches on and off by itself with no deploy. `?maplemas=1` previews it for that tab (`=0` turns it off; kept in sessionStorage `mccs-season`). Maplemas runs Dec 9 (00:00 Pacific) to Jan 5, 23:59 UTC, when Happyville closes (Nexon's Dec 9 patch notes). It adds:
 
 - a Santa hat on the header leaf (`MM_HAT`), twinkling lights under the header (`MM_LIGHTS`) and a snowflake switch (`mccs-snow`): `SNOW_BTN` in the header on computers, `SNOW_SHEET` in the More sheet on phones, where the header row has no room;
 - snow caps on the home tiles and card grids, snow on the route and Your run title bars;
@@ -262,6 +269,7 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
   - nexon.com pages render empty for fetchers.
   - meowdb blocks curl from the sandbox but works through WebFetch. If WebFetch comes back thin, the data is in `self.__next_f.push([1,"..."])` chunks.
   - iggm and Reddit are often unreachable.
+  - maplestory.io works through WebFetch (Dec 9): `/api/GMS/83/mob?searchFor=NAME`, `/api/GMS/83/npc` (the full list) and `/api/GMS/83/npc/<id>` to confirm a name. GMS stats differ from Classic (GMS King Clang is Lv 55), so use it for sprite IDs only.
 - **Closed-test numbers (COT1/COT2) are often stale.** Release changed a lot on Oct 6, and patches followed on Oct 8 and Oct 15. Check the date on every source.
 - **Event rewards aren't in client exports** because they're paid by scripts. Only Nexon's notes or players can confirm them.
 - **NiaDB's English quest pages are often stale** (pre-Nov 18 test data, and some quest IDs were reused). The Korean `/ko/quest-tracker/<id>` pages carry the live data and a Nov 18 change list (Dec 2 finding).
@@ -284,9 +292,10 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 - **Oct 27, 5 PM PDT (Oct 28, 00:00 UTC):** Halloween goes live. Confirm the candy exchange list, the kids' locations, the drop rate and which four towns get the Orange Slimes.
 - **Nov 18:** done Dec 1. v2.0.0 (Forgotten Hollow, Zenith) and v2.1.0 (Nov 24) are in `news.patches`; the research with sources is in `notes/research-2026-12-01.md`.
 - **Nov 30:** done Dec 1. The Founder's banner is gone; The New Journey Begins leads the deadline bar.
-- **Dec 8, Dec 9, Dec 16:** Thanksgiving, Moon Bunny and The New Journey Begins end. Move their cards to `events.past` and swap the `main` deadline.
-- **Dec 9 to Jan 5:** the Maplemas look runs on its own (see "Seasons"). If Nexon's patch notes give Happyville other dates, move `SEASON["until"]` to match. After Jan 6, set `SEASON = None` in the next PR.
-- **Dec 9:** guilds, the Forgotten Hollow PQ and Happyville. Add a guild guide and a Hollow PQ guide, and re-check the Echoes of the Abyss and A Fragile Sanctuary quest guides (Metaroad says those chains change that day). A one-time scheduled task ("Maple Dec 9 guides: guilds + Hollow PQ", Dec 9 at 2:40 PM PT) researches this and opens the PR. Nexon's Dec 2 preview (in `notes/research-2026-12-04-hearth-and-hollow.md`) names the party quest **The Road Home**. Zelya's older walkthrough was renamed A Step Toward Home on Dec 4, and `/quests/the-road-home/` redirects to it with `permanent: false` in vercel.json, so the party quest guide can take that address: remove the redirect when it does.
+- **Dec 8, Dec 9:** done Dec 9. Thanksgiving and Moon Bunny are in `events.past` (their guides sit under Past events). **Dec 16:** The New Journey Begins ends: move its card and section to past, and make another deadline `main` (Happyville, Jan 5, is next).
+- **Dec 9:** done Dec 9 (PR "dec9-hearth-hollow"). v3.0.0 Hearth and Hollow is in `news.patches`; new /guilds/ and /quests/the-road-home/ pages (the redirect is gone); King Clang boss card; Happyville, New Year's and Winter Box guides on /events/; the balance patch on every build page; KPQ channels (Windia 3-9, Zenith 3-4) everywhere; the furniture-slot table on /citizenship/. Sources and what's still unknown: `notes/research-2026-12-09.md`. Not done: re-checking the Hollow quest walkthroughs (Echoes of the Abyss, A Fragile Sanctuary, A Step Toward Home, the 8 from Dec 2), because the new client data wasn't out yet that morning. The privacy plugin blocked the local build, so `data/lastmod.json` wasn't refreshed and changed pages get the deploy date.
+- **Dec 9 to Jan 5:** the Maplemas look runs on its own (see "Seasons"). The Dec 9 patch notes close Happyville at Jan 5, 23:59 UTC (3:59 PM PST), so `SEASON["until"]` matches that now. After Jan 6, set `SEASON = None` in the next PR.
+- **Dec 31 (00:00 UTC):** New Year's on New Year Hill. Confirm how you get there. **Jan 5:** Happyville ends; **Jan 6:** Winter Box starts (Polar Bear Poch).
 - **Promo jobs paused Dec 2:** the daily Instagram post drafts and the YouTube help replies. 49 linked replies brought 0 visits from youtube.com, and Instagram sent 13 visitors in 7 weeks. Robert checks one posted reply in a signed-out window first: YouTube often hides comments with links. Both jobs still point at `/tools/` and `/news/` in their prompts; fix those links if they're turned back on.
 - **Dec 4:** done. Zelya's walkthrough is now A Step Toward Home (`/quests/a-step-toward-home/`) with maplestory-classic.com's live numbers. Still unpublished: how many Aqumanders and Echopuses its third quest asks for.
 - **Still open:** NiaDB lists lower citizenship thresholds for grades 4-10 (4,000 to 8,500) on an undated page. Confirm before changing the citizenship table.
@@ -298,6 +307,9 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 - Each day's gift for The Journey Begins (the 14-gift totals are known).
 - Mark of the Beta: confirm the Fifth Mark location.
 - A Forgotten Hollow page of its own (maps, quest order, drops). The facts are in `notes/research-2026-12-01.md`.
-- A guild guide on Dec 9.
+- King Clang: HP, EXP, respawn and drops, then switch on its respawn timer (`timer`). Also a Florina Beach walk in `directions.json`.
+- The Road Home: each stage's puzzle, EXP per stage, the Firefly Earrings' stats, any daily limit, and Light for the Road's NPC and steps (maybe a walkthrough page).
+- The 10 new Dec 9 quests (A Hero's Welcome, Jenny's Big Show, The Circulation Desk, Mar's Forest Watch, Shane's Spicy Stew, Word from the Docks, Florina Food Fight, Defeat King Clang!, Light for the Road): levels and rewards once the client data is out, then quest cards.
+- Where the new Lv 45 warrior weapons (Kaiser, Iron Truncheon, Bardiche, Spiked Mace, Heavenpiercer, Ascetic Path) and the Manhole Cover come from.
 - Moon Bunny PQ: seeds per clear, cakes per run and any daily limit, once players confirm them.
 - Settle the taxi discount dispute (90% off vs a flat 2,000 mesos).

@@ -68,7 +68,7 @@
      "bases": "Many recipes upgrade a basic helmet you already own (Bronze Koif, Bronze Helmet, Bronze Viking Helm, Steel Sharp Helm). Keep those drops instead of selling them.",
      "money": "Iron Knuckle (level 8) is one of the few crafts that makes mesos at NPC prices, about +1.5k each."},
     {"id": "weaponcrafting", "name": "Weaponcrafting", "emoji": "⚔️", "mentor": "Mr. Thunder", "town": "Perion (after Silas Irons' Smithing quest)",
-     "makes": "Warrior and Thief weapons (Gephart, Sabretooth, Titan, Steel Guards) and Screws.",
+     "makes": "Warrior and Thief weapons (Gephart, Sabretooth, Titan, Steel Guards) and Screws. New on Dec 9: Fireman's Axe and War Hammer at Lv 6, Blue Counter and Jacker at Lv 8.",
      "goodFor": "Warriors, Thieves, and anyone who needs Screws",
      "keep": [["Iron Ore", "Iron Ingots go into 25 of 34 recipes."], ["Bronze Ore", "Bronze Ingot + Iron Ingot = 10 Screws. You'll need hundreds."], ["Leather", "Processed Leather: about 240 across the claw recipes (Titans, Igor, Guards)."], ["Tree Branch", "Processed Wood for 11 recipes (shovels, polearms, mops)."], ["Mithril Ore", "7 recipes including Gephart and Halfmoon Zamadar."], ["Silver Ore", "Sledgehammer, Silver Guardian, Sabretooth, Titan."], ["Gold Ore", "Gold Titans, Sabretooth, Titan."], ["Iron Hog's Metal Hoof", "10 hooves = 3 Screws, a backup Screw source."]],
      "tip": "Make Screws early (level 1 recipe) and keep a stack. Smithing, Tailoring, Woodcrafting and Leatherworking all eat them.",

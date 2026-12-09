@@ -178,7 +178,7 @@
             "Longest basic melee reach of warrior weapons",
             "#3 damage-per-MP at Lv70 in MeowDB benchmarks",
             "Polearm Mastery adds +20 Speed; Spear Mastery adds 20% chance to ignore WDEF",
-            "Final Attack: Spear heals 10% of damage dealt, up to 15% of your max HP per hit"
+            "Final Attack: Spear heals 10% of damage dealt, up to 10% of your max HP, once every 30 seconds (since Dec 9)"
           ],
           "cons": [
             "No shield or Guard",
@@ -578,7 +578,7 @@
           "pros": [
             "#2 single-target and highest ranged damage at Lv70 (MeowDB)",
             "Haste party Speed/Jump buff",
-            "Claw Mastery returns stars; Critical Recovery sustains"
+            "Claw Mastery returns stars; Critical Recovery heals HP (no MP since Dec 9)"
           ],
           "cons": [
             "No real mobbing until 3rd job",
@@ -637,7 +637,7 @@
           "playstyle": "Big damage up close. Open on a fresh monster with Steal for an ATK buff, finish it with Savage Blow, and use Double Stab when that's enough.",
           "pros": [
             "Highest single-target damage at Lv70 (MeowDB)",
-            "Haste party buff; Steal stuns and grants +35 ATK",
+            "Haste party buff; Steal stuns and grants up to +20 ATK (35 before Dec 9)",
             "Shield Guard available"
           ],
           "cons": [
@@ -687,6 +687,7 @@
       ]
     }
   ],
+  "patch": {"date": "2026-12-09", "title": "Dec 9 balance patch (v3.0.0)", "classes": ["Warriors: Axe Mastery bleeds 20-40% of the time (was 5-25%), Page Final Attacks hit 280-370%, Rush reaches 140-160 and one-handed swords, axes and blunts hit harder. Spearman Final Attack heals at most 10% of max HP, once every 30 seconds.", "Magicians: Cold Beam and Holy Arrow get +10 basic attack at every level. Fire/Poison wasn't touched.", "Bowmen: Power Knockback hits 3-6 monsters and pushes them farther, Amazon's Judgement crits 80-100%, crossbows hit harder, and bows switch to a melee swing from about 30% closer.", "Thieves: Lucky Seven drops to 50-130%, Steal to 5-20 attack, Critical and Nimble Recovery no longer restore MP, and star recharges cost about twice as much."], "jobs": {"fighter": ["Axe Mastery: bleed chance 20% at level 1 to 40% at max (was 5% to 25%).", "Final Attack: Axe is always a swing now.", "Rush reaches 140 to 160 (was 130 to 150), and you can Rush with a dagger.", "One-handed swords and axes hit harder. Nexon didn't publish the numbers."], "page": ["Final Attack: Sword and Final Attack: Blunt Weapon hit 280% to 370% (were 270% to 360%). The blunt one is always a swing.", "Rush reaches 140 to 160 (was 130 to 150), and you can Rush with a dagger.", "One-handed swords and blunts hit harder. Nexon didn't publish the numbers."], "spearman": ["Final Attack (Spear and Polearm) heals at most 10% of your max HP (was 15%), and the heal has a 30-second cooldown. Final Attack itself still triggers as usual.", "The spear version always stabs and the polearm version always swings.", "Rush reaches 140 to 160 (was 130 to 150). The new dagger Rush is for Fighters and Pages only."], "fp-wizard": ["No Fire/Poison skills changed in the Dec 9 patch."], "il-wizard": ["Cold Beam: +10 basic attack at every level, 120 at level 1 to 180 at max (was 110 to 170)."], "cleric": ["Holy Arrow: +10 basic attack at every level, 110 at level 1 to 170 at max (was 100 to 160)."], "hunter": ["Power Knockback (1st job) hits 3 to 6 monsters (was 2 to 4), pushes them 160 to 180 (was 140 to 170) and reaches wider.", "Amazon's Judgement: crit chance 80% at level 1 to 100% at max (was 60%).", "Bows switch to a melee swing only when a monster is about 30% closer than before."], "crossbowman": ["Crossbows hit harder (higher damage multiplier; Nexon didn't publish the number).", "Power Knockback (1st job) hits 3 to 6 monsters (was 2 to 4), pushes them 160 to 180 (was 140 to 170) and reaches wider.", "Amazon's Judgement: crit chance 80% at level 1 to 100% at max (was 60%).", "Crossbows switch to a melee swing only when a monster is about 30% closer than before."], "assassin": ["Lucky Seven: 50% at level 1 to 130% at max (was 60% to 140%).", "Critical Recovery no longer restores MP.", "Star recharges cost about double: Subi 500, Mokbi 1,000, Kumbi 1,200, Tobi 1,500, Steely 1,800, Ilbi 2,200 mesos.", "Mokbi, Tobi and Steely stars now drop from more monsters."], "bandit": ["Steal: 5 attack at level 1 to 20 at max (was 35).", "Nimble Recovery no longer restores MP.", "Lucky Seven (1st job) drops to 50% to 130% (was 60% to 140%)."]}, "src": ["https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-v3-hearth-and-hollow-patch-notes", "https://henesys.gg/updatenotes/hearth-and-hollow"]},
   "classicChanges": [
     "Level cap 100 at launch; 1st job at Lv10, 2nd job at Lv30; no 3rd job, El Nath or Orbis at launch.",
     "1st-job advancement has no stat requirement for any class (Magician also at Lv10, not Lv8).",
@@ -701,7 +702,8 @@
     "Six crafting professions (Smithing, Weaponcrafting, Tailoring, Woodcrafting, Leatherworking, Arcforge), from Lv10; bows mostly crafted.",
     "Citizenship at Lv12 (Henesys or Kerning) for shop/taxi discounts.",
     "Separate economy from modern MapleStory; only NX is shared.",
-    "Forgotten Hollow (monsters Lv39-59, plus the Lv60 Rotten Mushmom) opened on Nov 18."
+    "Forgotten Hollow (monsters Lv39-59, plus the Lv60 Rotten Mushmom) opened on Nov 18.",
+    "Dec 9 balance patch: buffs for Warriors, Ice/Lightning, Clerics and Bowmen; Thieves pay about double for star recharges and lose MP recovery."
   ],
   "unverified": [
     "All per-job data relies on one community source (MeowDB); I could not cross-check against maplestory-classic.wiki or the official Nexon release notes (the official URL was blocked for fetching).",
