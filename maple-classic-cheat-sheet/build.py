@@ -1027,7 +1027,7 @@ def build_guilds():
     tags = "".join(f'<tr><td data-th="Max members"><b>{n}</b></td><td data-th="Tag for 30 days">{p:,} mesos</td></tr>' for n, p in Gd["tags"])
     body = f"""<h1>MapleStory Classic Guilds: How to Make One, Costs &amp; Ranks</h1>
 <p class="lede">Guilds arrived with the Dec 9 update. Here's what it costs to make one, grow it to 200 members and put your emblem under everyone's name.</p>
-{guide_stamp("Nexon's Dec 9 patch notes, via Metaroad and henesys.gg. ", CHECKED)}
+{guide_stamp("Nexon's Dec 9 patch notes (updated Dec 9). ", CHECKED)}
 <div class="facts">{facts}</div>
 <div class="toc"><a href="#start">Make one</a><a href="#size">Growing</a><a href="#ranks">Ranks</a><a href="#emblem">Emblem &amp; tag</a><a href="#dormant">Inactive guilds</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></div>
 <h2 id="start">The 30-second version {conf("high")}</h2><ol class="musts">{quick}</ol>
@@ -1058,7 +1058,7 @@ def build_road_home():
     stages = "".join(f'<li class="stage" id="stage-{i}"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3><p>{e(s["do"])}</p></div></li>' for i, s in enumerate(R["stages"], 1))
     body = f"""<h1>The Road Home: MapleStory Classic Party Quest Guide</h1>
 <p class="lede">Forgotten Hollow's party quest, new on Dec 9. Get Zelya home through five stages in 45 minutes, then raid her house for furniture.</p>
-{guide_stamp("Nexon's Dec 9 patch notes, via Metaroad and henesys.gg. ", CHECKED)}
+{guide_stamp("Nexon's Dec 9 patch notes (updated Dec 9). ", CHECKED)}
 {POP_BTN}<div class="facts">{facts}</div>
 <div class="toc"><a href="#quick">30-second version</a><a href="#stages">Stages</a><a href="#rewards">Rewards</a><a href="#house">Zelya's house</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></div>
 <h2 id="quick">The 30-second version {conf("high")}</h2><ol class="musts">{quick}</ol>
