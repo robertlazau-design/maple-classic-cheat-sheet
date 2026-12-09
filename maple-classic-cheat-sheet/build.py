@@ -13,7 +13,7 @@ NAME = "Maple Classic Guide"
 COFFEE = "https://buymeacoffee.com/goldenboypro"  # your Buy Me a Coffee link, e.g. "https://buymeacoffee.com/yourname". Empty = hidden.
 COFFEE_GO = "/go/coffee/"  # coffee buttons go through this page so Web Analytics counts the tap as a pageview (custom events need Vercel Pro)
 # The tip ask names the next thing players are waiting for. Update it after each patch; past "until" it falls back to the plain ask.
-TIP_ASK = {"until": "2026-12-09", "head": "Guilds and The Road Home party quest arrive Dec 9.", "text": "A coffee helps get both guides up that day. The guide has no ads and runs on players."}
+TIP_ASK = {"until": "2026-12-31", "head": "Next up: King Clang's drops and the Road Home puzzles.", "text": "A coffee helps us fill them in as players find them, and get New Year's ready by Dec 31. The guide has no ads and runs on players."}
 TIP_PLAIN = {"head": "No ads. Powered by players.", "text": "If this page helped, a coffee keeps the guide free and updated every patch."}
 # "We hear you" bubble: answers a question a player sent through the fix form, on every page until "until" (site.js also checks the date).
 # The fix form's email box is optional, so this bubble reaches players who left it blank. Give a new question a new "id": site.js remembers
@@ -22,14 +22,14 @@ PLAYER_ASK = {"id": "2026-12-04-amethyst", "until": "2026-12-18", "q": "Who drop
               "a": "Monsters drop Amethyst Ore. Zombie Lupin, Ribbon Pig, Raffle and Skeledog are the most confirmed. Cut it into Amethyst at Arcforge Lv 5.",
               "u": "/crafting/#amethyst", "go": "Show me where"}
 # Seasonal look: <html> gets class "maplemas" from "from" to "until" (UTC), set by a tiny <head> script before paint, so it switches
-# on and off by itself whenever the site was last deployed. Dec 9 00:00 to Jan 6 00:00 Pacific = Happyville's run (press release dates).
+# on and off by itself whenever the site was last deployed. Dec 9 00:00 Pacific to Jan 5 23:59 UTC, when Happyville closes (Dec 9 patch notes).
 # ?maplemas=1 previews it in that tab (?maplemas=0 turns it off). Snow and confetti live in src/vendor; site.js starts them. None = off.
-SEASON = {"id": "maplemas", "from": "2026-12-09T08:00:00Z", "until": "2027-01-06T08:00:00Z", "event": "Happyville, New Year and Winter Boxes"}
+SEASON = {"id": "maplemas", "from": "2026-12-09T08:00:00Z", "until": "2027-01-06T00:00:00Z", "event": "Happyville, New Year and Winter Boxes"}
 # Most visitors read on a computer next to the game, so walkthroughs and the leveling route can open in a narrow side window. site.js shows it on wide screens only.
 POP_BTN = '<p class="pop-row" data-pop-row data-pagefind-ignore hidden><button type="button" class="btn btn-ghost sm" data-pop>⧉ Pop out next to the game</button><span class="muted">Opens this page in a small window you can park beside MapleStory.</span></p>'
-CHECKED = "Dec 1, 2026"
-CHECKED_ISO = "2026-12-01"
-DATA_NOTE = "Patch notes through Nov 24 (v2.1.0) and launch data"
+CHECKED = "Dec 9, 2026"
+CHECKED_ISO = "2026-12-09"
+DATA_NOTE = "Patch notes through Dec 9 (v3.0.0) and launch data"
 WEB3FORMS_KEY = os.environ.get("WEB3FORMS_KEY", "").strip()  # set in Vercel > Settings > Environment Variables; empty = feedback opens an email instead
 
 def load(n):
@@ -181,9 +181,9 @@ LEAVES = '<div class="leaves" aria-hidden="true">' + "".join(
 HOUSE = '<svg class="house" viewBox="0 0 120 110" aria-hidden="true"><path fill="currentColor" d="M60 4C28 4 6 24 6 46c0 6 4 9 10 9h88c6 0 10-3 10-9C114 24 92 4 60 4z"/><rect x="26" y="55" width="68" height="48" rx="10" fill="currentColor"/><rect x="50" y="70" width="20" height="33" rx="10" fill="#fff" opacity=".5"/></svg>'
 LEAF_SM = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2l2.6 5.4 4.2-2-1 5.6 5.2-1.6-2.6 4.6 4.6 1.6-6 3.6 1.4 3.2-6.2-1.2.4 6.8h-5.2l.4-6.8-6.2 1.2 1.4-3.2-6-3.6 4.6-1.6L5 9.4l5.2 1.6-1-5.6 4.2 2z"/></svg>'
 
-NAV = [("/", "Home"), ("/events/", "Events & patches"), ("/leveling/", "Leveling guide"), ("/jobs/", "Builds"), ("/tier-list/", "Tier list"), ("/bosses/", "Bosses"), ("/party-quest/", "KPQ"), ("/quests/", "Quests"), ("/citizenship/", "Citizenship"), ("/money-making/", "Mesos"), ("/prices/", "Price check"), ("/free-market/", "Market"), ("/crafting/", "Crafting"), ("/job-advancement/", "Job up"), ("/secrets/", "Secrets"), ("/classic-rules/", "Rules")]
+NAV = [("/", "Home"), ("/events/", "Events & patches"), ("/leveling/", "Leveling guide"), ("/jobs/", "Builds"), ("/tier-list/", "Tier list"), ("/bosses/", "Bosses"), ("/party-quest/", "KPQ"), ("/quests/", "Quests"), ("/citizenship/", "Citizenship"), ("/money-making/", "Mesos"), ("/prices/", "Price check"), ("/free-market/", "Market"), ("/crafting/", "Crafting"), ("/job-advancement/", "Job up"), ("/guilds/", "Guilds"), ("/secrets/", "Secrets"), ("/classic-rules/", "Rules")]
 
-MORE_EMOJI = {"/events/": "📰", "/citizenship/": "🏠", "/free-market/": "🏪", "/leveling/": "🗺️", "/jobs/": "⚔️", "/tier-list/": "🏆", "/bosses/": "👑", "/party-quest/": "🎟️", "/quests/": "📜", "/money-making/": "💰", "/prices/": "🔎",
+MORE_EMOJI = {"/guilds/": "🛡️","/events/": "📰", "/citizenship/": "🏠", "/free-market/": "🏪", "/leveling/": "🗺️", "/jobs/": "⚔️", "/tier-list/": "🏆", "/bosses/": "👑", "/party-quest/": "🎟️", "/quests/": "📜", "/money-making/": "💰", "/prices/": "🔎",
               "/crafting/": "⚒️", "/job-advancement/": "⬆️", "/secrets/": "🤫", "/classic-rules/": "📏"}
 
 # Top bar: five menus instead of 17 links. Every page in NAV should appear in exactly one group.
@@ -193,7 +193,7 @@ NAV_GROUPS = [
     ("Leveling", [("/leveling/", "Leveling guide", "Where to train, plus the EXP calculator"), ("/quests/", "Quests", "Best quests by level"), ("/party-quest/", "KPQ", "Party quest: every answer and combo"), ("/bosses/", "Bosses", "Respawn timers and drops")]),
     ("Classes", [("/jobs/", "Builds", "AP and SP for all 10 jobs"), ("/tier-list/", "Tier list", "Best class for how you play"), ("/job-advancement/", "Job up", "1st and 2nd job tests")]),
     ("Mesos", [("/prices/", "Price check", "What it's worth + the money farms"), ("/money-making/", "Mesos", "What sells and what to keep"), ("/free-market/", "Market", "Shops, prices and scams"), ("/crafting/", "Crafting", "What each profession needs"), ("/citizenship/", "Citizenship", "Grades, perks and housing")]),
-    ("More", [("/secrets/", "Secrets", "Hidden maps and jump quests"), ("/classic-rules/", "Rules", "How Classic works, scroll simulator")]),
+    ("More", [("/guilds/", "Guilds", "Make one, grow it, get an emblem"), ("/secrets/", "Secrets", "Hidden maps and jump quests"), ("/classic-rules/", "Rules", "How Classic works, scroll simulator")]),
 ]
 
 def nav_html(cur):
@@ -486,6 +486,7 @@ def build_home():
              ("/citizenship/", "🏠 Citizenship", "Henesys or Kerning? Every grade, the donation items and how to get a house.", "npc/1012113"),
              ("/free-market/", "🏪 Market", "Sell fast, price right and dodge the classic trade scams.", "npc/9030000"),
              ("/job-advancement/", "⬆️ Job up", "Who to talk to at 10 and 30, and how the marble test works.", "npc/1032001"),
+             ("/guilds/", "🛡️ Guilds", "Make a guild, grow it to 200 and get an emblem. Every cost, new on Dec 9.", "npc/2010007"),
              ("/secrets/", "🤫 Secrets", f'{len(SEC["secrets"])} hidden maps, jump quests and boss rooms.', "mob/1210101"),
              ("/classic-rules/", "📜 Rules", "Scroll odds (with a free scroll simulator), the EXP wall, crafting and mesos.", "mob/1110100")]
     musts = ["Finish every Maple Island quest before you take the boat. It's one-way.",
@@ -506,10 +507,10 @@ def build_home():
     # Seasonal card (CSS shows it only while html.maplemas is set). Kept out of the search index, since it's hidden most of the year.
     mm_card = _pf_skip(f'<section class="mm-card" aria-labelledby="mmh">{MM_TREE}<div><h2 id="mmh">Happyville is open</h2>'
                        '<p>Decorate the tree with up to 6 friends, find the lost Rudolph and trade snowballs for Magic Christmas Socks. '
-                       "Nexon's press release says it runs to Jan 5.</p></div>"
-                       f'<a class="btn btn-primary" href="/events/#e-{qslug(SEASON["event"])}">What\'s on in Happyville →</a></section>\n') if SEASON else ""
+                       "Rooney in Ellinia gets you in, and it runs until Jan 5 (3:59 PM PST).</p></div>"
+                       '<a class="btn btn-primary" href="/events/#happyville">What\'s on in Happyville →</a></section>\n') if SEASON else ""
     classes = "".join(f'<button type="button" class="cls" data-cls="{e(c["id"])}" aria-pressed="false"><img src="{API}/npc/{IMG["classNpc"][c["id"]][0]}/render/stand" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>{e(c["name"])}</b></button>' for c in JOBS["classes"])
-    body = f'''<a class="newsbar" href="/events/"><span class="nb-dot" aria-hidden="true"></span><b>Guilds, Happyville and a new party quest arrive Dec 9</b><span>Events, patch notes and deadlines →</span></a>
+    body = f'''<a class="newsbar" href="/events/#patches"><span class="nb-dot" aria-hidden="true"></span><b>Hearth and Hollow is live: guilds, The Road Home and Happyville</b><span>What changed on Dec 9 →</span></a>
 {mm_card}{deadline_bar()}
 <section class="run" id="run" aria-labelledby="runh">
 <h2 id="runh">Your run</h2>
@@ -589,6 +590,14 @@ def train_html(j):
             f'Need the walk from town, or a backup when a map is packed? The <a href="/leveling/">leveling guide</a> has both for its route spots, plus <a href="/leveling/#class-{e(j["id"])}">the picks for every class</a>.</p>'
             + srcs(n.get("source")))
 
+PATCH = JOBS["patch"]  # the latest balance patch: a summary per class on /jobs/, a box per job on each build page
+
+def patch_html(j):
+    lines = PATCH["jobs"].get(j["id"])
+    if not lines: return ""
+    return (f'<div class="callout" id="patch" style="margin-top:16px"><b>⚖️ {e(PATCH["title"])}</b> {conf("high")}'
+            f'<ul style="margin:8px 0 0">{"".join(f"<li>{e(x)}</li>" for x in lines)}</ul></div>')
+
 def build_jobs():
     CR = JOBS["creation"]
     start = ""
@@ -612,7 +621,8 @@ def build_jobs():
 <div class="grid">{jobs}</div>{mage_pick_html() if c["id"] == "magician" else ""}'''
     body = f'''<h1>MapleStory Classic Classes &amp; Job Builds</h1>
 <p class="lede">Where your first 9 points go when you make a character, then AP and SP plans for every 2nd job. You place every point by hand in Classic, and a reset costs 7,000 NX, so plan before you click. Still choosing? See the <a href="/tier-list/">tier list</a>.</p>
-{stamp()}<div class="toc"><a href="#start">New character</a>{"".join(f'<a href="#{e(c["id"])}">{e(c["name"])}</a>' for c in JOBS["classes"])}</div>{start_html}{blocks}
+{stamp()}<div class="toc"><a href="#start">New character</a>{"".join(f'<a href="#{e(c["id"])}">{e(c["name"])}</a>' for c in JOBS["classes"])}<a href="#patch">Dec 9 balance</a></div>{start_html}{blocks}
+<h2 id="patch">{e(PATCH["title"])} {conf("high")}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in PATCH["classes"])}</ul><p class="muted">Each build page lists its own job's changes.</p>{srcs(PATCH["src"])}
 <h2>What changed for jobs in Classic</h2><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in JOBS["classicChanges"])}</ul>'''
     write("/jobs/", page("/jobs/", "MapleStory Classic Classes & Builds for All 10 Jobs",
                          "MapleStory Classic classes and builds: starting stats, then where to put your stats (AP) and skills (SP) for all 10 Warrior, Magician, Bowman and Thief jobs.", body,
@@ -637,7 +647,8 @@ def build_jobs():
 <div><dt>Job up</dt><dd>Level {e(adv["level"])}, {e(adv["npc"])} in {e(adv["town"])}</dd></div>
 <div><dt>Good at</dt><dd>{e(tidy(j["pros"][0]))}</dd></div>
 <div><dt>Watch out</dt><dd>{e(tidy(j["cons"][0]))}</dd></div></dl></section>
-<div class="toc">{'<a href="#how-to-level">How to level</a>' if j.get("leveling") else ""}<a href="#ap">AP build</a><a href="#sp">SP build</a><a href="#adv">Job advancement</a><a href="#where-to-train">Where to train</a><a href="#pros">Pros &amp; cons</a>{'<a href="#which-magician">Which Magician?</a>' if c["id"] == "magician" else ""}</div>
+{patch_html(j)}
+<div class="toc">{'<a href="#how-to-level">How to level</a>' if j.get("leveling") else ""}<a href="#patch">Dec 9 changes</a><a href="#ap">AP build</a><a href="#sp">SP build</a><a href="#adv">Job advancement</a><a href="#where-to-train">Where to train</a><a href="#pros">Pros &amp; cons</a>{'<a href="#which-magician">Which Magician?</a>' if c["id"] == "magician" else ""}</div>
 {f'<h2 id="how-to-level">How to level a {e(j["name"])} 📈</h2><ol class="musts">{"".join(f"<li>{e(x)}</li>" for x in j["leveling"])}</ol>' if j.get("leveling") else ""}
 <h2 id="ap">AP build</h2><p class="callout">{e(tidy(j["ap"]["summary"]))}</p>
 <ol class="steps" style="margin-top:12px">{steps(j["ap"]["steps"])}</ol>
@@ -927,14 +938,15 @@ def guide_stamp(extra="", when=None):
 def build_bosses():
     B = G["bosses"]
     ladder = "".join(f'<a href="#{b["id"]}" class="rung">{boss_sprite(b, "bs")}<b>{e(b["name"])}</b><span>Lv {b["lv"]}</span></a>' for b in B)
-    rows = "".join(f'<tr><td data-th="Boss"><a href="#{b["id"]}"><b>{e(b["name"])}</b></a></td><td data-th="Level">{b["lv"]}</td><td data-th="HP">{b["hp"]:,}</td><td data-th="EXP">{b["exp"]:,}</td><td data-th="Respawn">{e(b.get("short", b["respawn"]))}</td></tr>' for b in B)
+    num = lambda n: f"{n:,}" if n is not None else "?"  # a new boss can be live before its HP and EXP are published
+    rows = "".join(f'<tr><td data-th="Boss"><a href="#{b["id"]}"><b>{e(b["name"])}</b></a></td><td data-th="Level">{b["lv"]}</td><td data-th="HP">{num(b["hp"])}</td><td data-th="EXP">{num(b["exp"])}</td><td data-th="Respawn">{e(b.get("short", b["respawn"]))}</td></tr>' for b in B)
     cards = ""
     for b in B:
         el = "".join(f'<span class="el good">Weak: {e(x)}</span>' for x in b["weak"]) + "".join(f'<span class="el bad">Resists: {e(x)}</span>' for x in b["strong"])
         traits = "".join(f'<span class="tag">{e(t)}</span>' for t in b["traits"])
-        drops = "".join(rw(d) for d in b["drops"])
+        drops = "".join(rw(d) for d in b["drops"]) or '<span class="muted">None reported yet.</span>'
         timer = f'<div class="timer" data-boss="{b["id"]}" data-min="{60 if b["timer"] == 75 else b["timer"]}" data-max="{90 if b["timer"] == 75 else b["timer"]}"><button type="button" class="btn btn-ghost sm" data-kill>⏱ I just killed it</button><span class="timer-out" aria-live="polite"></span></div>' if b["timer"] else (f'<p><a class="btn btn-ghost sm" href="{b["link"]}">Read the KPQ guide →</a></p>' if b.get("link") else "")
-        stats = f'<div class="bstats"><div><b>{b["hp"]:,}</b><span>HP</span></div><div><b>{b["exp"]:,}</b><span>EXP</span></div><div><b>{e(b["mesos"] or "–")}</b><span>Mesos/kill</span></div></div>'
+        stats = f'<div class="bstats"><div><b>{num(b["hp"])}</b><span>HP</span></div><div><b>{num(b["exp"])}</b><span>EXP</span></div><div><b>{e(b["mesos"] or "–")}</b><span>Mesos/kill</span></div></div>'
         maybe = f'<p class="muted" style="margin-top:6px">{e(b["maybe"])}</p>' if b.get("maybe") else ""
         cards += f'''<article class="boss{" future" if b.get("future") else ""}" id="{b["id"]}">
 <div class="boss-art"><span class="lvb">Lv {b["lv"]}</span>{boss_sprite(b, "big")}</div>
@@ -947,7 +959,7 @@ def build_bosses():
 <p class="callout">{e(b["tip"])}</p>{timer}{srcs(b["src"])}</div></article>'''
     body = f"""<h1>MapleStory Classic Bosses: Where to Find Every Boss and What It Drops</h1>
 <p class="lede">Every boss on Maple Island and Victoria Island, from Mano to Jr. Balrog: where it spawns, how long the respawn takes, what it drops and when you're ready to fight it.</p>
-{guide_stamp("Launch data, Founder's Access drops. ")}
+{guide_stamp("Launch data, Founder's Access drops, and King Clang from Nexon's Dec 9 notes. ")}
 <div class="ladder" role="list" aria-label="Bosses by level">{ladder}</div>
 <p class="callout" style="margin-top:14px">⏱ <b>Respawn timers:</b> tap "I just killed it" on any boss and we'll count down to its next spawn window. It's saved on this device only.</p>
 <h2 id="glance">At a glance</h2><table class="tbl compact"><thead><tr><th>Boss</th><th>Level</th><th>HP</th><th>EXP</th><th>Respawn</th></tr></thead><tbody>{rows}</tbody></table>
@@ -976,11 +988,11 @@ def build_kpq():
     cloto = "".join(f'<tr><td data-th="Cloto asks">{e(q)}</td><td data-th="Coupons"><span class="rw">{gicon("Coupon")}<b>{n}</b></span></td></tr>' for q, n in K["cloto"])
     mobs = "".join(f'<tr><td data-th="Monster">{_img(mob_src(i), n, "sprite sm")}<b>{e(n)}</b></td><td data-th="Level">{lv}</td><td class="hide-sm" data-th="HP">{hp:,}</td><td data-th="EXP">{x:,}</td><td data-th="Where">{e(w)}</td></tr>' for n, i, lv, hp, x, w in K["mobs"])
     box = "".join(rw(x) for x in K["box"])
-    other = "".join(f'<div class="card"><h3>{e(n)} {conf(c)}</h3><p class="meta">{e(lv)}</p><p>{e(t)}</p></div>' for n, lv, t, c, _ in K["other"])
+    other = "".join(f'<div class="card"><h3>{e(n)} {conf(c)}</h3><p class="meta">{e(lv)}</p><p>{e(t)}</p>{f"<a class=evt-go href={go}>Full guide →</a>" if go.startswith("/") else ""}</div>' for n, lv, t, c, go in K["other"])
     npcs = "".join(f'<figure class="npcfig">{npc_img(i, n)}<figcaption>{e(n)}</figcaption></figure>' for i, n in [(9020000, "Lakelis"), (9020001, "Cloto"), (9020002, "Nella")])
     body = f"""<h1>Kerning City Party Quest (KPQ) Guide for MapleStory Classic</h1>
 <p class="lede">Four players, five stages and King Slime at the end. Every answer, every combination and what's in the box, so your party never stalls on the barrels again.</p>
-{guide_stamp("Launch version of KPQ. ")}
+{guide_stamp("Launch version of KPQ, with the channels from Nexon's Dec 9 notes. ")}
 <div class="facts" style="margin-top:18px">{facts}</div>
 <div class="toc"><a href="#start">Start</a><a href="#stages">Stages</a><a href="#cloto">Coupon answers</a><a href="#rewards">Rewards</a><a href="#etiquette">Party tips</a><a href="#other">Other PQs</a><a href="#faq">FAQ</a></div>
 <h2 id="start">How to start</h2><div class="npcs">{npcs}</div><p>{e(K["start"])}</p>
@@ -1000,7 +1012,77 @@ def build_kpq():
                                 "MapleStory Classic KPQ guide with every answer: Cloto's coupon questions, rope, kitten and barrel combos, King Slime and the rewards worth farming. Level 21+.", body,
                                 crumbs=[("/", "Guide"), (None, "Party quest")], schema=faq_schema(K["faq"]), side_extra=side))
 
+def build_guilds():
+    """/guilds/: guilds arrived with v3.0.0 on Dec 9. Costs come from Nexon's notes; the running totals are our sums of them."""
+    Gd = G["guild"]
+    facts = "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in Gd["facts"])
+    quick = "".join(f"<li>{e(x)}</li>" for x in Gd["quick"])
+    ranks = "".join(f'<span class="tag">{i}. {e(r)}</span>' for i, r in enumerate(Gd["ranks"], 1))
+    extras = "".join(f'<div class="card"><span class="evt-emo" aria-hidden="true">{em}</span><h3>{e(n)}</h3><p>{e(t)}</p></div>' for em, n, t in Gd["extras"])
+    total, rows = 0, ""
+    for size in range(25, 201, 5):  # Mariel adds 5 slots at a time; each step costs 10,000 mesos x the new size
+        total += size * 10000
+        if size in (25, 30, 50, 75, 100, 150, 200):
+            rows += f'<tr><td data-th="Max members"><b>{size}</b></td><td data-th="That step">{size * 10000:,}</td><td data-th="Total from 20">{total:,}</td></tr>'
+    tags = "".join(f'<tr><td data-th="Max members"><b>{n}</b></td><td data-th="Tag for 30 days">{p:,} mesos</td></tr>' for n, p in Gd["tags"])
+    body = f"""<h1>MapleStory Classic Guilds: How to Make One, Costs &amp; Ranks</h1>
+<p class="lede">Guilds arrived with the Dec 9 update. Here's what it costs to make one, grow it to 200 members and put your emblem under everyone's name.</p>
+{guide_stamp("Nexon's Dec 9 patch notes, via Metaroad and henesys.gg. ", CHECKED)}
+<div class="facts">{facts}</div>
+<div class="toc"><a href="#start">Make one</a><a href="#size">Growing</a><a href="#ranks">Ranks</a><a href="#emblem">Emblem &amp; tag</a><a href="#dormant">Inactive guilds</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></div>
+<h2 id="start">The 30-second version {conf("high")}</h2><ol class="musts">{quick}</ol>
+<h2 id="size">Growing your guild</h2><p>A new guild holds 20. Mariel adds 5 slots at a time, up to 200, and each step costs 10,000 mesos times the new size.</p>
+<table class="tbl compact"><thead><tr><th>Max members</th><th>That step</th><th>Total from 20</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="muted" style="margin-top:8px">Totals add up every step in between, in mesos. Going all the way to 200 costs 40,500,000, plus the 500,000 to make the guild.</p>
+<h2 id="ranks">Ranks and permissions</h2><div class="els">{ranks}</div><p>{e(Gd["rankNote"])}</p>
+<h2 id="emblem">Emblem, tag, journal and chat</h2><div class="grid two">{extras}</div>
+<h3 style="margin-top:18px">Guild Tag prices</h3><table class="tbl compact"><thead><tr><th>Max members</th><th>Tag for 30 days</th></tr></thead><tbody>{tags}</tbody></table>
+<p class="muted" style="margin-top:8px">{e(Gd["tagNote"])}</p>
+<h2 id="dormant">If your guild goes quiet</h2><p class="callout warn">{e(Gd["dormant"])}</p>
+<h2 id="tips">Tips</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in Gd["tips"])}</ul>
+<p class="callout warn"><b>Not in the game yet:</b> {e(Gd["unknown"])}</p>
+<p class="callout">🏮 Got your crew? Take 3 or 4 of them on <a href="/quests/the-road-home/">The Road Home</a>, the new Lv 41+ party quest, or the <a href="/party-quest/">KPQ</a> from Lv 21.</p>
+{srcs(Gd["src"])}
+<h2 id="faq">FAQ</h2>{faq_html(Gd["faq"])}"""
+    side = '<div class="card"><h3>Guilds</h3><p><a href="#start">Make one</a></p><p><a href="#size">Expansion costs</a></p><p><a href="#ranks">Ranks</a></p><p><a href="#emblem">Emblem and tag</a></p><p><a href="/quests/the-road-home/">The Road Home PQ →</a></p></div>'
+    write("/guilds/", page("/guilds/", "MapleStory Classic Guilds: How to Make One, Costs & Ranks",
+                           "How to make a guild in MapleStory Classic: Mariel in Lith Harbor, Lv 25 and 500,000 mesos. Every expansion cost to 200, ranks, emblems and Guild Tags.", body,
+                           crumbs=[("/", "Guide"), (None, "Guilds")], schema=faq_schema(Gd["faq"]), side_extra=side))
+
+def build_road_home():
+    """/quests/the-road-home/: the Forgotten Hollow party quest (v3.0.0, Dec 9). Zelya's older story chain is /quests/a-step-toward-home/."""
+    R = G["roadHome"]
+    path = "/quests/the-road-home/"
+    facts = "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in R["facts"])
+    quick = "".join(f"<li>{e(x)}</li>" for x in R["quick"])
+    stages = "".join(f'<li class="stage" id="stage-{i}"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3><p>{e(s["do"])}</p></div></li>' for i, s in enumerate(R["stages"], 1))
+    body = f"""<h1>The Road Home: MapleStory Classic Party Quest Guide</h1>
+<p class="lede">Forgotten Hollow's party quest, new on Dec 9. Get Zelya home through five stages in 45 minutes, then raid her house for furniture.</p>
+{guide_stamp("Nexon's Dec 9 patch notes, via Metaroad and henesys.gg. ", CHECKED)}
+{POP_BTN}<div class="facts">{facts}</div>
+<div class="toc"><a href="#quick">30-second version</a><a href="#stages">Stages</a><a href="#rewards">Rewards</a><a href="#house">Zelya's house</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></div>
+<h2 id="quick">The 30-second version {conf("high")}</h2><ol class="musts">{quick}</ol>
+<h2 id="stages">Stage by stage</h2><ol class="stages">{stages}</ol>
+<h2 id="rewards">Rewards</h2><div class="rws">{"".join(rw(x) for x in R["rewards"])}</div><p class="muted">{e(R["rewardNote"])}</p>
+<h2 id="house">Zelya's house</h2><p>{e(R["box"])}</p><h3>Furniture from the house</h3><div class="rws">{"".join(rw(x) for x in R["furniture"])}</div>
+<h2 id="tips">Tips</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in R["tips"])}</ul>
+<p class="callout warn"><b>Still unknown:</b> {e(R["unknown"].replace("Not published yet: ", ""))}</p>
+<p class="callout">📜 Zelya's story quests (Zelya's Map, Natural Adhesive and A Step Toward Home) are a separate chain: <a href="/quests/a-step-toward-home/">A Step Toward Home walkthrough</a>. New to the Hollow? <a href="/leveling/#lv-39-60">Where it is and where to train</a>.</p>
+<p class="callout">🛡️ Need a party? <a href="/guilds/">Start a guild</a> for 500,000 mesos at Lv 25.</p>
+{srcs(R["src"])}
+<h2 id="faq">FAQ</h2>{faq_html(R["faq"])}"""
+    side = ('<div class="card qside"><h3>At a glance</h3><p><b>Level:</b> 41+</p><p><b>Party:</b> 3 or 4</p><p><b>Start:</b> Moss Firefly, The Faded Threshold</p>'
+            '<p><b>Channels:</b> Windia 10-14, Zenith 5-6</p><p><b>Time:</b> 45 minutes</p><p><a href="/party-quest/">KPQ guide →</a></p></div>')
+    title = "The Road Home: MapleStory Classic Party Quest Guide"
+    write(path, page(path, title,
+                     "The Road Home party quest in MapleStory Classic: Lv 41+, 3-4 players, where to start, channels, the five stages, rewards and Zelya's house furniture.", body,
+                     crumbs=[("/", "Guide"), ("/quests/", "Quests"), (None, "The Road Home")], side_extra=side,
+                     schema={"@context": "https://schema.org", "@type": "Article", "headline": title}))
+
 VERDICT = {"must": ("Must do", "v-must"), "good": ("Worth it", "v-good"), "fun": ("For fun", "v-fun"), "skip": ("Skip it", "v-skip"), "future": ("Not out yet", "v-future")}
+def mdlink(s):
+    """[label](/path/) in already-escaped data text becomes an internal link (site paths only)."""
+    return re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', s)
 def qslug(n): return re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
 def qhref(q):
     """The quest's own step-by-step page when it has one, else its card on /quests/."""
@@ -1177,7 +1259,7 @@ def build_quest_pages():
         miss = f'<p class="callout warn" style="margin-top:14px"><b>Don&#39;t miss:</b> {e(g["missable"])}</p>' if g["missable"] else ""
         fut = (f'<p class="callout warn" style="margin-top:14px"><b>Not out yet.</b> This quest opens {e(g["opens"] or "with the Forgotten Hollow update")}. '
                'The steps come from the quest data already in the game, so details may change when it goes live.</p>') if future else ""
-        tips = ('<h2 id="tips">Tips</h2><ul class="qtips">' + "".join(f"<li>{e(t)}</li>" for t in g["tips"]) + "</ul>") if g["tips"] else ""
+        tips = ('<h2 id="tips">Tips</h2><ul class="qtips">' + "".join(f"<li>{mdlink(e(t))}</li>" for t in g["tips"]) + "</ul>") if g["tips"] else ""
         unk = ('<h2 id="unconfirmed">Still being confirmed</h2><ul class="qtips">' + "".join(f"<li>{e(t)}</li>" for t in g["unknowns"])
                + '</ul><p class="muted">We update this page as players confirm these. Know the answer? Use the feedback box below.</p>') if g["unknowns"] else ""
         prev, nxt = (order[i - 1] if i else None), (order[i + 1] if i + 1 < len(order) else None)
@@ -1310,9 +1392,11 @@ def build_prices():
 
 EVENT_AT = {"The Journey Begins": "2026-10-21T18:00:00Z", "Housing": "2026-10-21T18:00:00Z", "Mark of the Beta": "2026-10-21T18:00:00Z",
             "Halloween": "2026-10-28T00:00:00Z", "GM events": "2026-10-22T00:00:00Z", "Excavation Site and Stumpy": "2026-10-21T18:00:00Z", "Forgotten Hollow": "2026-11-18T16:00:00Z", "Moon Bunny's Rice Cake": "2026-11-18T16:00:00Z",
-            "Guilds, Hollow PQ and Happyville": "2026-12-09T16:00:00Z", "Thanksgiving: Pumpkin Pie and Turkeys": "2026-11-18T18:00:00Z",
+            "Guilds": "2026-12-09T19:00:00Z", "The Road Home": "2026-12-09T19:00:00Z", "King Clang": "2026-12-09T19:00:00Z", "Happyville": "2026-12-09T19:00:00Z",
+            "New Year's Celebration": "2026-12-31T00:00:00Z", "Winter Box": "2027-01-06T00:00:00Z", "Thanksgiving: Pumpkin Pie and Turkeys": "2026-11-18T18:00:00Z",
             "The New Journey Begins": "2026-11-18T18:00:00Z", "Zenith, a second world": "2026-11-18T18:00:00Z"}
-EVENT_END = {"Moon Bunny's Rice Cake": "2026-12-09T23:59:00Z", "Thanksgiving: Pumpkin Pie and Turkeys": "2026-12-08T23:59:00Z", "The New Journey Begins": "2026-12-16T23:59:00Z"}
+EVENT_END = {"Moon Bunny's Rice Cake": "2026-12-09T23:59:00Z", "Thanksgiving: Pumpkin Pie and Turkeys": "2026-12-08T23:59:00Z", "The New Journey Begins": "2026-12-16T23:59:00Z",
+             "Happyville": "2027-01-05T23:59:00Z", "New Year's Celebration": "2027-01-01T23:59:00Z", "Winter Box": "2027-01-19T23:59:00Z"}
 
 def news_parts():
     """The old /news/ page, in pieces. Since Dec 2 they live on /events/ (the News page had few visitors), and /news/ redirects there.
@@ -1339,7 +1423,8 @@ L = load("launch.json")
 G["icons"].update(L["icons"])
 EVENT_LINK = {"The Journey Begins": "/events/#journey", "Housing": "/citizenship/#housing", "Mark of the Beta": "/events/#mark", "Halloween": "/events/#halloween",
               "Moon Bunny's Rice Cake": "/events/#moonbunny", "Thanksgiving: Pumpkin Pie and Turkeys": "/events/#thanksgiving", "The New Journey Begins": "/events/#newjourney",
-              "Forgotten Hollow": "/leveling/#lv-39-60"}
+              "Forgotten Hollow": "/leveling/#lv-39-60", "Happyville": "/events/#happyville", "Guilds": "/guilds/", "The Road Home": "/quests/the-road-home/",
+              "King Clang": "/bosses/#king-clang", "New Year's Celebration": "/events/#newyear", "Winter Box": "/events/#winterbox"}
 
 def deadline_bar():
     items = sorted(L["deadlines"], key=lambda d: d["end"])
@@ -1367,6 +1452,7 @@ def build_citizenship():
     homes = "".join(f'<div class="card"><h3>{e(n)}</h3><p>{e(t)}</p></div>' for _, n, t in H["homes"])
     place = "".join(f'<div class="card"><span class="evt-emo" aria-hidden="true">{em}</span><h3>{e(n)}</h3><p>{e(t)}</p></div>' for em, n, t in H["place"])
     hnpc = "".join(f'<tr><td data-th="Who"><b>{e(r)}</b></td><td data-th="Henesys">{e(a)}</td><td data-th="Kerning">{e(b)}</td></tr>' for r, a, b in H["npcs"])
+    slots = "".join(f'<tr><td data-th="Your grade"><b>{e(g)}</b></td><td data-th="Up to">{n} pieces</td><td data-th="Each +2 slots">{e(c)}</td></tr>' for g, n, c in H["slots"])
     body = f"""<h1>MapleStory Classic Citizenship &amp; Housing Guide</h1>
 <p class="lede">Pick a town, say hi to the neighbors every day, and work your way up to a house of your own. Here's every grade, what it unlocks and the fastest way up.</p>
 {guide_stamp("Launch client data via NiaMeowDB and maplestory.quest, plus Nexon's Oct 29 notes. ", CHECKED)}
@@ -1390,6 +1476,8 @@ def build_citizenship():
 <div class="facts">{hfacts}</div>
 <div class="grid two" style="margin-top:14px">{homes}</div>
 <h3 style="margin-top:20px">What you can put in it</h3><div class="grid">{place}</div>
+<h3 id="furniture" style="margin-top:20px">How much furniture fits {conf("high")}</h3><p>{e(H["slotsNote"])}</p>
+<table class="tbl compact"><thead><tr><th>Your grade</th><th>Up to</th><th>Each +2 slots</th></tr></thead><tbody>{slots}</tbody></table>
 <h3 style="margin-top:20px">Who to talk to</h3><table class="tbl compact"><thead><tr><th>Who</th><th>Henesys</th><th>Kerning</th></tr></thead><tbody>{hnpc}</tbody></table>
 <ul style="margin-top:12px">{"".join(f"<li>{e(x)}</li>" for x in H["extra"])}</ul>
 <div class="kp shoes">{gicon("Resident's Chair")}<div><b>Resident's Chair</b><span>{e(C["chair"].split(": ", 1)[1])}</span></div></div>
@@ -1419,8 +1507,21 @@ def build_events():
         return out
     tiles = lambda rows: "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in rows)
     bullets = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
-    MB, TG, NJ = V["moonbunny"], V["thanksgiving"], V["newjourney"]
-    njb = "".join(f'<button type="button" aria-pressed="false" aria-label="Gift {i}">{i}</button>' for i in range(1, 15))
+    MB, TG, NJ, HV = V["moonbunny"], V["thanksgiving"], V["newjourney"], V["happyville"]
+    hv_npcs = {1022101: "Rooney", 2001000: "Cliff", 2001001: "Branch Snowman", 2002002: "Torr", 9201030: "Maple Claws"}
+    NY, WB = HV["newyear"], HV["winter"]
+    happy = f"""<h2 id="happyville">Happyville 🎄</h2><div class="facts">{tiles(HV["facts"])}</div>
+<ol class="stages" style="margin-top:16px">{stage_list(HV["steps"], hv_npcs)}</ol>
+<div class="kp shoes">{gicon("Rudolph's Horn")}<div><b>Rudolph's Horn</b><span>{e(HV["horn"].split(": ", 1)[1])}</span></div></div>
+<h3 style="margin-top:20px">Cliff's sock shop</h3><div class="rws">{"".join(rw(x) for x in HV["socks"])}</div><p class="muted">{e(HV["socksNote"])}</p>
+<h3 style="margin-top:18px">Maplemas Furniture Box: pick one</h3><div class="rws">{"".join(rw(x) for x in HV["box"])}</div><p class="muted">{e(HV["boxNote"])}</p>
+<h3 style="margin-top:18px">Tips</h3><ul>{bullets(HV["tips"])}</ul>
+<h2 id="newyear">New Year's Celebration 🎆</h2><div class="facts">{tiles(NY["facts"])}</div>
+<p style="margin-top:14px">{e(NY["how"])}</p><h3>New Year Hill shop</h3><div class="rws">{"".join(rw(x) for x in NY["shop"])}</div><p class="muted">{e(NY["note"])}</p>
+<h2 id="winterbox">Winter Box 🏂</h2><div class="facts">{tiles(WB["facts"])}</div>
+<p style="margin-top:14px">{e(WB["how"])}</p><h3>What's inside</h3><div class="rws">{"".join(rw(x) for x in WB["prizes"])}</div><p class="muted">{e(WB["note"])}</p>
+<p class="callout warn"><b>Still unknown:</b> {e(HV["unknown"].replace("Not published yet: ", ""))}</p>"""
+    njb ="".join(f'<button type="button" aria-pressed="false" aria-label="Gift {i}">{i}</button>' for i in range(1, 15))
     days = "".join(f'<tr><td data-th="Check-in"><b>Day {d}</b></td><td data-th="Gift">{e(g)}</td></tr>' for d, g in NJ["days"])
     M = V["mark"]
     msteps = ""
@@ -1442,21 +1543,13 @@ def build_events():
     body = f"""<h1>MapleStory Classic News, Events &amp; Patch Notes</h1>
 <p class="lede">What's on in Classic World right now, how to finish each event fast, every patch in plain words, and the dates that matter.</p>
 {guide_stamp("Nexon's notices, patch notes and Discord posts, plus community recaps and player guides. ", CHECKED)}
-<div class="toc"><a href="#launch">Right now</a><a href="#now">On now</a><a href="#events">Coming up</a><a href="#deadlines">Deadlines</a><a href="#moonbunny">Moon Bunny</a><a href="#thanksgiving">Thanksgiving</a><a href="#newjourney">Daily gifts</a><a href="#patches">Patch notes</a><a href="#rules">Rule changes</a><a href="#past">Past events</a><a href="#faq">FAQ</a></div>
+<div class="toc"><a href="#launch">Right now</a><a href="#now">On now</a><a href="#events">Coming up</a><a href="#deadlines">Deadlines</a><a href="#happyville">Happyville</a><a href="#newyear">New Year</a><a href="#winterbox">Winter Box</a><a href="#newjourney">Daily gifts</a><a href="#patches">Patch notes</a><a href="#rules">Rule changes</a><a href="#past">Past events</a><a href="#faq">FAQ</a></div>
 <h2 id="launch">The 30-second version</h2><div class="facts">{NP["facts"]}</div>
 <ol class="musts" style="margin-top:16px">{NP["tips"]}</ol>
 <h2 id="now">What's on</h2><div class="grid">{now}</div>
 <h2 id="events">Open now and coming up</h2><p class="muted" style="margin-bottom:12px">Live content comes from Nexon's patch notes. Later dates are from the MapleStory Fest roadmap (Oct 17) and can move.</p><div class="grid">{NP["evts"]}</div>
 <h2 id="deadlines">Deadlines</h2><table class="tbl compact"><thead><tr><th>When</th><th>What</th></tr></thead><tbody>{NP["dl"]}</tbody></table>
-<h2 id="moonbunny">Moon Bunny's Rice Cake 🐰</h2><div class="facts">{tiles(MB["facts"])}</div>
-<ol class="stages" style="margin-top:16px">{stage_list(MB["steps"], {1012112: "Tory"})}</ol>
-<h3 style="margin-top:20px">Tory's seed shop</h3><div class="rws">{"".join(rw(x) for x in MB["shop"])}</div><p class="muted">{e(MB["shopNote"])}</p>
-<h3 style="margin-top:18px">Tips</h3><ul>{bullets(MB["tips"])}</ul>
-<p class="callout warn"><b>Still unknown:</b> {e(MB["unknown"])}</p>
-<h2 id="thanksgiving">Thanksgiving: Pumpkin Pie and Turkeys 🦃</h2><div class="facts">{tiles(TG["facts"])}</div>
-<ol class="stages" style="margin-top:16px">{stage_list(TG["steps"], {9201029: "Grandma Benson"})}</ol>
-<h3 style="margin-top:20px">What the Turkeys drop</h3><div class="rws">{"".join(rw(x) for x in TG["foods"])}</div><p class="muted">{e(TG["foodNote"])}</p>
-<h3 style="margin-top:18px">Tips</h3><ul>{bullets(TG["tips"])}</ul>
+{happy}
 <h2 id="newjourney">The New Journey Begins 🎁</h2><div class="npcs">{npc_img(9010000, "Maple Administrator")}</div>
 <ol class="musts">{bullets(NJ["how"])}</ol>
 <div class="facts" style="margin-top:14px">{tiles(NJ["facts"])}</div>
@@ -1467,7 +1560,13 @@ def build_events():
 {NP["src"]}
 {_pf_skip(tipjar_box()) if COFFEE else ""}
 <h2 id="rules">Rule changes worth knowing</h2><ul>{NP["rules"]}</ul>
-<h2 id="past">Past events</h2><p>These ended on Nov 18 at 23:59 UTC. We're keeping the guides in case Nexon brings them back.</p><div class="grid">{past}</div>
+<h2 id="past">Past events</h2><p>Thanksgiving ended Dec 8, Moon Bunny on Dec 9 (23:59 UTC, 3:59 PM PST) and the launch events on Nov 18. We're keeping the guides in case Nexon brings them back.</p><div class="grid">{past}</div>
+<h2 id="moonbunny">Moon Bunny's Rice Cake 🐰</h2><div class="facts">{tiles(MB["facts"])}</div>
+<ol class="stages" style="margin-top:16px">{stage_list(MB["steps"], {1012112: "Tory"})}</ol>
+<h3 style="margin-top:20px">Tory's seed shop</h3><div class="rws">{"".join(rw(x) for x in MB["shop"])}</div><p class="muted">{e(MB["shopNote"])}</p>
+<h2 id="thanksgiving">Thanksgiving: Pumpkin Pie and Turkeys 🦃</h2><div class="facts">{tiles(TG["facts"])}</div>
+<ol class="stages" style="margin-top:16px">{stage_list(TG["steps"], {9201029: "Grandma Benson"})}</ol>
+<h3 style="margin-top:20px">What the Turkeys drop</h3><div class="rws">{"".join(rw(x) for x in TG["foods"])}</div><p class="muted">{e(TG["foodNote"])}</p>
 <h2 id="mark">Mark of the Beta walkthrough 🗺️</h2><p>{e(M["intro"])}</p>
 <ol class="stages">{msteps}</ol>
 <div class="kp shoes">{gicon("Mark of the Beta")}<div><b>Your reward</b><span>{e(M["reward"])}</span></div></div>
@@ -1488,7 +1587,7 @@ def build_events():
             + '<h3>Coming up</h3>' + NP["side"]
             + '<h3>Ended</h3>' + "".join(f'<p><a href="#{ev["id"]}">{ev["emoji"]} {e(ev["name"])}</a></p>' for ev in V["past"]) + '<p><a href="#patches">Patch notes →</a></p></div>')
     write("/events/", page("/events/", "MapleStory Classic News, Events & Patch Notes",
-                           "MapleStory Classic news and events: Moon Bunny PQ (to Dec 9), Thanksgiving (to Dec 8), daily gifts, guilds on Dec 9, every patch note and key deadlines.", body,
+                           "MapleStory Classic news and events: the Dec 9 patch notes in plain words, Happyville to Jan 5, New Year's, Winter Boxes, daily gifts and key deadlines.", body,
                            crumbs=[("/", "Guide"), (None, "Events & patch notes")], schema=faq_schema(NP["faq"] + V["faq"]), side_extra=side))
 
 def build_market():
@@ -1611,7 +1710,7 @@ def main():
         import base64
         with open(b64) as f, open(os.path.join(OUT, "og.png"), "wb") as g:
             g.write(base64.b64decode(f.read()))
-    build_home(); build_leveling(); build_jobs(); build_tiers(); build_crafting(); build_bosses(); build_kpq(); build_quests(); build_quest_pages(); build_money(); build_prices(); build_citizenship(); build_events(); build_market(); build_updates(); build_adv(); build_secrets(); build_rules(); build_static(); build_go()
+    build_home(); build_leveling(); build_jobs(); build_tiers(); build_crafting(); build_bosses(); build_kpq(); build_guilds(); build_road_home(); build_quests(); build_quest_pages(); build_money(); build_prices(); build_citizenship(); build_events(); build_market(); build_updates(); build_adv(); build_secrets(); build_rules(); build_static(); build_go()
     idx = [{"t": "Home: pick your class and level", "u": "/", "k": "page"}, {"t": "Leveling guide: where to train, Lv 1–100", "u": "/leveling/", "k": "page", "x": "grind spots training route leveling guide"},
            {"t": "Builds: all 10 jobs", "u": "/jobs/", "k": "page"}, {"t": "Tier list: best class for you", "u": "/tier-list/", "k": "page", "x": "best class ranking grinding bossing party beginner"}, {"t": "EXP calculator: time to next level", "u": "/leveling/#exp", "k": "Tool", "x": "exp table hours level 100 calculator tools"}, {"t": "Scroll simulator", "u": "/classic-rules/#scrolls", "k": "Tool", "x": "scroll chaos intermediate lesser greater success rate tools"}, {"t": "What's new", "u": "/updates/", "k": "page", "x": "changelog updates patch"}, {"t": "Crafting: what to keep for each profession", "u": "/crafting/", "k": "page", "x": "crafting smithing weaponcrafting tailoring woodcrafting leatherworking arcforge ore screw leather keep sell"}, {"t": "Job up: 1st and 2nd job advancement", "u": "/job-advancement/", "k": "page"},
            {"t": "Secrets: hidden maps and jump quests", "u": "/secrets/", "k": "page"}, {"t": "Rules: scrolls, EXP, crafting, mesos", "u": "/classic-rules/", "k": "page"}]
@@ -1632,7 +1731,7 @@ def main():
     covered = {ev["name"] for ev in L["events"]["now"] + L["events"]["past"]}
     for ev in G["news"]["events"]:
         if ev["name"] in covered: continue  # these have their own entries below, pointing at their guides
-        idx.append({"t": ev["name"] + " (" + ev["when"] + ")", "u": f"/events/#e-{qslug(ev['name'])}", "k": "Event", "d": short(ev["text"]),
+        idx.append({"t": ev["name"] + " (" + ev["when"] + ")", "u": EVENT_LINK.get(ev["name"], f"/events/#e-{qslug(ev['name'])}"), "k": "Event", "d": short(ev["text"]),
                     "x": ev["text"] + (" third job" if "3rd job" in ev["name"] else "") + (" hpq henesys party quest" if "Moon Bunny" in ev["name"] else "")})
     idx += [{"t": "Which Magician? F/P vs I/L vs Cleric", "u": "/jobs/#which-magician", "k": "Builds", "x": "magician mage wizard cleric fire poison ice lightning which job best pick"},
             {"t": "How to level a Cleric", "u": "/jobs/cleric/#how-to-level", "k": "Builds", "x": "cleric leveling undead heal holy arrow training spot"},
@@ -1640,6 +1739,10 @@ def main():
             {"t": "New character: where to put your first stat points", "u": "/jobs/#start", "k": "Builds", "x": "character creation starting stats ap ability points 9 free points dice beginner skill points three snails recovery nimble feet"},
             {"t": "Bosses: respawn timers and drops", "u": "/bosses/", "k": "page", "x": "boss timer respawn drops"},
             {"t": "KPQ: Kerning City Party Quest guide", "u": "/party-quest/", "k": "page", "x": "kpq party quest cloto coupons king slime squishy shoes combos"},
+            {"t": "The Road Home party quest (Lv 41+)", "u": "/quests/the-road-home/", "k": "Party quest", "d": "Moss Firefly, The Faded Threshold · 3-4 players · Windia Ch 10-14, Zenith Ch 5-6",
+             "x": "road home zelya pq party quest forgotten hollow moss firefly light for the road darkwood firefly earrings faded threshold", "lo": 41, "hi": 100},
+            {"t": "Guilds: how to make one and what it costs", "u": "/guilds/", "k": "page", "x": "guild guilds mariel inky emblem guild tag lith harbor create make join expand members ranks master officer dormant"},
+            {"t": "Happyville Christmas event (to Jan 5)", "u": "/events/#happyville", "k": "Event", "x": "happyville christmas rooney cliff rudolph lost rudolph horn red nose snowman snowball socks tree decorate maple claws furniture box torr antlers"},
             {"t": "Quests: best quests by level", "u": "/quests/", "k": "page", "x": "quest exp rewards citizenship"},
             {"t": "Price check: what's my item worth?", "u": "/prices/", "k": "page", "x": "price check prices worth value item cost sell mesos live market"},
             {"t": "Who drops Amethyst (and Amethyst Ore)?", "u": "/crafting/#amethyst", "k": "Crafting", "d": "Zombie Lupin, Ribbon Pig, Raffle, Skeledog and more. Cut it at Arcforge Lv 5", "x": "amethyst ore gem purple drop drops dropped who where get farm arcforge cut"},
@@ -1650,8 +1753,8 @@ def main():
             {"t": "Housing: how to get a house", "u": "/citizenship/#housing", "k": "Citizenship", "x": "house home furniture storage crafting station grade 2"},
             {"t": "Citizenship donation items", "u": "/citizenship/#points", "k": "Citizenship", "x": "donate weekly daily greeting community board"},
             {"t": "News, events & patch notes", "u": "/events/", "k": "page", "x": "event news patch notes moon bunny thanksgiving turkey pumpkin pie journey begins gift halloween mark beta guild launch deadline maintenance hearth hollow happyville christmas new year winter box king clang road home"},
-            {"t": "Moon Bunny's Rice Cake PQ guide", "u": "/events/#moonbunny", "k": "Event", "x": "moon bunny hpq henesys party quest tory primrose seeds rice cake hat 3 players"},
-            {"t": "Thanksgiving: Pumpkin Pie and Turkeys", "u": "/events/#thanksgiving", "k": "Event", "x": "thanksgiving turkey turkeys grandma benson pumpkin pie gravy cranberry sauce turkey leg wreath"},
+            {"t": "Moon Bunny's Rice Cake PQ guide (ended Dec 9)", "u": "/events/#moonbunny", "k": "Event", "x": "moon bunny hpq henesys party quest tory primrose seeds rice cake hat 3 players"},
+            {"t": "Thanksgiving: Pumpkin Pie and Turkeys (ended)", "u": "/events/#thanksgiving", "k": "Event", "x": "thanksgiving turkey turkeys grandma benson pumpkin pie gravy cranberry sauce turkey leg wreath"},
             {"t": "The New Journey Begins daily gifts", "u": "/events/#newjourney", "k": "Event", "x": "new journey begins maple leaves maple administrator daily gift 14 snail pet check-in"},
             {"t": "Mark of the Beta walkthrough (ended)", "u": "/events/#mark", "k": "Event", "x": "jay journal pages pig beach marr's forest ant tunnel hat lv 25"},
             {"t": "Halloween event: Malady's candy hunt (ended)", "u": "/events/#halloween", "k": "Event", "x": "halloween candies malady trick or treat pumpkin basket orange slime oct 27 oct 28"},
@@ -1663,7 +1766,7 @@ def main():
             {"t": "Level 60+: where to train", "u": "/leveling/#endgame", "k": "Grind spot", "x": "60 70 80 endgame sleepy dungeon forest of evil sanctuary", "lo": 55, "hi": 100},
             {"t": "Hit chance checker (accuracy)", "u": "/leveling/#hit", "k": "Tool", "x": "accuracy acc miss hit chance avoid"}]
     for b in G["bosses"]:
-        idx.append({"t": f"{b['name']} (boss, lv {b['lv']})", "u": f"/bosses/#{b['id']}", "k": "Boss", "d": short(f"{b['where']} · comes back every {b['respawn']}"), "x": b["where"] + " respawn drops"})
+        idx.append({"t": f"{b['name']} (boss, lv {b['lv']})", "u": f"/bosses/#{b['id']}", "k": "Boss", "d": short(f"{b['where']} · " + (f"comes back every {b['respawn']}" if b["hp"] is not None else "stats not published yet")), "x": b["where"] + " respawn drops"})
     VERDICT = {"must": "Must do", "skip": "Skip it", "future": "Not out yet", "good": "Worth it", "fun": "Just for fun"}
     for q in G["quests"]:
         gq = QGB.get(q["name"])
@@ -1696,7 +1799,7 @@ def main():
             "/prices/#farms": f"The four mobs worth hunting, picked {PRICES['week'].rsplit(',', 1)[0]}", "/citizenship/#grades": "What each citizenship grade unlocks",
             "/citizenship/#housing": "How to get a home and what it's good for", "/citizenship/#points": "What to donate for citizenship points",
             "/events/#mark": blurb.get("mark", ""), "/events/#halloween": blurb.get("halloween", ""), "/events/#journey": blurb.get("journey", ""),
-            "/events/#moonbunny": blurb.get("moonbunny", ""), "/events/#thanksgiving": blurb.get("thanksgiving", ""), "/events/#newjourney": blurb.get("newjourney", ""),
+            "/events/#happyville": blurb.get("happyville", ""), "/events/#moonbunny": blurb.get("moonbunny", ""), "/events/#thanksgiving": blurb.get("thanksgiving", ""), "/events/#newjourney": blurb.get("newjourney", ""),
             "/free-market/#shop": "How to open your own shop in the Free Market", "/free-market/#scams": "Common trade tricks and how to dodge them",
             "/free-market/#bots": "Reporting bots, and why buying mesos gets you banned", "/leveling/#endgame": "Where to train once the usual spots run out",
             "/leveling/#hit": "Will you miss? Check your accuracy against a monster"}
@@ -1707,7 +1810,7 @@ def main():
             if it["u"] in EXTRA: it["x"] = (it.get("x", "") + " " + EXTRA[it["u"]]).strip()
     with open(os.path.join(OUT, "search.json"), "w") as f:
         json.dump(idx, f, separators=(",", ":"))
-    paths = ["/", "/leveling/", "/jobs/", "/tier-list/", "/crafting/", "/events/", "/citizenship/", "/free-market/", "/bosses/", "/party-quest/", "/quests/", "/money-making/", "/prices/", "/updates/", "/job-advancement/", "/secrets/", "/classic-rules/", "/about/", "/privacy/"] + [f"/jobs/{j['id']}/" for _, j in ALLJOBS] + [f"/quests/{g['slug']}/" for g in QG["quests"]]
+    paths = ["/", "/leveling/", "/jobs/", "/tier-list/", "/crafting/", "/events/", "/citizenship/", "/free-market/", "/bosses/", "/party-quest/", "/quests/", "/money-making/", "/prices/", "/updates/", "/job-advancement/", "/guilds/", "/secrets/", "/classic-rules/", "/about/", "/privacy/", "/quests/the-road-home/"] + [f"/jobs/{j['id']}/" for _, j in ALLJOBS] + [f"/quests/{g['slug']}/" for g in QG["quests"]]
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{LASTMOD_SEEN.get(p, {}).get('d', TODAY)}</lastmod></url>\n" for p in paths) + "</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:

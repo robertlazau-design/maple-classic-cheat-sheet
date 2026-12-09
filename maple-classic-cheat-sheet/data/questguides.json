@@ -2321,7 +2321,7 @@
     "directions": "Lakelis stands in Kerning City by the sewer entrance. Take a taxi to Kerning City if you're elsewhere."
    },
    "prereqs": [
-    "You need a party of exactly 4 players, all Lv21 or higher, on channel 3-12."
+    "You need a party of exactly 4 players, all Lv21 or higher, on Windia channel 3-9 or Zenith channel 3-4."
    ],
    "chain": [
     {
@@ -2347,7 +2347,7 @@
      "map": "Kerning City"
     },
     {
-     "text": "Form a party of exactly 4, all Lv21+, on channel 3-12. Your party leader talks to Lakelis to enter First Time Together.",
+     "text": "Form a party of exactly 4, all Lv21+, on Windia channel 3-9 or Zenith channel 3-4. Your party leader talks to Lakelis to enter First Time Together.",
      "npc": "Lakelis",
      "map": "Kerning City"
     },
@@ -5031,7 +5031,7 @@
     ],
     "other": "By step: The Roots of Regret 3,531 EXP and 900 mesos; A Fairy's Insight 4,200 EXP and 1,100 mesos; Tracing the Resonance 4,200 EXP and 1,100 mesos; The Yawning Abyss 1,500 EXP and 500 mesos; Welcome to the Hollow 2,500 EXP and 800 mesos. You pick one weapon scroll from your class's list."
    },
-   "missable": "Finishing Welcome to the Hollow opens the other Forgotten Hollow chains (Zelya's The Road Home, Myra's Old Friends and Nyroth's chain), so do this one first.",
+   "missable": "Finishing Welcome to the Hollow opens the other Forgotten Hollow chains (Zelya's A Step Toward Home, Myra's Old Friends and Nyroth's chain), so do this one first.",
    "tips": [
     "Cold Eyes share The Tunnel That Lost Light I and II and Drake's Meal Table with Drakes, so you can pair the fragments with Ronnie's last delivery (50 Cold Eyes and 50 Drakes).",
     "Pick the Greater scroll for the weapon you actually use. It's a 10% scroll (+4 attack or +8 magic attack), so it's best tried on a cheap or spare weapon."
@@ -5236,7 +5236,7 @@
     "Monster levels: Glowshroom 39, Raffle 40, Aqumander 43, Echopus 45.",
     "The 50 Raffle kills and 25 Raffle Petals come from the same hunt, so grab petals as you go.",
     "Keep the 2 Return Scrolls to Forgotten Hollow. The Hollow is a long walk from Ellinia.",
-    "Looking for The Road Home? That's the new Forgotten Hollow party quest coming Dec 9 for Lv 41+, and it needs a new quest, Light for the Road, first. Its guide goes up that day."
+    "Looking for The Road Home? That's the Forgotten Hollow party quest (Lv 41+, since Dec 9), and it needs a new quest, Light for the Road, first. Here's our [party quest guide](/quests/the-road-home/)."
    ],
    "unknowns": [
     "Zelya may show up in two spots in the Hollow; which one gives the quest isn't confirmed.",
