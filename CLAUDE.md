@@ -266,7 +266,7 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
      - mapleclassic.wiki didn't load on Dec 7 (DNS still on Cloudflare, so likely an outage). Its links were kept; re-check before removing them.
   4. Community posts (Steam, Reddit, YouTube)
 - **Access quirks:**
-  - nexon.com pages render empty for fetchers.
+  - nexon.com pages render empty for fetchers, but read fine in Robert's built-in browser (`get_page_text`). Collapsed sections (job skill tables, the guild expansion table) only come out through `document.body.textContent`. Nexon edits patch notes after posting (the Dec 9 notes changed the star recharge prices with an "[Updated 12/9]" line), so re-read the official page before calling a patch done.
   - meowdb blocks curl from the sandbox but works through WebFetch. If WebFetch comes back thin, the data is in `self.__next_f.push([1,"..."])` chunks.
   - iggm and Reddit are often unreachable.
   - maplestory.io works through WebFetch (Dec 9): `/api/GMS/83/mob?searchFor=NAME`, `/api/GMS/83/npc` (the full list) and `/api/GMS/83/npc/<id>` to confirm a name. GMS stats differ from Classic (GMS King Clang is Lv 55), so use it for sprite IDs only.
@@ -309,7 +309,8 @@ Repo: `robertlazau-design/maple-classic-cheat-sheet`. The site lives in the `map
 - A Forgotten Hollow page of its own (maps, quest order, drops). The facts are in `notes/research-2026-12-01.md`.
 - King Clang: HP, EXP, respawn and drops, then switch on its respawn timer (`timer`). Also a Florina Beach walk in `directions.json`.
 - The Road Home: each stage's puzzle, EXP per stage, the Firefly Earrings' stats, any daily limit, and Light for the Road's NPC and steps (maybe a walkthrough page).
-- The 10 new Dec 9 quests (A Hero's Welcome, Jenny's Big Show, The Circulation Desk, Mar's Forest Watch, Shane's Spicy Stew, Word from the Docks, Florina Food Fight, Defeat King Clang!, Light for the Road): levels and rewards once the client data is out, then quest cards.
+- Echoes of the Abyss and A Fragile Sanctuary (`/quests/echoes-of-the-abyss/`, `/quests/a-fragile-sanctuary/`): NiaDB's live data lists both quest IDs as removed on Nov 18, and Nexon's line names don't include them. Ask Robert: rebuild them from live data or retire them (a redirect keeps the old links working).
+- The new Dec 9 quests and quest chains (A Hero's Welcome, Jenny's Big Show, The Circulation Desk, Mar's Forest Watch, Shane's Spicy Stew, Word from the Docks, Florina Food Fight, Defeat King Clang!, Light for the Road): levels and rewards once the client data is out, then quest cards.
 - Where the new Lv 45 warrior weapons (Kaiser, Iron Truncheon, Bardiche, Spiked Mace, Heavenpiercer, Ascetic Path) and the Manhole Cover come from.
 - Moon Bunny PQ: seeds per clear, cakes per run and any daily limit, once players confirm them.
 - Settle the taxi discount dispute (90% off vs a flat 2,000 mesos).
