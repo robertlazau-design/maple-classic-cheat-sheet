@@ -5132,7 +5132,7 @@
     },
     {
      "monster": "Aqumander",
-     "count": 0,
+     "count": 75,
      "maps": [
       "Collision of Ice and Fire",
       "Primeval Forest I",
@@ -5141,7 +5141,7 @@
     },
     {
      "monster": "Echopus",
-     "count": 0,
+     "count": 25,
      "maps": [
       "Perilous Descent I",
       "Perilous Descent II",
@@ -5176,7 +5176,7 @@
      "map": "Cave Fairy Sanctuary"
     },
     {
-     "text": "Defeat the Aqumanders and Echopuses west of the village (older data says 50 of each), then report to Zelya for a random Greater earring scroll.",
+     "text": "Defeat 75 Aqumanders and 25 Echopuses west of the village, then report to Zelya for a random Greater earring scroll.",
      "npc": "Zelya",
      "map": "Collision of Ice and Fire"
     }
@@ -5240,12 +5240,12 @@
    ],
    "unknowns": [
     "Zelya may show up in two spots in the Hollow; which one gives the quest isn't confirmed.",
-    "Older data, including NiaDB's English pages and Metaroad's test-version guide, shows a third quest called The Road Back Home (Lv 43) and 5,062 EXP for each of the first two. maplestory-classic.com shows the live names and numbers we use here. Tell us if your quest log differs.",
-    "How many Aqumanders and Echopuses A Step Toward Home asks for isn't published yet."
+    "Older data, including NiaDB's English pages and Metaroad's test-version guide, shows a third quest called The Road Back Home (Lv 43) and 5,062 EXP for each of the first two. maplestory-classic.com shows the live names and numbers we use here. Tell us if your quest log differs."
    ],
    "conf": "medium",
-   "checked": "Dec 4, 2026",
+   "checked": "Dec 9, 2026",
    "sources": [
+    "https://meowdb.com/msclassic/ko/quest-tracker/10602",
     "https://maplestory-classic.com/npcs/zelya",
     "https://maplestory-classic.com/quests/a-step-toward-home",
     "https://meowdb.com/msclassic/quest-tracker/10600",
@@ -6313,27 +6313,23 @@
   {
    "name": "Echoes of the Abyss",
    "slug": "echoes-of-the-abyss",
-   "inGame": "In game: Matters of the Heart and A Memory of Iron",
-   "summary": "Carry Nyroth's scorched scroll to Jaime, then defeat 50 Echopus, for 20,800 EXP, a random Cape Accuracy Scroll, 15 Watermelons and 10 Lemons. Not playable until Forgotten Hollow opens.",
-   "card": "Carry Nyroth's Scorched Arcon Scroll to Jaime, then defeat 50 Echopus.",
-   "cardRewards": [
-    "Armor scroll|Cape Accuracy Scroll (Intermediate or Greater, random)",
-    "Watermelon|x15",
-    "Lemon|x10"
-   ],
-   "status": "live",
+   "status": "removed",
+   "title": "Echoes of the Abyss: Removed MapleStory Classic Quest",
+   "desc": "Echoes of the Abyss (Matters of the Heart and A Memory of Iron) was cut from MapleStory Classic on Nov 18. Here's where Nyroth's and Jaime's quests are now.",
+   "inGame": "Was: Matters of the Heart and A Memory of Iron",
+   "summary": "Nexon cut this Forgotten Hollow chain (Matters of the Heart and A Memory of Iron) in the Nov 18 update, so you can't get it anymore. Here's where Nyroth's, Jaime's and the Echopus quests are now.",
+   "card": "Removed on Nov 18: Nyroth's scroll for Jaime, then 50 Echopus.",
+   "cardRewards": [],
    "opens": "",
    "level": 45,
    "jobs": "All jobs",
    "start": {
     "npc": "Nyroth",
-    "map": "Forgotten Hollow",
+    "map": "Cave Fairy Sanctuary",
     "town": "Forgotten Hollow",
-    "directions": "Walk north from Ellinia through The Field Up North of Ellinia, The Tree That Grew I and The Forest North of Ellinia. Enter The Tree Tunnel At the Forest Up North and go down into Forgotten Hollow."
+    "directions": ""
    },
-   "prereqs": [
-    "Finish Shadow of the World Tree first: its last quest, Welcome to the Hollow, unlocks the Hollow quests."
-   ],
+   "prereqs": [],
    "chain": [
     {
      "name": "Matters of the Heart",
@@ -6345,106 +6341,68 @@
     }
    ],
    "repeatable": false,
-   "collect": [
-    {
-     "name": "Scorched Arcon Scroll",
-     "count": 1,
-     "from": [],
-     "note": "Given by Nyroth when you accept Matters of the Heart."
-    }
-   ],
-   "kills": [
-    {
-     "monster": "Echopus",
-     "count": 50,
-     "maps": [
-      "Perilous Descent I",
-      "Perilous Descent II",
-      "Primeval Forest II",
-      "Lingering Regret"
-     ]
-    }
-   ],
-   "steps": [
-    {
-     "text": "Talk to Nyroth in the Forgotten Hollow village and accept Matters of the Heart. He gives you a Scorched Arcon Scroll.",
-     "npc": "Nyroth",
-     "map": "Forgotten Hollow"
-    },
-    {
-     "text": "Go down to Decayed Tunnel III and give the scroll to Jaime the Wandering Explorer for 10,400 EXP and a random Cape Accuracy Scroll.",
-     "npc": "Jaime the Wandering Explorer",
-     "map": "Decayed Tunnel III"
-    },
-    {
-     "text": "Accept A Memory of Iron from Jaime.",
-     "npc": "Jaime the Wandering Explorer",
-     "map": "Decayed Tunnel III"
-    },
-    {
-     "text": "Defeat 50 Echopus. Perilous Descent I and II have the most.",
-     "npc": "",
-     "map": "Perilous Descent I"
-    },
-    {
-     "text": "Report back to Jaime for 10,400 EXP, 15 Watermelons and 10 Lemons.",
-     "npc": "Jaime the Wandering Explorer",
-     "map": "Decayed Tunnel III"
-    }
-   ],
+   "collect": [],
+   "kills": [],
+   "steps": [],
    "rewards": {
-    "exp": 20800,
-    "mesos": 2836,
+    "exp": 0,
+    "mesos": 0,
     "fame": 0,
-    "items": [
-     {
-      "name": "Cape Accuracy Scroll: Intermediate",
-      "count": 1,
-      "choice": false,
-      "random": true,
-      "note": "You get this one or the Greater one"
-     },
-     {
-      "name": "Cape Accuracy Scroll: Greater",
-      "count": 1,
-      "choice": false,
-      "random": true,
-      "note": "You get this one or the Intermediate one"
-     },
-     {
-      "name": "Watermelon",
-      "count": 15,
-      "choice": false,
-      "random": false,
-      "note": ""
-     },
-     {
-      "name": "Lemon",
-      "count": 10,
-      "choice": false,
-      "random": false,
-      "note": ""
-     }
-    ],
-    "other": "You get one random Cape Accuracy Scroll (Intermediate or Greater). Each quest pays 10,400 EXP + 1,418 mesos."
+    "items": [],
+    "other": ""
    },
    "missable": "",
-   "tips": [
-    "Echopus are Lv45 and weak to lightning.",
-    "Keep going afterward: A Fragile Sanctuary (Daniel the Scholar, Lv50) picks up the story.",
-    "Luma should sell Return Scrolls to Forgotten Hollow (800 mesos), which take you straight to the village."
-   ],
+   "tips": [],
+   "removed": {
+    "date": "Nov 18, 2026",
+    "quick": [
+     "You can't do this chain anymore: both quests left the game in the Nov 18 update.",
+     "Nyroth gives no quests now. He sells Nyroth's Mystery Deco Box for 5,000 mesos.",
+     "Jaime (now called Jaime the Explorer) gives The Lantern Rite instead.",
+     "Want Echopus EXP? A Night of Lights (50) and A Step Toward Home (25) still ask for them.",
+     "Got a Scorched Arcon Scroll? Nothing uses it anymore."
+    ],
+    "now": [
+     [
+      "Jaime the Explorer",
+      "The Lantern Rite",
+      "/quests/the-lantern-rite/",
+      "His live chain, Lv 53+."
+     ],
+     [
+      "Echopus",
+      "Winter in the Hollow",
+      "/quests/winter-in-the-hollow/",
+      "A Night of Lights asks for 50, Lv 45+."
+     ],
+     [
+      "Echopus",
+      "A Step Toward Home",
+      "/quests/a-step-toward-home/",
+      "Zelya asks for 75 Aqumanders and 25 Echopus, Lv 42+."
+     ],
+     [
+      "Nyroth",
+      "No quests",
+      "",
+      "Shop only: Nyroth's Mystery Deco Box, 5,000 mesos."
+     ]
+    ],
+    "was": "Before Nov 18, Nyroth gave you a Scorched Arcon Scroll to carry to Jaime in Decayed Tunnel III (Matters of the Heart), then Jaime asked for 50 Echopus (A Memory of Iron). Each paid 10,400 EXP. Nexon's Forgotten Hollow list from Nov 18 has 34 quests, and these two aren't among them."
+   },
    "unknowns": [
-    "Nexon's Dec 9 patch notes don't mention this chain, and NiaDB's live data lists its quest IDs as removed in the Nov 18 update, so it may not be in the game in this form. If your quest log shows it, tell us with the feedback box below.",
-    "The unlock order isn't clear yet. Matters of the Heart is tied to an earlier Forgotten Hollow quest, so you may need to finish another quest before Nyroth offers it.",
-    "Metaroad's walkthrough lists three quests in this chain, so the Rafflesia Petals step (20 petals for 25 Blue Potions) is probably in. The final turn-in to Jaime isn't confirmed either."
+    "A Nov 18 Metaroad guide said these quests would come back on Dec 9 in a new order. Nexon's Dec 9 patch notes don't list them, and the quest databases haven't loaded the Dec 9 quests yet. If they come back, we'll rebuild the walkthrough. Seen one in your quest log? Tell us with the feedback box below."
    ],
-   "conf": "low",
+   "conf": "high",
+   "checked": "Dec 9, 2026",
    "sources": [
-    "https://meowdb.com/msclassic/quest-tracker/10617",
-    "https://meowdb.com/msclassic/quest-tracker/10618",
-    "https://meowdb.com/msclassic/news/classic-world-roadmap-maplestory-fest-2026",
-    "https://meowdb.com/msclassic/guides/forgotten-hollow-the-new-endgame-area"
+    "https://meowdb.com/msclassic/ko/quest-tracker/10617",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10618",
+    "https://meowdb.com/msclassic/ko/npcs/707",
+    "https://meowdb.com/msclassic/ko/npcs/711",
+    "https://meowdb.com/msclassic/ko/quest-tracker/all",
+    "https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-v2-forgotten-hollow-patch-notes",
+    "https://www.nexon.com/maplestory/news/update/49578/updated-12-9-december-update-hearth-and-hollow-patch-notes"
    ]
   },
   {
@@ -7845,15 +7803,13 @@
   {
    "name": "A Fragile Sanctuary",
    "slug": "a-fragile-sanctuary",
-   "inGame": "In game: A Heart of Stillness and Wood and The Sage's Burden",
-   "summary": "Bring Daniel the Scholar 30 Cursed Dolls and 20 Duskmander Tails, then take his warning to Grendel in Ellinia, for 25,800 EXP, a Greater bottomwear HP scroll, 15 Elixirs and more. Not playable until Forgotten Hollow opens.",
-   "card": "Bring Daniel 30 Cursed Dolls and 20 Duskmander Tails, then take his warning to Grendel in Ellinia.",
-   "cardRewards": [
-    "Armor scroll|Bottomwear HP Scroll (Greater)",
-    "Elixir|x15",
-    "Mana Elixir|x2"
-   ],
-   "status": "live",
+   "status": "removed",
+   "title": "A Fragile Sanctuary: Removed MapleStory Classic Quest",
+   "desc": "A Fragile Sanctuary (A Heart of Stillness and Wood, The Sage's Burden) was cut from MapleStory Classic on Nov 18. Here's where Daniel's quests are now.",
+   "inGame": "Was: A Heart of Stillness and Wood and The Sage's Burden",
+   "summary": "Nexon cut this Forgotten Hollow chain (A Heart of Stillness and Wood and The Sage's Burden) in the Nov 18 update, so you can't get it anymore. Here's where Daniel's and the Duskmander quests are now.",
+   "card": "Removed on Nov 18: Cursed Dolls and Duskmander Tails for Daniel, then a warning for Grendel.",
+   "cardRewards": [],
    "opens": "",
    "level": 50,
    "jobs": "All jobs",
@@ -7861,11 +7817,9 @@
     "npc": "Daniel the Scholar",
     "map": "Precipice of Darkness",
     "town": "Forgotten Hollow",
-    "directions": "Enter Forgotten Hollow through The Tree Tunnel At the Forest Up North (north of Ellinia). Head down through the Deep Passage to the Precipice of Darkness."
+    "directions": ""
    },
-   "prereqs": [
-    "Finish Echoes of the Abyss (A Memory of Iron for Jaime) first."
-   ],
+   "prereqs": [],
    "chain": [
     {
      "name": "A Heart of Stillness and Wood",
@@ -7877,131 +7831,75 @@
     }
    ],
    "repeatable": false,
-   "collect": [
-    {
-     "name": "Cursed Doll",
-     "count": 30,
-     "from": [
-      {
-       "monster": "Zombie Lupin",
-       "maps": [
-        "The Forest of Evil II",
-        "Tree Dungeon, Monkey Forest II"
-       ]
-      }
-     ],
-     "note": "A Victoria Island drop, so you can stock up now. About 62 mesos each (Oct 23)."
-    },
-    {
-     "name": "Duskmander Tail",
-     "count": 20,
-     "from": [
-      {
-       "monster": "Duskmander",
-       "maps": [
-        "Precipice of Darkness",
-        "Forbidden Entrance",
-        "Perilous Descent II",
-        "Decayed Tunnel I"
-       ]
-      }
-     ],
-     "note": ""
-    }
-   ],
+   "collect": [],
    "kills": [],
-   "steps": [
-    {
-     "text": "After A Memory of Iron, find Daniel the Scholar at the Precipice of Darkness and accept A Heart of Stillness and Wood.",
-     "npc": "Daniel the Scholar",
-     "map": "Precipice of Darkness"
-    },
-    {
-     "text": "Collect 30 Cursed Dolls from Zombie Lupins on Victoria Island.",
-     "npc": "",
-     "map": "The Forest of Evil II"
-    },
-    {
-     "text": "Collect 20 Duskmander Tails from Duskmanders. The Precipice of Darkness has the most.",
-     "npc": "",
-     "map": "Precipice of Darkness"
-    },
-    {
-     "text": "Give them to Daniel for 12,900 EXP, 15 Red Potions and a Bottomwear HP Scroll: Greater.",
-     "npc": "Daniel the Scholar",
-     "map": "Precipice of Darkness"
-    },
-    {
-     "text": "Accept The Sage's Burden from Daniel.",
-     "npc": "Daniel the Scholar",
-     "map": "Precipice of Darkness"
-    },
-    {
-     "text": "Go to the Magic Library in Ellinia and talk to Grendel the Really Old (if he doesn't take it, try Daniel) for 12,900 EXP, 15 Elixirs, 2 Mana Elixirs and 10 Lemons.",
-     "npc": "Grendel the Really Old",
-     "map": "Magic Library"
-    }
-   ],
+   "steps": [],
    "rewards": {
-    "exp": 25800,
-    "mesos": 3158,
+    "exp": 0,
+    "mesos": 0,
     "fame": 0,
-    "items": [
-     {
-      "name": "Red Potion",
-      "count": 15,
-      "choice": false,
-      "random": false,
-      "note": ""
-     },
-     {
-      "name": "Bottomwear HP Scroll: Greater",
-      "count": 1,
-      "choice": false,
-      "random": false,
-      "note": ""
-     },
-     {
-      "name": "Elixir",
-      "count": 15,
-      "choice": false,
-      "random": false,
-      "note": ""
-     },
-     {
-      "name": "Mana Elixir",
-      "count": 2,
-      "choice": false,
-      "random": false,
-      "note": ""
-     },
-     {
-      "name": "Lemon",
-      "count": 10,
-      "choice": false,
-      "random": false,
-      "note": ""
-     }
-    ],
-    "other": "Each part pays 12,900 EXP + 1,579 mesos."
+    "items": [],
+    "other": ""
    },
    "missable": "",
-   "tips": [
-    "Cursed Dolls come from Zombie Lupins on Victoria Island, so you can have all 30 ready before Forgotten Hollow opens.",
-    "Duskmanders are Lv50, weak to ice and resist poison.",
-    "A Greater HP scroll adds +20 HP when it works."
-   ],
+   "tips": [],
+   "removed": {
+    "date": "Nov 18, 2026",
+    "quick": [
+     "You can't do this chain anymore: both quests left the game in the Nov 18 update.",
+     "Daniel the Scholar now shows up in The Hearthkeeper, The Lantern Rite and A Thief's Choice.",
+     "Want Duskmander EXP? Embers in the Garden, the first Hearthkeeper quest, asks for 60.",
+     "Keep your Cursed Dolls for Rowen's chain. No quest takes Duskmander Tails now.",
+     "The live quest that sends you to Grendel with a warning is Myra's Old Friend."
+    ],
+    "now": [
+     [
+      "Daniel the Scholar",
+      "The Hearthkeeper",
+      "/quests/the-hearthkeeper/",
+      "Starts with 60 Duskmanders for Tamya, Lv 50+."
+     ],
+     [
+      "Daniel the Scholar",
+      "The Lantern Rite",
+      "/quests/the-lantern-rite/",
+      "He takes The Dilapidated Tomb and gives The Last Lantern, Lv 53+."
+     ],
+     [
+      "Daniel the Scholar",
+      "A Thief's Choice",
+      "/quests/a-thiefs-choice/",
+      "Medicine Money and Buying Time, Lv 55+."
+     ],
+     [
+      "Grendel the Really Old",
+      "Myra's Wish",
+      "/quests/myras-wish/",
+      "Myra's Old Friend sends you to him with a warning."
+     ],
+     [
+      "Cursed Dolls",
+      "Rowen the Fairy and the Cursed Doll",
+      "/quests/rowen-the-fairy-and-the-cursed-doll/",
+      "The only live quests that take them."
+     ]
+    ],
+    "was": "Before Nov 18, Daniel asked for 30 Cursed Dolls and 20 Duskmander Tails (A Heart of Stillness and Wood), then sent you to Grendel in Ellinia's Magic Library with a warning (The Sage's Burden). Each paid 12,900 EXP. Nexon's Forgotten Hollow list from Nov 18 has 34 quests, and these two aren't among them."
+   },
    "unknowns": [
-    "Nexon's Dec 9 patch notes don't mention this chain, and NiaDB's live data lists its quest IDs as removed in the Nov 18 update, so it may not be in the game in this form. If your quest log shows it, tell us with the feedback box below.",
-    "The unlock order for the Forgotten Hollow quests isn't clear yet. This chain should follow Echoes of the Abyss, but that could change.",
-    "Who takes The Sage's Burden isn't confirmed. Grendel is the best bet; if not, try Daniel."
+    "A Nov 18 Metaroad guide said these quests would come back on Dec 9 in a new order. Nexon's Dec 9 patch notes don't list them, and the quest databases haven't loaded the Dec 9 quests yet. If they come back, we'll rebuild the walkthrough. Seen one in your quest log? Tell us with the feedback box below."
    ],
-   "conf": "low",
+   "conf": "high",
+   "checked": "Dec 9, 2026",
    "sources": [
-    "https://meowdb.com/msclassic/quest-tracker/10619",
-    "https://meowdb.com/msclassic/quest-tracker/10620",
-    "https://meowdb.com/msclassic/news/classic-world-roadmap-maplestory-fest-2026",
-    "https://meowdb.com/msclassic/guides/forgotten-hollow-the-new-endgame-area"
+    "https://meowdb.com/msclassic/ko/quest-tracker/10619",
+    "https://meowdb.com/msclassic/ko/quest-tracker/10620",
+    "https://meowdb.com/msclassic/ko/npcs/712",
+    "https://meowdb.com/msclassic/ko/npcs/313",
+    "https://meowdb.com/msclassic/ko/item-db/380",
+    "https://meowdb.com/msclassic/ko/item-db/404",
+    "https://metaroad.gg/maplestory-classic/news/maplestory-classic-world-v2-forgotten-hollow-patch-notes",
+    "https://www.nexon.com/maplestory/news/update/49578/updated-12-9-december-update-hearth-and-hollow-patch-notes"
    ]
   },
   {
@@ -8124,8 +8022,8 @@
      "map": "Lingering Regret"
     },
     {
-     "text": "Bring the boughs to Jaime the Wandering Explorer in Decayed Tunnel III for 12,900 EXP and 3 Sap of Ancient Tree.",
-     "npc": "Jaime the Wandering Explorer",
+     "text": "Bring the boughs to Jaime the Explorer in Decayed Tunnel III for 12,900 EXP and 3 Sap of Ancient Tree.",
+     "npc": "Jaime the Explorer",
      "map": "Decayed Tunnel III"
     }
    ],
@@ -8311,7 +8209,7 @@
    "level": 53,
    "jobs": "All jobs",
    "start": {
-    "npc": "Jaime the Wandering Explorer",
+    "npc": "Jaime the Explorer",
     "map": "Decayed Tunnel III",
     "town": "Forgotten Hollow",
     "directions": "From the Forgotten Hollow village, walk west through The End of Fleeting Light to Forbidden Entrance, take the hidden portal to Perilous Descent I, then keep going through Perilous Descent II and III and Decayed Tunnel I, II and III."
@@ -8387,7 +8285,7 @@
    "steps": [
     {
      "text": "At level 53, talk to Jaime in Decayed Tunnel III and accept Charms Gone Gray.",
-     "npc": "Jaime the Wandering Explorer",
+     "npc": "Jaime the Explorer",
      "map": "Decayed Tunnel III"
     },
     {
@@ -8397,12 +8295,12 @@
     },
     {
      "text": "Bring the charms to Jaime for 15,600 EXP and 15 Elixirs.",
-     "npc": "Jaime the Wandering Explorer",
+     "npc": "Jaime the Explorer",
      "map": "Decayed Tunnel III"
     },
     {
      "text": "Accept The Dilapidated Tomb. Jaime gives you Elda's Name-Charm.",
-     "npc": "Jaime the Wandering Explorer",
+     "npc": "Jaime the Explorer",
      "map": "Decayed Tunnel III"
     },
     {

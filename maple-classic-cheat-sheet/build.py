@@ -181,15 +181,15 @@ LEAVES = '<div class="leaves" aria-hidden="true">' + "".join(
 HOUSE = '<svg class="house" viewBox="0 0 120 110" aria-hidden="true"><path fill="currentColor" d="M60 4C28 4 6 24 6 46c0 6 4 9 10 9h88c6 0 10-3 10-9C114 24 92 4 60 4z"/><rect x="26" y="55" width="68" height="48" rx="10" fill="currentColor"/><rect x="50" y="70" width="20" height="33" rx="10" fill="#fff" opacity=".5"/></svg>'
 LEAF_SM = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2l2.6 5.4 4.2-2-1 5.6 5.2-1.6-2.6 4.6 4.6 1.6-6 3.6 1.4 3.2-6.2-1.2.4 6.8h-5.2l.4-6.8-6.2 1.2 1.4-3.2-6-3.6 4.6-1.6L5 9.4l5.2 1.6-1-5.6 4.2 2z"/></svg>'
 
-NAV = [("/", "Home"), ("/events/", "Events & patches"), ("/happyville/", "Happyville"), ("/leveling/", "Leveling guide"), ("/jobs/", "Builds"), ("/tier-list/", "Tier list"), ("/bosses/", "Bosses"), ("/party-quest/", "KPQ"), ("/quests/", "Quests"), ("/citizenship/", "Citizenship"), ("/money-making/", "Mesos"), ("/prices/", "Price check"), ("/free-market/", "Market"), ("/crafting/", "Crafting"), ("/job-advancement/", "Job up"), ("/guilds/", "Guilds"), ("/secrets/", "Secrets"), ("/classic-rules/", "Rules")]
+NAV = [("/", "Home"), ("/events/", "Events & patches"), ("/happyville/", "Happyville"), ("/roadmap/", "Roadmap"), ("/leveling/", "Leveling guide"), ("/jobs/", "Builds"), ("/tier-list/", "Tier list"), ("/bosses/", "Bosses"), ("/party-quest/", "KPQ"), ("/quests/", "Quests"), ("/citizenship/", "Citizenship"), ("/money-making/", "Mesos"), ("/prices/", "Price check"), ("/free-market/", "Market"), ("/crafting/", "Crafting"), ("/job-advancement/", "Job up"), ("/guilds/", "Guilds"), ("/secrets/", "Secrets"), ("/classic-rules/", "Rules")]
 
-MORE_EMOJI = {"/guilds/": "🛡️", "/happyville/": "🎄", "/events/": "📰", "/citizenship/": "🏠", "/free-market/": "🏪", "/leveling/": "🗺️", "/jobs/": "⚔️", "/tier-list/": "🏆", "/bosses/": "👑", "/party-quest/": "🎟️", "/quests/": "📜", "/money-making/": "💰", "/prices/": "🔎",
+MORE_EMOJI = {"/guilds/": "🛡️", "/happyville/": "🎄", "/roadmap/": "🧭","/events/": "📰", "/citizenship/": "🏠", "/free-market/": "🏪", "/leveling/": "🗺️", "/jobs/": "⚔️", "/tier-list/": "🏆", "/bosses/": "👑", "/party-quest/": "🎟️", "/quests/": "📜", "/money-making/": "💰", "/prices/": "🔎",
               "/crafting/": "⚒️", "/job-advancement/": "⬆️", "/secrets/": "🤫", "/classic-rules/": "📏"}
 
 # Top bar: five menus instead of 17 links. Every page in NAV should appear in exactly one group.
 # Dec 2: News folded into Events, and the two tools moved onto the pages they serve (EXP calculator → /leveling/#exp, scroll simulator → /classic-rules/#scrolls).
 NAV_GROUPS = [
-    ("News", [("/events/", "Events & patch notes", "What's on, patch notes, key dates"), ("/happyville/", "Happyville", "The Christmas event, to Jan 5"), ("/updates/", "What's new", "Changes to this guide")]),
+    ("News", [("/events/", "Events & patch notes", "What's on, patch notes, key dates"), ("/happyville/", "Happyville", "The Christmas event, to Jan 5"), ("/roadmap/", "Roadmap", "What's out and what's next"), ("/updates/", "What's new", "Changes to this guide")]),
     ("Leveling", [("/leveling/", "Leveling guide", "Where to train, plus the EXP calculator"), ("/quests/", "Quests", "Best quests by level"), ("/party-quest/", "KPQ", "Party quest: every answer and combo"), ("/bosses/", "Bosses", "Respawn timers and drops")]),
     ("Classes", [("/jobs/", "Builds", "AP and SP for all 10 jobs"), ("/tier-list/", "Tier list", "Best class for how you play"), ("/job-advancement/", "Job up", "1st and 2nd job tests")]),
     ("Mesos", [("/prices/", "Price check", "What it's worth + the money farms"), ("/money-making/", "Mesos", "What sells and what to keep"), ("/free-market/", "Market", "Shops, prices and scams"), ("/crafting/", "Crafting", "What each profession needs"), ("/citizenship/", "Citizenship", "Grades, perks and housing")]),
@@ -205,6 +205,8 @@ def nav_html(cur):
     return out
 
 LAUNCHED = "2026-10-19"  # first commit and first updates.json entry
+PUBLISHED = {"/guilds/": "2026-12-09", "/happyville/": "2026-12-09", "/quests/the-road-home/": "2026-12-09", "/roadmap/": "2026-12-09"}  # pages newer than launch
+UNDATED = {"/", "/about/", "/privacy/", "/updates/", "/404"}  # pages that get no Article dates
 PUBLISHER = {"@type": "Organization", "name": NAME, "url": SITE + "/"}
 
 def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=""):
@@ -220,10 +222,14 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
         bc = '<nav class="crumbs" aria-label="Breadcrumb">' + " › ".join(f'<a href="{h}">{e(t)}</a>' if h else e(t) for h, t in crumbs) + "</nav>"
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": t, **({"item": SITE + h} if h else {})} for i, (h, t) in enumerate(crumbs)]})
+    art = lambda s: {**s, "description": desc, "image": f"{SITE}/og.png", "datePublished": PUBLISHED.get(path, LAUNCHED), "dateModified": "__DATEMOD__",
+                     "author": PUBLISHER, "publisher": PUBLISHER, "mainEntityOfPage": canon, "inLanguage": "en"}
     if schema and schema.get("@type") == "Article":
-        schema = {**schema, "description": desc, "image": f"{SITE}/og.png", "datePublished": LAUNCHED, "dateModified": "__DATEMOD__",
-                  "author": PUBLISHER, "publisher": PUBLISHER, "mainEntityOfPage": canon, "inLanguage": "en"}
+        schema = art(schema)
     if schema: ld.append(schema)
+    if path not in UNDATED and not (schema and schema.get("@type") == "Article"):
+        # Every guide carries its dates, so Bing and Google show when it last changed (hub pages showed "Oct 20" before Dec 9).
+        ld.append(art({"@context": "https://schema.org", "@type": "Article", "headline": title}))
     tabs = [("/", "M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z", "Home"),
             ("/leveling/", "M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2zM9 4.5v13M15 6.5v13", "Grind"),
             ("/jobs/", "M14.5 3.5h6v6L10 20l-6-6zM7 11l6 6M3.5 20.5l3-3", "Builds"),
@@ -338,6 +344,25 @@ def job_title(name):
 LASTMOD_FILE = os.path.join(ROOT, "data", "lastmod.json")
 LASTMOD = json.load(open(LASTMOD_FILE)) if os.path.exists(LASTMOD_FILE) else {}
 LASTMOD_SEEN = {}
+
+def _live_lastmod():
+    """On Vercel, read the fingerprints the last production deploy published at /lastmod.json, so a page keeps its date
+    unless its <main> really changed, even when data/lastmod.json wasn't refreshed by a local build. Per page, the newer record wins."""
+    if not os.environ.get("VERCEL"): return
+    try:
+        import urllib.request
+        with urllib.request.urlopen(urllib.request.Request(SITE + "/lastmod.json", headers={"User-Agent": "maple-build"}), timeout=8) as r:
+            live = json.loads(r.read().decode())
+    except Exception as ex:
+        print(f"NOTE: the live /lastmod.json wasn't read ({ex}), so dates come from data/lastmod.json")
+        return
+    kept = 0
+    for k, v in live.items():
+        if isinstance(v, dict) and v.get("h") and v.get("d") and v["d"] >= LASTMOD.get(k, {}).get("d", ""):
+            LASTMOD[k] = {"h": v["h"], "d": v["d"]}
+            kept += 1
+    print(f"Dates: {kept} pages compared against the live site's /lastmod.json")
+_live_lastmod()
 try:
     TODAY = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 except Exception:  # no time zone data on the build machine
@@ -483,6 +508,7 @@ def build_home():
              ("/prices/", "🔎 Price check", "What's it worth? One tap to live prices, plus the best money farms right now.", "npc/9030000"),
              ("/money-making/", "💰 Mesos", "What sells, what to keep and the quests that pay the most.", "npc/1052102"),
              ("/events/", "📰 Events & patch notes", "What's on now, every patch in plain words, and the dates that matter.", "npc/9010000"),
+             ("/roadmap/", "🧭 Roadmap", "Every update so far and what Nexon has lined up next, from 3rd job to new continents.", "npc/9000069"),
              ("/citizenship/", "🏠 Citizenship", "Henesys or Kerning? Every grade, the donation items and how to get a house.", "npc/1012113"),
              ("/free-market/", "🏪 Market", "Sell fast, price right and dodge the classic trade scams.", "npc/9030000"),
              ("/job-advancement/", "⬆️ Job up", "Who to talk to at 10 and 30, and how the marble test works.", "npc/1032001"),
@@ -1099,7 +1125,7 @@ def build_quests():
     sections = ""
     chips = ""
     for lo, hi, total in bands:
-        qs = [q for q in G["quests"] if lo <= q["lv"] <= hi]
+        qs = [q for q in G["quests"] if lo <= q["lv"] <= hi and (QGB.get(q["name"]) or {}).get("status") != "removed"]  # removed chains keep their page, not a card
         if not qs: continue
         bid = f"lv{lo}-{hi}"
         label = f"Level {lo} to {hi}" if hi < 99 else f"Level {lo}+"
@@ -1158,10 +1184,35 @@ def quest_title(name):
         if len(t) <= 60: return t
     return name
 
+def removed_quest_page(card, g):
+    """A quest chain Nexon took out of the game (status "removed" in questguides.json): what it was, when it went and where its NPCs'
+    live quests are now. Keeps the old address for people searching the quest names (Echoes of the Abyss and A Fragile Sanctuary, Nov 18)."""
+    R, st, path = g["removed"], g["start"], f'/quests/{g["slug"]}/'
+    now = "".join(f'<tr><td data-th="Who or what"><b>{e(w)}</b></td><td data-th="Live quest">{f"<a href={chr(34)}{e(u)}{chr(34)}>{e(q)}</a>" if u else e(q)}</td>'
+                  f'<td data-th="What it asks">{e(t)}</td></tr>' for w, q, u, t in R["now"])
+    names = " and ".join(e(c["name"]) for c in g["chain"])
+    unk = ('<h2 id="unconfirmed">Still being confirmed</h2><ul class="qtips">' + "".join(f"<li>{e(t)}</li>" for t in g["unknowns"]) + "</ul>") if g["unknowns"] else ""
+    body = (f'<h1>{e(card["name"])}: removed from the game</h1><p class="lede">{e(g["summary"])}</p>'
+            f'<p class="stamp" data-pagefind-ignore><b>✓ Checked {e(g["checked"])}</b><span>{e(g["inGame"]).rstrip(".")}. How sure we are: {conf(g["conf"])}</span></p>'
+            f'<p class="qverdict"><span class="verdict v-skip">Removed {e(R["date"])}</span></p>'
+            f'<p class="callout warn"><b>Not in the game anymore.</b> {names} left MapleStory Classic in the {e(R["date"].split(",")[0])} update.</p>'
+            f'<h2 id="quick">The 30-second version</h2><ol class="musts">{"".join(f"<li>{e(m)}</li>" for m in R["quick"])}</ol>'
+            f'<h2 id="now">Where these quests are now</h2><table class="tbl compact"><thead><tr><th>Who or what</th><th>Live quest</th><th>What it asks</th></tr></thead><tbody>{now}</tbody></table>'
+            f'<h2 id="was">What the chain was</h2><p>{e(R["was"])}</p>{unk}'
+            '<p class="callout">📜 Every live quest worth doing, by level: <a href="/quests/">the quest guide</a>. Where to train there: <a href="/leveling/#lv-39-60">Lv 39 to 60</a>.</p>'
+            f'{srcs(g["sources"])}')
+    side = (f'<div class="card qside"><h3>At a glance</h3><p><span class="verdict v-skip">Removed</span> {conf(g["conf"])}</p><p><b>Was:</b> Lv {g["level"]}+, {e(st["npc"])}</p>'
+            f'<p><b>Removed:</b> {e(R["date"])}</p><p class="toc-s"><a href="#quick">30-second version</a><a href="#now">Where they are now</a><a href="#was">What it was</a></p>'
+            '<p><a href="/quests/">← All quests</a></p></div>')
+    write(path, page(path, g["title"], g["desc"], body, crumbs=[("/", "Guide"), ("/quests/", "Quests"), (None, card["name"])], side_extra=side))
+
 def build_quest_pages():
     """One step-by-step page per quest: where to start, what to bring, every step, rewards and tips."""
     toNext = EXP["toNext"]
-    order = [q for q in G["quests"] if q["name"] in QGB]
+    for card in G["quests"]:  # chains Nexon cut keep their address, with a short page that points to the live quests
+        if (QGB.get(card["name"]) or {}).get("status") == "removed":
+            removed_quest_page(card, QGB[card["name"]])
+    order = [q for q in G["quests"] if q["name"] in QGB and QGB[q["name"]]["status"] != "removed"]
     for i, card in enumerate(order):
         g = QGB[card["name"]]
         key, path = qslug(card["name"]), f'/quests/{g["slug"]}/'
@@ -1424,7 +1475,8 @@ G["icons"].update(L["icons"])
 EVENT_LINK = {"The Journey Begins": "/events/#journey", "Housing": "/citizenship/#housing", "Mark of the Beta": "/events/#mark", "Halloween": "/events/#halloween",
               "Moon Bunny's Rice Cake": "/events/#moonbunny", "Thanksgiving: Pumpkin Pie and Turkeys": "/events/#thanksgiving", "The New Journey Begins": "/events/#newjourney",
               "Forgotten Hollow": "/leveling/#lv-39-60", "Happyville": "/happyville/", "Guilds": "/guilds/", "The Road Home": "/quests/the-road-home/",
-              "King Clang": "/bosses/#king-clang", "New Year's Celebration": "/happyville/#newyear", "Winter Box": "/happyville/#winterbox"}
+              "King Clang": "/bosses/#king-clang", "New Year's Celebration": "/happyville/#newyear", "Winter Box": "/happyville/#winterbox",
+              "3rd job test server": "/roadmap/#next"}
 
 def deadline_bar():
     items = sorted(L["deadlines"], key=lambda d: d["end"])
@@ -1542,7 +1594,7 @@ def build_events():
 <h2 id="launch">The 30-second version</h2><div class="facts">{NP["facts"]}</div>
 <ol class="musts" style="margin-top:16px">{NP["tips"]}</ol>
 <h2 id="now">What's on</h2><div class="grid">{now}</div>
-<h2 id="events">Open now and coming up</h2><p class="muted" style="margin-bottom:12px">Live content comes from Nexon's patch notes. Later dates are from the MapleStory Fest roadmap (Oct 17) and can move.</p><div class="grid">{NP["evts"]}</div>
+<h2 id="events">Open now and coming up</h2><p class="muted" style="margin-bottom:12px">Live content comes from Nexon's patch notes. Later dates are from the MapleStory Fest roadmap (Oct 17) and can move. The whole plan, and every update so far, is on the <a href="/roadmap/">roadmap page</a>.</p><div class="grid">{NP["evts"]}</div>
 <h2 id="deadlines">Deadlines</h2><table class="tbl compact"><thead><tr><th>When</th><th>What</th></tr></thead><tbody>{NP["dl"]}</tbody></table>
 {happy}
 <h2 id="newjourney">The New Journey Begins 🎁</h2><div class="npcs">{npc_img(9010000, "Maple Administrator")}</div>
@@ -1629,6 +1681,37 @@ def build_happyville():
             '<p><a href="/events/">All events →</a></p></div>')
     write("/happyville/", page("/happyville/", title, HV["desc"], body,
                                crumbs=[("/", "Guide"), ("/events/", "Events"), (None, "Happyville")], schema=faq_schema(HV["faq"]), side_extra=side))
+
+def build_roadmap():
+    """/roadmap/: Nexon's Classic World roadmap (MapleStory Fest, Oct 17), what shipped when, and what's next. Data: guides.json → roadmap.
+    Its own page because 'maple story classic road map' is searched about 1,900 times a month (Semrush, Dec 9). Update it after every patch."""
+    R = G["roadmap"]
+    tiles = "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in R["facts"])
+    link = lambda u, t: f'<a href="{e(u)}">{e(t)}</a>' if u else e(t)
+    nxt = "".join(f'<tr><td data-th="When"><b>{e(n["when"])}</b></td><td data-th="What">{link(n.get("link", ""), n["what"])} {conf(n["conf"])}<br><span class="muted">{e(n["text"])}</span></td></tr>' for n in R["next"])
+    plan = "".join(f'<tr><td data-th="Roadmap item"><b>{e(i["item"])}</b><br><span class="muted">{e(i["text"])}</span></td><td data-th="Nexon said">{e(i["said"])}</td><td data-th="Status">{link(i.get("link", ""), i["status"])}</td></tr>' for i in R["items"])
+    done = "".join(f'<li class="stage"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3><p class="muted"><time datetime="{e(s["date"])}">{date.fromisoformat(s["date"]).strftime("%b %-d, %Y")}</time>'
+                   f'{" · " + e(s["version"]) if s.get("version") else ""}</p><p>{e(s["text"])} <a href="/events/#p{e(s["date"])}">Patch notes →</a></p></div></li>' for i, s in enumerate(R["shipped"], 1))
+    title = R["title"]
+    body = f"""<h1>{e(R["h1"])}</h1>
+<p class="lede">{e(R["lede"])}</p>
+{guide_stamp(R["stamp"], CHECKED)}
+<div class="facts">{tiles}</div>
+<div class="toc"><a href="#start">30-second version</a><a href="#next">Coming next</a><a href="#roadmap">Nexon's roadmap</a><a href="#shipped">Every update so far</a><a href="#faq">FAQ</a></div>
+<h2 id="start">The 30-second version {conf("high")}</h2><ol class="musts">{"".join(f"<li>{e(x)}</li>" for x in R["quick"])}</ol>
+<h2 id="next">Coming next</h2>
+<table class="tbl compact"><thead><tr><th>When</th><th>What</th></tr></thead><tbody>{nxt}</tbody></table>
+<h2 id="roadmap">Nexon's roadmap</h2><p>{e(R["roadmapNote"])}</p>
+<table class="tbl compact"><thead><tr><th>Roadmap item</th><th>Nexon said</th><th>Status</th></tr></thead><tbody>{plan}</tbody></table>
+<h2 id="shipped">Every update so far</h2><ol class="stages">{done}</ol>
+<p class="callout warn"><b>Still unknown:</b> {e(R["unknown"])}</p>
+<p class="callout">📰 What's on right now: <a href="/events/">events and deadlines</a>, the <a href="/happyville/">Happyville guide</a>, <a href="/guilds/">guilds</a> and <a href="/quests/the-road-home/">The Road Home</a>.</p>
+{srcs(R["src"])}
+<h2 id="faq">FAQ</h2>{faq_html(R["faq"])}"""
+    side = ('<div class="card"><h3>Roadmap</h3><p><a href="#next">Coming next</a></p><p><a href="#roadmap">Nexon\'s roadmap</a></p>'
+            '<p><a href="#shipped">Every update so far</a></p><p><a href="/events/#patches">Patch notes →</a></p></div>')
+    write("/roadmap/", page("/roadmap/", title, R["desc"], body,
+                            crumbs=[("/", "Guide"), ("/events/", "Events"), (None, "Roadmap")], schema=faq_schema(R["faq"]), side_extra=side))
 
 def build_market():
     Mk = L["market"]
@@ -1750,7 +1833,7 @@ def main():
         import base64
         with open(b64) as f, open(os.path.join(OUT, "og.png"), "wb") as g:
             g.write(base64.b64decode(f.read()))
-    build_home(); build_leveling(); build_jobs(); build_tiers(); build_crafting(); build_bosses(); build_kpq(); build_guilds(); build_road_home(); build_quests(); build_quest_pages(); build_money(); build_prices(); build_citizenship(); build_events(); build_happyville(); build_market(); build_updates(); build_adv(); build_secrets(); build_rules(); build_static(); build_go()
+    build_home(); build_leveling(); build_jobs(); build_tiers(); build_crafting(); build_bosses(); build_kpq(); build_guilds(); build_road_home(); build_quests(); build_quest_pages(); build_money(); build_prices(); build_citizenship(); build_events(); build_happyville(); build_roadmap(); build_market(); build_updates(); build_adv(); build_secrets(); build_rules(); build_static(); build_go()
     idx = [{"t": "Home: pick your class and level", "u": "/", "k": "page"}, {"t": "Leveling guide: where to train, Lv 1–100", "u": "/leveling/", "k": "page", "x": "grind spots training route leveling guide"},
            {"t": "Builds: all 10 jobs", "u": "/jobs/", "k": "page"}, {"t": "Tier list: best class for you", "u": "/tier-list/", "k": "page", "x": "best class ranking grinding bossing party beginner"}, {"t": "EXP calculator: time to next level", "u": "/leveling/#exp", "k": "Tool", "x": "exp table hours level 100 calculator tools"}, {"t": "Scroll simulator", "u": "/classic-rules/#scrolls", "k": "Tool", "x": "scroll chaos intermediate lesser greater success rate tools"}, {"t": "What's new", "u": "/updates/", "k": "page", "x": "changelog updates patch"}, {"t": "Crafting: what to keep for each profession", "u": "/crafting/", "k": "page", "x": "crafting smithing weaponcrafting tailoring woodcrafting leatherworking arcforge ore screw leather keep sell"}, {"t": "Job up: 1st and 2nd job advancement", "u": "/job-advancement/", "k": "page"},
            {"t": "Secrets: hidden maps and jump quests", "u": "/secrets/", "k": "page"}, {"t": "Rules: scrolls, EXP, crafting, mesos", "u": "/classic-rules/", "k": "page"}]
@@ -1783,6 +1866,8 @@ def main():
              "x": "road home zelya pq party quest forgotten hollow moss firefly light for the road darkwood firefly earrings faded threshold", "lo": 41, "hi": 100},
             {"t": "Guilds: how to make one and what it costs", "u": "/guilds/", "k": "page", "x": "guild guilds mariel inky emblem guild tag lith harbor create make join expand members ranks master officer dormant"},
             {"t": "Happyville guide: the Christmas event (to Jan 5)", "u": "/happyville/", "k": "Event", "x": "happyville christmas xmas maplemas rooney cliff rudolph lost rudolph horn red nose snowman snowball socks tree decorate maple claws furniture box torr antlers"},
+            {"t": "MapleStory Classic roadmap: what's next", "u": "/roadmap/", "k": "page", "d": "Every update so far and what Nexon has announced next", "x": "roadmap road map upcoming next update future 3rd job third job ossyria el nath orbis ludibrium archon raid level cap 2027 timeline"},
+            {"t": "Every Classic World update so far", "u": "/roadmap/#shipped", "k": "page", "d": "Founder's Access to Hearth and Hollow, in order", "x": "update history patches timeline launch forgotten hollow zenith hearth and hollow"},
             {"t": "Happyville daily and weekly checklist", "u": "/happyville/#schedule", "k": "Event", "d": "Snowballs every day, two Furniture Boxes a week, and the once-only quests", "x": "happyville daily weekly once per world snowball gift from cliff maple claws"},
             {"t": "Rudolph's Horn: how to get it", "u": "/happyville/#walkthrough", "k": "Event", "d": "Find the Lost Rudolph for Cliff in Happyville. A Lv 10 hat, once per world", "x": "rudolph horn hat lost rudolph cliff magic cane tamed"},
             {"t": "Magic Christmas Socks: what they buy", "u": "/happyville/#socks", "k": "Event", "d": "Ornaments, treats, the Checkered Rocker, Chandelier and Lightbulb Tree", "x": "magic christmas socks sock shop cliff checkered rocker chandelier lightbulb tree treat"},
@@ -1813,7 +1898,10 @@ def main():
     VERDICT = {"must": "Must do", "skip": "Skip it", "future": "Not out yet", "good": "Worth it", "fun": "Just for fun"}
     for q in G["quests"]:
         gq = QGB.get(q["name"])
-        if gq:
+        if gq and gq["status"] == "removed":
+            idx.append({"t": f"{q['name']} (removed Nov 18)", "u": qhref(q), "k": "Quest", "d": "Cut from the game on Nov 18. Where its NPCs' quests are now",
+                        "x": " ".join(c["name"] for c in gq["chain"]) + f" {gq['start']['npc']} removed"})
+        elif gq:
             v = "future" if gq["status"] == "future" else q["verdict"]
             items = " ".join(dict.fromkeys([c["name"] for c in gq["collect"]] + [k["monster"] for k in gq["kills"]] + [c["name"] for c in gq["chain"]]))
             idx.append({"t": q["name"], "u": qhref(q), "k": "Quest", "d": short(f"{VERDICT.get(v, '')} · Lv {q['lv']}+ · {gq['start']['npc']} in {gq['start']['town'] or gq['start']['map']} · {gq['card']}".lstrip(" ·")),
@@ -1853,14 +1941,17 @@ def main():
             if it["u"] in EXTRA: it["x"] = (it.get("x", "") + " " + EXTRA[it["u"]]).strip()
     with open(os.path.join(OUT, "search.json"), "w") as f:
         json.dump(idx, f, separators=(",", ":"))
-    paths = ["/", "/leveling/", "/jobs/", "/tier-list/", "/crafting/", "/events/", "/citizenship/", "/free-market/", "/bosses/", "/party-quest/", "/quests/", "/money-making/", "/prices/", "/updates/", "/job-advancement/", "/guilds/", "/happyville/", "/secrets/", "/classic-rules/", "/about/", "/privacy/", "/quests/the-road-home/"] + [f"/jobs/{j['id']}/" for _, j in ALLJOBS] + [f"/quests/{g['slug']}/" for g in QG["quests"]]
+    paths = ["/", "/leveling/", "/jobs/", "/tier-list/", "/crafting/", "/events/", "/citizenship/", "/free-market/", "/bosses/", "/party-quest/", "/quests/", "/money-making/", "/prices/", "/updates/", "/job-advancement/", "/guilds/", "/happyville/", "/roadmap/", "/secrets/", "/classic-rules/", "/about/", "/privacy/", "/quests/the-road-home/"] + [f"/jobs/{j['id']}/" for _, j in ALLJOBS] + [f"/quests/{g['slug']}/" for g in QG["quests"]]
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{LASTMOD_SEEN.get(p, {}).get('d', TODAY)}</lastmod></url>\n" for p in paths) + "</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    lastmod_txt = "{\n" + ",\n".join(f'  {json.dumps(k)}: {json.dumps(v)}' for k, v in sorted(LASTMOD_SEEN.items())) + "\n}\n"
+    with open(os.path.join(OUT, "lastmod.json"), "w") as f:  # the next deploy compares against this (see _live_lastmod)
+        f.write(lastmod_txt)
     if not os.environ.get("VERCEL"):  # local builds keep the dates file current; commit it with your change
         with open(LASTMOD_FILE, "w") as f:
-            f.write("{\n" + ",\n".join(f'  {json.dumps(k)}: {json.dumps(v)}' for k, v in sorted(LASTMOD_SEEN.items())) + "\n}\n")
+            f.write(lastmod_txt)
     changed = max((v["d"] for k, v in LASTMOD_SEEN.items() if k not in ("/", "/updates/")), default="")
     if changed > UPDATES["entries"][0]["date"]:
         print(f"WARNING: pages changed on {changed}, but the newest updates.json entry is {UPDATES['entries'][0]['date']}. Add a What's new entry: it pops up on the home page.")
