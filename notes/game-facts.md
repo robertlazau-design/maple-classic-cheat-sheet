@@ -59,7 +59,7 @@
 | Dec 9, maintenance start | 100 NX Regular Store Permit (once per world) and the Nov 25 Mystery Hair/Face set end | official |
 | Dec 9 | Guilds (made in Lith Harbor; guild houses later), Forgotten Hollow PQ (Lv41+), Happyville + Christmas | official |
 | Jan 13, 2027, 07:59 UTC | Aurora Stamp Shop Season 1 ends; stamps expire | official via recap |
-| Early 2027 | 3rd-job test server. Ossyria, 3rd job and the first raid (Archon, per Metaroad) have no date | official |
+| Early 2027 | 3rd-job test server. Ossyria, 3rd job and the first raid (Archon, per Metaroad) have no date | multi (recaps of the Fest panel; Nexon hasn't written it down, Dec 9) |
 
 ---
 

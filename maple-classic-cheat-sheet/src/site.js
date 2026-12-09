@@ -104,7 +104,7 @@
     var wnNew = wnSeen == null ? wnList.slice(0, 1) : wnList.slice(0, wnAt < 0 ? 2 : Math.min(wnAt, 2));
     if (wnNew.length) {
       wnShown = true;
-      var wn = document.createElement("aside");
+      var wn = document.createElement("div");  // a div, not an aside: role="dialog" isn't allowed on <aside> (Lighthouse, Dec 9)
       wn.className = "wn"; wn.setAttribute("role", "dialog"); wn.setAttribute("aria-labelledby", "wn-h");
       wn.innerHTML = '<div class="wn-top"><span class="wn-badge" aria-hidden="true">🍁</span><p id="wn-h"><b>What\'s new</b><span>' + esc(wnNew[0].d) + '</span></p>' +
         '<button type="button" class="wn-x" aria-label="Close what\'s new">✕</button></div><div class="wn-body">' +
@@ -136,7 +136,7 @@
   var askToday = new Date(), askIso = askToday.getFullYear() + "-" + String(askToday.getMonth() + 1).padStart(2, "0") + "-" + String(askToday.getDate()).padStart(2, "0");
   if (A && !wnShown && store.get("mccs-seen-ask") !== A.id && askIso <= A.until &&
       !(location.pathname === askTo[0] && location.hash === "#" + (askTo[1] || ""))) {
-    var ask = document.createElement("aside");
+    var ask = document.createElement("div");
     ask.className = "ask"; ask.setAttribute("role", "dialog"); ask.setAttribute("aria-labelledby", "ask-h");
     ask.innerHTML = '<div class="ask-top"><span class="ask-badge" aria-hidden="true">👂</span><p id="ask-h"><b>We hear you!</b><span>A player wrote in:</span></p>' +
       '<button type="button" class="wn-x ask-x" aria-label="Close">✕</button></div>' +

@@ -5,7 +5,9 @@
 2. Pick the pages from the live sitemap: any page whose maple-classic-cheat-sheet/data/lastmod.json
    entry changed in this push, plus any page the live sitemap dates today (Pacific) or later. A page
    that changed without a fresh lastmod.json gets the deploy date from Vercel, so it's caught either way.
-   If nothing qualifies, or "Submit every page" was ticked, every page in the live sitemap goes.
+   Since Dec 9 the build compares each page with the live site's /lastmod.json, so the sitemap dates
+   only pages that really changed. If nothing qualifies, nothing is sent (a style-only change isn't news
+   to Bing). Ticking "Submit every page" sends every page in the live sitemap.
    Pages that left the sitemap (redirects like /news/ and /tools/) are never sent.
 
 This used to wait for the live sitemap to show exactly the dates in lastmod.json. When lastmod.json
@@ -100,10 +102,17 @@ old = lastmod(BEFORE) if BEFORE and set(BEFORE) != {"0"} else {}
 by_file = {p for p, v in now.items() if old and old.get(p) != v}
 by_date = {p for p, d in live.items() if d and d >= START}
 changed = sorted(p for p in live if p in by_file or p in by_date)
-if SUBMIT_ALL or not changed:
+if SUBMIT_ALL:
     pages, why = sorted(live), "every page in the live sitemap"
-else:
+elif changed:
     pages, why = changed, f"{len(changed)} changed page(s)"
+else:
+    msg = "No page changed in this push (the live sitemap dates none of them today), so nothing was submitted."
+    print(msg)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(f"### {msg}\n")
+    sys.exit(0)
 print(f"Submitting {why}: {pages}")
 
 # 4. Submit.
