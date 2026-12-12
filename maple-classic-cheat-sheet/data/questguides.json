@@ -1856,6 +1856,8 @@
   {
    "name": "Jane and the Mushroom",
    "slug": "jane-and-the-mushroom",
+   "title": "Jane and the Mushroom Quest & Rewards | MapleStory Classic",
+   "desc": "Jane and the Mushroom in MapleStory Classic (Lv 20): where to hunt Blue and Horny Mushrooms for 15 caps of each, and the random attack scroll you get.",
    "inGame": "",
    "summary": "Kill Blue and Horny Mushrooms and bring Jane in Lith Harbor 15 caps of each. You get a random 60% weapon attack scroll.",
    "card": "Kill 30 Blue and 30 Horny Mushrooms and bring Jane 15 caps of each.",
@@ -2071,7 +2073,11 @@
     "Jane's next quests (Jane's First, Second and Final Challenge) open at Lv44."
    ],
    "unknowns": [],
+   "faq": [
+    ["Where do you find Horny Mushrooms?", "In The Swamp of Despair II, Ant Tunnel III and IV, and Tree Dungeon, Forest Up North III. You need 30 kills and 15 Horny Mushroom Caps."]
+   ],
    "conf": "high",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10002",
     "https://mapleclassic.wiki/wiki/Jane_and_the_Mushroom",
@@ -2293,6 +2299,7 @@
     "Where the Henesys Townstreet portal sits inside Henesys isn't confirmed yet."
    ],
    "conf": "high",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10106",
     "https://meowdb.com/msclassic/quest-tracker/10109",
@@ -2849,7 +2856,11 @@
     "It's not confirmed whether the glass only drops while Stranger's Request is active, so accept the quest before you hunt.",
     "The hospital door's exact spot in Kerning City isn't confirmed, and the Oct 15 Kerning update may have moved things."
    ],
+   "faq": [
+    ["Where do you get Broken Mirror Glass?", "Jane Doe says Stirges drop it, and they live in Transfer Area, Dangerous Steam, Dark Cave and Line 1 <Area 2>. No player has confirmed the drop yet. If Stirges give you nothing, try Wild Boars, and accept Stranger's Request before you hunt."]
+   ],
    "conf": "medium",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10309",
     "https://meowdb.com/msclassic/quest-tracker/10310",
@@ -3204,10 +3215,10 @@
   {
    "name": "Caretaker's Ledger",
    "slug": "caretakers-ledger",
-   "title": "Caretaker's Ledger Guide & Rewards | MapleStory Classic",
-   "desc": "Caretaker's Ledger in MapleStory Classic: the 6-quest chain from Lyn in Ellinia (Lv 28), where the Torn Ledger Pages drop, and the earrings and EXP you get.",
+   "title": "Caretaker's Ledger: Torn Ledger Pages | MapleStory Classic",
+   "desc": "Caretaker's Ledger in MapleStory Classic: where the 25 Torn Ledger Pages drop, the 6-quest chain from Lyn in Ellinia (Lv 28), and the earrings you get.",
    "inGame": "In game: The Filing Error, Chief Stan's Signature, Repairing the Book, The Faded Ink, The Dark Lord's Signature and We Hold Your Place",
-   "summary": "A 6-quest chain that carries a torn ledger around Victoria Island and back to Ellinia. Only the first part needs drops (25 Torn Ledger Pages from fairies); the chain pays 24,540 EXP, 5,352 mesos, potions, +2 fame and Faded Maple Leaf Earrings.",
+   "summary": "The ledger travels around Victoria Island and back to Ellinia. Only the first part needs drops (25 Torn Ledger Pages from fairies); the chain pays 24,540 EXP, 5,352 mesos, potions, +2 fame and Faded Maple Leaf Earrings.",
    "card": "Collect 25 Torn Ledger Pages from fairies, then carry the ledger around Victoria Island and back to Lyn.",
    "cardRewards": [
     "Faded Maple Leaf Earrings|Faded Maple Leaf Earrings",
@@ -3223,7 +3234,7 @@
     "npc": "Lyn the Librarian",
     "map": "The Circulation Desk",
     "town": "Ellinia",
-    "directions": "In Ellinia, enter the Magic Library, then take its portal up to The Circulation Desk."
+    "directions": "In Ellinia, enter the Magic Library. The portal up to The Circulation Desk is at the top of the big bookshelf, in the library's top-left corner."
    },
    "prereqs": [],
    "chain": [
@@ -3407,7 +3418,11 @@
     "How fast the fairies respawn isn't confirmed. With only 2 per map, expect some waiting.",
     "The fairies go by Fairy 2 and Fairy 3 here. The name shown over them in game may be different."
    ],
+   "faq": [
+    ["Where do you find the Torn Ledger Pages?", "Fairies drop them: Fairy 3 in Tree Dungeon, Forest Up North VI and VII, and Fairy 2 in Someone Else's House. You need 25. They can't be traded, and only 2 fairies spawn per map, so expect some waiting."]
+   ],
    "conf": "high",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10213",
     "https://meowdb.com/msclassic/quest-tracker/10218",
@@ -3419,8 +3434,8 @@
   {
    "name": "Arwen and the Glass Shoe",
    "slug": "arwen-and-the-glass-shoe",
-   "title": "Arwen and the Glass Shoe Rewards | MapleStory Classic",
-   "desc": "Arwen and the Glass Shoe in MapleStory Classic: 4,430 EXP, 921 mesos and a random Piece of Ice or Fairy Wing. Where the Glass Shoe drops and how to repeat it.",
+   "title": "Arwen's Glass Shoe Quest & Rewards | MapleStory Classic",
+   "desc": "Arwen and the Glass Shoe in MapleStory Classic: where to farm Arwen's Glass Shoe, the 4,430 EXP and 921 mesos, and the Piece of Ice or Fairy Wing.",
    "inGame": "",
    "summary": "Bring Arwen the Fairy one Arwen's Glass Shoe for 4,430 EXP, 921 mesos and a random Piece of Ice or Fairy Wing. You can repeat it every time you find another shoe, but the shoe is a very rare drop.",
    "card": "Bring Arwen one Arwen's Glass Shoe, a very rare Fire Boar drop. Repeatable, for EXP and a wand material.",
@@ -3520,7 +3535,11 @@
     "Ice and Wing are meant to be 50/50, but some players say they aren't.",
     "Whether there's a wait between repeats isn't confirmed."
    ],
+   "faq": [
+    ["How do you get Arwen's Glass Shoe?", "Fire Boars in The Burnt Land III, IV and V and in Dangerous Valley are the known source, but the drop isn't confirmed for Classic yet. It's very rare and tradeable, so buying one can be quicker."]
+   ],
    "conf": "medium",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10200",
     "https://meowdb.com/msclassic/item-db/428",
@@ -3950,8 +3969,10 @@
   {
    "name": "Mr. Wetbottom's Secret Book",
    "slug": "mr-wetbottoms-secret-book",
+   "title": "Mr. Wetbottom's Secret Book Quest Guide | MapleStory Classic",
+   "desc": "Mr. Wetbottom's Secret Book in MapleStory Classic: the 9-quest chain from the VIP Sauna in Sleepywood (Lv 32), everything Ronnie wants and the Sauna Robe.",
    "inGame": "In game: 9 quests, from A Clue to the Secret Book to Returned Secret Book",
-   "summary": "A 9-quest chain to get Mr. Wetbottom's Secret Book back from his son Ronnie, who wants bananas, Rina's Unagi Special and milk first. It pays 49,140 EXP, 8,593 mesos, 40 Blue Potions and a Sauna Robe.",
+   "summary": "Win Mr. Wetbottom's Secret Book back from his son Ronnie, who wants bananas, Rina's Unagi Special and milk first. It pays 49,140 EXP, 8,593 mesos, 40 Blue Potions and a Sauna Robe.",
    "card": "Feed Ronnie to win back the Secret Book: 50 Lupins, Curse Eye Tails, 10 rare Pig's Heads and a Diamond.",
    "cardRewards": [
     "Blue Sauna Robe|Sauna Robe (Blue for male, Red for female)",
@@ -4186,7 +4207,11 @@
     "Nobody has confirmed whether Pig's Heads can be traded, so plan to farm them yourself.",
     "The Red Sauna Robe's stats aren't confirmed yet."
    ],
+   "faq": [
+    ["Is there a pre-quest for Mr. Wetbottom's Secret Book?", "No. You only need level 32. Talk to Mr. Wetbottom in the VIP Sauna in Sleepywood to start the first quest, A Clue to the Secret Book."]
+   ],
    "conf": "high",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10500",
     "https://meowdb.com/msclassic/quest-tracker/10503",
@@ -4390,7 +4415,11 @@
     "Nobody has confirmed whether Haste works on the jump quest maps.",
     "The exact subway entrance spot after the Oct 15 Kerning City update isn't confirmed."
    ],
+   "faq": [
+    ["Where is Shumi's lost coin?", "At the end of the Construction Site B1 jump quest, in B1 <Subway Depot>. Get a ticket from Jake in the Subway Ticketing Booth first. The roll of cash and the sack of cash wait at the end of B2 and B3, and each needs a new ticket."]
+   ],
    "conf": "high",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10312",
     "https://meowdb.com/msclassic/quest-tracker/10313",
@@ -6302,6 +6331,7 @@
     "Stumpy also drops Sap of Ancient Tree, but its level and spawn spot aren't published yet."
    ],
    "conf": "high",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10003",
     "https://meowdb.com/msclassic/quest-tracker/10004",
@@ -6931,7 +6961,11 @@
     "Nobody has confirmed which monsters drop Drake Skulls, Dragon Skins and Flaming Feathers in Classic. Drakes are the best bet.",
     "Arwen may need you to be a certain level (possibly Lv40) before she crafts for you."
    ],
+   "faq": [
+    ["Where do you get a Black Feather?", "No monster is known to drop it, and it can't be traded. Arwen the Fairy in Ellinia makes one from a Flaming Feather, a Moon Rock and a Black Crystal for 30,000 mesos."]
+   ],
    "conf": "medium",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10114",
     "https://meowdb.com/msclassic/item-db/471",
@@ -7146,6 +7180,7 @@
     "The drops for these items aren't confirmed for Classic. The monsters listed are the usual sources."
    ],
    "conf": "high",
+   "checked": "Dec 12, 2026",
    "sources": [
     "https://meowdb.com/msclassic/quest-tracker/10117",
     "https://meowdb.com/msclassic/quest-tracker/10118",

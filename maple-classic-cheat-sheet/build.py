@@ -207,9 +207,10 @@ def nav_html(cur):
 LAUNCHED = "2026-10-19"  # first commit and first updates.json entry
 PUBLISHED = {"/guilds/": "2026-12-09", "/happyville/": "2026-12-09", "/quests/the-road-home/": "2026-12-09", "/roadmap/": "2026-12-09"}  # pages newer than launch
 UNDATED = {"/", "/about/", "/privacy/", "/updates/", "/404"}  # pages that get no Article dates
-PUBLISHER = {"@type": "Organization", "name": NAME, "url": SITE + "/"}
+PUBLISHER = {"@type": "Organization", "name": NAME, "url": SITE + "/", "logo": {"@type": "ImageObject", "url": f"{SITE}/icon-512.png"}}  # Google's Article check wants publisher.logo (Dec 12 audit)
 
-def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=""):
+def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero="", extra_ld=None):
+    """extra_ld: more JSON-LD objects to add after the page's own schema, e.g. a FAQPage next to a walkthrough's Article."""
     if len(title) > 60:
         print(f"WARNING: {path} title is {len(title)} characters (max 60, Google cuts the rest): {title}")
     canon = SITE + path
@@ -230,6 +231,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
     if path not in UNDATED and not (schema and schema.get("@type") == "Article"):
         # Every guide carries its dates, so Bing and Google show when it last changed (hub pages showed "Oct 20" before Dec 9).
         ld.append(art({"@context": "https://schema.org", "@type": "Article", "headline": title}))
+    ld += extra_ld or []
     tabs = [("/", "M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z", "Home"),
             ("/leveling/", "M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2zM9 4.5v13M15 6.5v13", "Grind"),
             ("/jobs/", "M14.5 3.5h6v6L10 20l-6-6zM7 11l6 6M3.5 20.5l3-3", "Builds"),
@@ -239,7 +241,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
     tabbar = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>{t}</a>' for h, d, t in tabs)
     in_more = cur not in [h for h, _, _ in tabs]
     tabbar += f'<button type="button" class="tb-more" data-more aria-expanded="false" aria-controls="more-sheet"{" aria-current=page" if in_more else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg>More</button>'
-    more = "".join(f'<p class="more-sec">{label}</p><nav class="more-grid">' + "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}><span aria-hidden="true">{MORE_EMOJI.get(h, "✨")}</span>{t}</a>' for h, t, _ in items) + "</nav>" for label, items in NAV_GROUPS)
+    more = "".join(f'<p class="more-sec">{label}</p><nav class="more-grid" aria-label="{label}">' +"".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}><span aria-hidden="true">{MORE_EMOJI.get(h, "✨")}</span>{t}</a>' for h, t, _ in items) + "</nav>" for label, items in NAV_GROUPS)
 
     ldtxt = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)
     return f"""<!doctype html>
@@ -378,8 +380,14 @@ def page_date(path, text):
     LASTMOD_SEEN[path] = {"h": h, "d": d}
     return d
 
+def human_date(iso):
+    """2026-12-19 → Dec 19, 2026 (the site's usual date style)."""
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    return f"{d:%b} {d.day}, {d.year}"
+
 def write(path, text):
-    text = text.replace("__DATEMOD__", page_date(path, text))
+    d = page_date(path, text)  # hashed with the placeholders still in, so filling them in never changes the date
+    text = text.replace("__DATEMOD_HUMAN__", human_date(d)).replace("__DATEMOD__", d)
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w") as f:
@@ -986,7 +994,7 @@ def build_bosses():
     body = f"""<h1>MapleStory Classic Bosses: Where to Find Every Boss and What It Drops</h1>
 <p class="lede">Every boss on Maple Island and Victoria Island, from Mano to Jr. Balrog: where it spawns, how long the respawn takes, what it drops and when you're ready to fight it.</p>
 {guide_stamp("Launch data, Founder's Access drops, and King Clang from Nexon's Dec 9 notes. ")}
-<div class="ladder" role="list" aria-label="Bosses by level">{ladder}</div>
+<nav class="ladder" aria-label="Bosses by level">{ladder}</nav>
 <p class="callout" style="margin-top:14px">⏱ <b>Respawn timers:</b> tap "I just killed it" on any boss and we'll count down to its next spawn window. It's saved on this device only.</p>
 <h2 id="glance">At a glance</h2><table class="tbl compact"><thead><tr><th>Boss</th><th>Level</th><th>HP</th><th>EXP</th><th>Respawn</th></tr></thead><tbody>{rows}</tbody></table>
 <div class="bosses">{cards}</div>
@@ -1206,6 +1214,70 @@ def removed_quest_page(card, g):
             '<p><a href="/quests/">← All quests</a></p></div>')
     write(path, page(path, g["title"], g["desc"], body, crumbs=[("/", "Guide"), ("/quests/", "Quests"), (None, card["name"])], side_extra=side))
 
+# Dec 19 pilot (the SEO and AI search plan, "Change gameplan" tab): these 10 walkthroughs get an opening answer sentence, a
+# "Questions players ask" block with FAQPage markup, an "Updated" date next to "Facts checked", and links to other quests they mention.
+# QA_CONTROL is the matched control group: it stays exactly as it is until the Jan 9 read-out, so pilot pages don't link to it either.
+# Don't add or move a slug before then. If the pilot wins, wave 2 (Jan 12) widens QA_PILOT.
+QA_PILOT = {"arwen-and-the-glass-shoe", "caretakers-ledger", "what-shumi-lost", "maya-and-the-weird-medicine", "jane-and-the-mushroom",
+            "mr-wetbottoms-secret-book", "jane-the-alchemist", "luke-the-security-guys-wish-to-travel", "mystery-of-niora-hospital", "another-of-mayas-collections"}
+QA_CONTROL = {"rowen-the-fairy-and-the-cursed-doll", "special-taste-of-florina-beach", "dr-bettys-research-on-plants", "shadow-of-the-world-tree",
+              "pias-present-for-a-friend", "icarus-and-the-flying-medicine", "the-lonely-light", "alex-the-runaway-kid", "a-step-toward-home", "icarus-dream"}
+
+def qa_opening(name, g, lv, where):
+    """One answer-first sentence pair: what it is, who it's for, the level and where it starts (under 30 words)."""
+    n = len(g["chain"])
+    rep = "repeatable " if g["repeatable"] else ""
+    kind = f'{"an" if str(n).startswith("8") or n in (11, 18) else "a"} {rep}{n}-quest chain' if n > 1 else f'a {rep}quest'
+    jobs = g["jobs"] or "All jobs"
+    jobs = "all jobs" + jobs[8:] if jobs.lower().startswith("all jobs") else jobs
+    return f'{name} is {kind} for {jobs}, from level {lv}. It starts with {g["start"]["npc"]} at {where}.'
+
+def qa_pay(r):
+    """Every reward in one line, from the full rewards list (the card chips leave some out)."""
+    def nm(it): return it["name"] + (f' x{it["count"]:,}' if (it.get("count") or 0) > 1 else "")
+    def anyof(xs): return ", ".join(xs[:-1]) + " or " + xs[-1] if len(xs) > 1 else xs[0]
+    bits = [b for b in (f'{r["exp"]:,} EXP' if r["exp"] else "", f'{r["mesos"]:,} mesos' if r["mesos"] else "", f'+{r["fame"]} fame' if r.get("fame") else "") if b]
+    bits += [nm(it) for it in r["items"] if not it.get("random") and not it.get("choice")]
+    rnd, ch = [nm(it) for it in r["items"] if it.get("random")], [nm(it) for it in r["items"] if it.get("choice")]
+    if rnd: bits.append(f"one random item: {anyof(rnd)}" if len(rnd) <= 4 else f"one of {len(rnd)} random items (all listed under Rewards)")
+    if ch: bits.append(f"your pick of {anyof(ch)}")
+    return ", ".join(bits[:-1]) + " and " + bits[-1] if len(bits) > 1 else "".join(bits)
+
+def qa_rows(name, g, lv, where):
+    """3 to 5 questions players ask, answered only from this quest's data (plus any hand-written ones in its "faq")."""
+    st, r, n = g["start"], g["rewards"], len(g["chain"])
+    first = st["npc"].split()[0]
+    places = [p for p in (st["map"], st["town"]) if p]
+    dirs = [s for s in re.split(r"(?<=[.!?])\s+", st["directions"] or "") if s and not (s.startswith(first) and any(p in s for p in places))]
+    rows = [(f'Where is {st["npc"]} in MapleStory Classic?', " ".join([f'{st["npc"]} is in {where}.'] + dirs))]
+    rows += [tuple(x) for x in g.get("faq", [])]
+    jobs = g["jobs"] or "All jobs"
+    who_can = ("Any job can do it" + (f" ({jobs.split('(', 1)[1]}" if "(" in jobs else "") + ".") if jobs.lower().startswith("all jobs") else f"It's for {jobs}."
+    rows.append((f"What level do you need for {name}?", f"Level {lv}. {who_can}" + (" First: " + " ".join(g["prereqs"]) if g["prereqs"] else "")))
+    pay = qa_pay(r)
+    lead = f"Each turn-in pays {pay}." if g["repeatable"] else (f'{"Both" if n == 2 else f"All {n}"} quests together pay {pay}.' if n > 1 else f"You get {pay}.")
+    long_list = sum(1 for it in r["items"] if it.get("random")) > 4  # its "other" line talks about the list on the page, so leave it there
+    other = r["other"] if r["other"] and not r["other"].startswith("Numbers are per") and not long_list else ""
+    rows.append((f"What are the rewards for {name}?", " ".join(x for x in (lead, other) if x)))
+    if g["repeatable"]:
+        rows.append((f"Can you repeat {name}?", "Yes. You can hand it in again every time you have the items."))
+    if g["missable"]:
+        rows.append((f"What can you miss in {name}?", g["missable"]))
+    return rows[:5]
+
+def qa_links(s, self_slug):
+    """Link the first mention of each other live walkthrough in already-escaped text. Skips text that's already a link, and control pages."""
+    for gq in sorted(QG["quests"], key=lambda q: -len(q["name"])):
+        if gq["slug"] in (self_slug, *QA_CONTROL) or gq["status"] == "removed": continue
+        en = e(gq["name"])
+        parts = re.split(r"(<a\b.*?</a>)", s)
+        for i in range(0, len(parts), 2):
+            if en in parts[i]:
+                parts[i] = parts[i].replace(en, f'<a href="/quests/{gq["slug"]}/">{en}</a>', 1)
+                break
+        s = "".join(parts)
+    return s
+
 def build_quest_pages():
     """One step-by-step page per quest: where to start, what to bring, every step, rewards and tips."""
     toNext = EXP["toNext"]
@@ -1251,7 +1323,9 @@ def build_quest_pages():
         dirs = f'<p>{e(st["directions"])}</p>' if st["directions"] else ""
         start = (f'<h2 id="start">Where to start</h2><div class="qstart">{sprite}<div><p><b>{e(st["npc"])}</b> · {e(where)}</p>{dirs}</div></div>'
                  + go_html(st["map"], tip=False))
-        pre = ('<h2 id="before">Before you start</h2><ul class="qtips">' + "".join(f"<li>{e(x)}</li>" for x in g["prereqs"]) + "</ul>") if g["prereqs"] else ""
+        pilot = g["slug"] in QA_PILOT
+        link = (lambda s: qa_links(s, g["slug"])) if pilot else (lambda s: s)
+        pre = ('<h2 id="before">Before you start</h2><ul class="qtips">' + "".join(f"<li>{link(e(x))}</li>" for x in g["prereqs"]) + "</ul>") if g["prereqs"] else ""
         chain = ""
         if len(g["chain"]) > 1:
             chain = (f'<p class="qchain"><b>This guide covers {len(g["chain"])} quests:</b> '
@@ -1310,7 +1384,9 @@ def build_quest_pages():
         miss = f'<p class="callout warn" style="margin-top:14px"><b>Don&#39;t miss:</b> {e(g["missable"])}</p>' if g["missable"] else ""
         fut = (f'<p class="callout warn" style="margin-top:14px"><b>Not out yet.</b> This quest opens {e(g["opens"] or "with the Forgotten Hollow update")}. '
                'The steps come from the quest data already in the game, so details may change when it goes live.</p>') if future else ""
-        tips = ('<h2 id="tips">Tips</h2><ul class="qtips">' + "".join(f"<li>{mdlink(e(t))}</li>" for t in g["tips"]) + "</ul>") if g["tips"] else ""
+        tips = ('<h2 id="tips">Tips</h2><ul class="qtips">' + "".join(f"<li>{link(mdlink(e(t)))}</li>" for t in g["tips"]) + "</ul>") if g["tips"] else ""
+        faq_rows = qa_rows(card["name"], g, lv, where) if pilot else []
+        faq = f'<h2 id="faq">Questions players ask</h2>{faq_html(faq_rows)}' if faq_rows else ""
         unk = ('<h2 id="unconfirmed">Still being confirmed</h2><ul class="qtips">' + "".join(f"<li>{e(t)}</li>" for t in g["unknowns"])
                + '</ul><p class="muted">We update this page as players confirm these. Know the answer? Use the feedback box below.</p>') if g["unknowns"] else ""
         prev, nxt = (order[i - 1] if i else None), (order[i + 1] if i + 1 < len(order) else None)
@@ -1330,18 +1406,27 @@ def build_quest_pages():
                          if 120 <= len(d) <= 158), desc)
         desc = g.get("desc") or desc
         ingame = f'{e(g["inGame"]).rstrip(".")}. ' if g["inGame"] else ""
-        body = (f'<h1>{e(card["name"])}: step-by-step guide</h1><p class="lede">{e(g["summary"])}</p>'
-                f'<p class="stamp" data-pagefind-ignore><b>✓ Checked {g.get("checked") or QG["checked"]}</b><span>{ingame}How sure we are: {conf(g["conf"])}</span></p>'
+        checked = g.get("checked") or QG["checked"]
+        if pilot:  # answer first, and one date line: when the page last changed (the same date as its Article markup) and when its facts were checked
+            lede = f'<p class="lede">{e(qa_opening(card["name"], g, lv, where))} {e(g["summary"])}</p>'
+            stamp_ = (f'<p class="stamp" data-pagefind-ignore><b>✓ Facts checked {checked}</b><span>Updated <time datetime="__DATEMOD__">__DATEMOD_HUMAN__</time>. '
+                      f'{ingame}How sure we are: {conf(g["conf"])}</span></p>')
+        else:
+            lede = f'<p class="lede">{e(g["summary"])}</p>'
+            stamp_ = f'<p class="stamp" data-pagefind-ignore><b>✓ Checked {checked}</b><span>{ingame}How sure we are: {conf(g["conf"])}</span></p>'
+        body = (f'<h1>{e(card["name"])}: step-by-step guide</h1>{lede}{stamp_}'
                 f'<p class="qverdict"><span class="verdict {vc}">{vl}</span></p>{POP_BTN}{fut}{facts}'
                 f'<h2 id="quick">The 30-second version</h2><ol class="musts">{"".join(f"<li>{m}</li>" for m in musts)}</ol>'
-                f'{miss}{start}{pre}{chain}{needs}{stepsec}{rew}{tips}{unk}{qnav}{srcs(g["sources"])}')
+                f'{miss}{start}{pre}{chain}{needs}{stepsec}{rew}{tips}{faq}{unk}{qnav}{srcs(g["sources"])}')
         side = (f'<div class="card qside"><h3>At a glance</h3><p><span class="verdict {vc}">{vl}</span> {conf(g["conf"])}</p>'
                 f'<p><b>Level:</b> {lv}+</p><p><b>Start:</b> {e(st["npc"])}, {e(st["town"] or st["map"])}</p><p><b>Steps:</b> {len(g["steps"])}</p>'
                 '<p class="toc-s"><a href="#quick">30-second version</a><a href="#start">Where to start</a>'
                 + ('<a href="#need">What you need</a>' if needs else "") + '<a href="#steps">Step by step</a><a href="#rewards">Rewards</a>'
-                + ('<a href="#tips">Tips</a>' if tips else "") + '</p><p><a href="/quests/">← All quests</a></p></div>')
+                + ('<a href="#tips">Tips</a>' if tips else "") + ('<a href="#faq">Questions</a>' if faq else "")
+                + '</p><p><a href="/quests/">← All quests</a></p></div>')
         write(path, page(path, title, desc, body, crumbs=[("/", "Guide"), ("/quests/", "Quests"), (None, card["name"])],
-                         schema={"@context": "https://schema.org", "@type": "Article", "headline": title}, side_extra=side))
+                         schema={"@context": "https://schema.org", "@type": "Article", "headline": title}, side_extra=side,
+                         extra_ld=[faq_schema(faq_rows)] if faq_rows else None))
 
 def build_money():
     Mo = G["money"]
