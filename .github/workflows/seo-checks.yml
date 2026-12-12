@@ -1,0 +1,99 @@
+# SEO checks on every pull request that touches the site (added Dec 12, 2026, with the SEO and AI search plan).
+# Builds main and the PR side by side, then:
+#   - drift check (fails on a lost page, a changed canonical, a page without exactly one H1, or broken JSON-LD;
+#     lists title, description, H1 and JSON-LD changes and every page whose main content changed)
+#   - html-validate, errors only (config: .github/htmlvalidate.json)
+#   - structured-data-testing-tool, Google preset, on 5 sample pages
+#   - linkinator: no broken internal links
+#   - Lighthouse on 5 sample pages: scores are reported in the job summary, never enforced
+# Everything is read-only: it builds into the runner, posts nothing and deploys nothing. Vercel still builds the preview as usual.
+name: SEO checks
+
+on:
+  pull_request:
+    paths:
+      - "maple-classic-cheat-sheet/**"
+      - ".github/workflows/seo-checks.yml"
+      - ".github/scripts/drift_check.py"
+      - ".github/htmlvalidate.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  SAMPLES: "/ /leveling/ /bosses/ /jobs/cleric/ /quests/arwen-and-the-glass-shoe/"
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out this PR
+        uses: actions/checkout@v4
+        with:
+          path: pr
+
+      - name: Check out main (the PR's base)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build main and this PR
+        run: |
+          (cd base/maple-classic-cheat-sheet && python3 build.py > "$RUNNER_TEMP/base-build.log")
+          (cd pr/maple-classic-cheat-sheet && python3 build.py | tee "$RUNNER_TEMP/pr-build.log")
+          if grep -q "WARNING" "$RUNNER_TEMP/pr-build.log"; then
+            { echo "## Build warnings"; echo; echo '```'; grep "WARNING" "$RUNNER_TEMP/pr-build.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Drift check
+        run: python3 pr/.github/scripts/drift_check.py base/maple-classic-cheat-sheet/public pr/maple-classic-cheat-sheet/public
+
+      - name: HTML errors (html-validate)
+        if: ${{ !cancelled() }}
+        working-directory: pr/maple-classic-cheat-sheet/public
+        run: |
+          # /go/ pages are pass-through redirects (meta refresh on purpose)
+          find . -name '*.html' -not -path './go/*' -print0 \
+            | xargs -0 npx --yes html-validate@11.28.0 --config "$GITHUB_WORKSPACE/pr/.github/htmlvalidate.json" --formatter stylish
+
+      - name: Structured data (Google preset)
+        if: ${{ !cancelled() }}
+        working-directory: pr/maple-classic-cheat-sheet/public
+        run: |
+          fail=0
+          for p in $SAMPLES; do
+            f=".${p}index.html"
+            echo "::group::$p"
+            npx --yes structured-data-testing-tool@4.5.0 --file "$f" --presets Google || { fail=1; echo "::error::Structured data failed on $p"; }
+            echo "::endgroup::"
+          done
+          exit $fail
+
+      - name: Broken links (linkinator)
+        if: ${{ !cancelled() }}
+        run: |
+          npx --yes linkinator@8.1.0 pr/maple-classic-cheat-sheet/public --recurse \
+            --skip '^https?://(?!localhost|127\.0\.0\.1)' --skip '/_vercel/' --skip '/pagefind/'
+
+      - name: Lighthouse on 5 pages (reported, not enforced)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          cd pr/maple-classic-cheat-sheet/public && (python3 -m http.server 8765 > /dev/null 2>&1 &) && cd "$GITHUB_WORKSPACE"
+          sleep 2
+          { echo "## Lighthouse (mobile, local build, not enforced)"; echo; echo "| Page | Performance | Accessibility | Best practices | SEO |"; echo "|---|---|---|---|---|"; } >> "$GITHUB_STEP_SUMMARY"
+          for p in $SAMPLES; do
+            npx --yes lighthouse@13.8.0 "http://localhost:8765$p" --quiet --output=json --output-path="$RUNNER_TEMP/lh.json" \
+              --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox" || continue
+            jq -r --arg p "$p" '"| \($p) | \(.categories.performance.score*100|round) | \(.categories.accessibility.score*100|round) | \(.categories["best-practices"].score*100|round) | \(.categories.seo.score*100|round) |"' "$RUNNER_TEMP/lh.json" >> "$GITHUB_STEP_SUMMARY"
+          done

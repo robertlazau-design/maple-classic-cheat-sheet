@@ -313,11 +313,11 @@ body.noscroll{overflow:hidden}
 
 /* job TL;DR */
 .tldr{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:18px 20px;margin:20px 0 0}
-.tldr h2{color:var(--maple);margin:0 0 8px;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.tldr h2{color:#a14d00;margin:0 0 8px;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
 .tldr dl{margin:0;display:grid;gap:10px}
 .tldr div{display:grid;gap:2px}
 @media (min-width:640px){.tldr div{grid-template-columns:120px 1fr;gap:12px}}
-.tldr dt{font-weight:800;color:var(--maple)}
+.tldr dt{font-weight:800;color:#a14d00}
 .tldr dd{margin:0;font-weight:600}
 
 /* leveling jump chips */
