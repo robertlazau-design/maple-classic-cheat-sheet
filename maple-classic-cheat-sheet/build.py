@@ -29,6 +29,8 @@ SEASON = {"id": "maplemas", "from": "2026-12-09T08:00:00Z", "until": "2027-01-06
 POP_BTN = '<p class="pop-row" data-pop-row data-pagefind-ignore hidden><button type="button" class="btn btn-ghost sm" data-pop>⧉ Pop out next to the game</button><span class="muted">Opens this page in a small window you can park beside MapleStory.</span></p>'
 CHECKED = "Dec 9, 2026"
 CHECKED_ISO = "2026-12-09"
+# Pages re-checked since CHECKED without a new patch (Dec 14: bosses, KPQ, The Road Home). Using it per page keeps the other pages' dates honest.
+RECHECKED = "Dec 14, 2026"
 DATA_NOTE = "Patch notes through Dec 9 (v3.0.0) and launch data"
 WEB3FORMS_KEY = os.environ.get("WEB3FORMS_KEY", "").strip()  # set in Vercel > Settings > Environment Variables; empty = feedback opens an email instead
 
@@ -532,7 +534,7 @@ def build_home():
             ("npc", 1022000, "npc", 2, 58, 1.9, 0), ("npc", 1032001, "npc", 27, 50, 1.6, .6), ("npc", 1012100, "npc", 49, 58, 1.9, 1.1), ("npc", 1072003, "npc", 72, 56, 2.0, 1.6)]
     castimg = "".join(f'<img src="{API}/{kind}/{i}/render/stand" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()" style="left:{left}%;top:{top}%;--k:{k};--d:{d}s">' for _, i, kind, left, top, k, d in cast)
     hero = f'''<section class="hero"><div class="wrap">
-<div class="hero-copy">{HOUSE}<p class="kicker" data-launch>Classic World · launches Oct 21</p><h1>MapleStory Classic <br>Guide</h1>
+<div class="hero-copy">{HOUSE}<p class="kicker" data-launch>Classic World · live now</p><h1>MapleStory Classic <br>Guide</h1>
 <p class="sub">Pick your class. Get your build, your grind spot and the secrets. That's it.</p>
 <div class="btns"><a class="btn btn-primary" href="#run">Start here {LEAF_SM}</a><button class="btn btn-ghost" type="button" data-search>Search anything</button></div>
 {stamp()}</div>
@@ -979,7 +981,7 @@ def build_bosses():
         el = "".join(f'<span class="el good">Weak: {e(x)}</span>' for x in b["weak"]) + "".join(f'<span class="el bad">Resists: {e(x)}</span>' for x in b["strong"])
         traits = "".join(f'<span class="tag">{e(t)}</span>' for t in b["traits"])
         drops = "".join(rw(d) for d in b["drops"]) or '<span class="muted">None reported yet.</span>'
-        timer = f'<div class="timer" data-boss="{b["id"]}" data-min="{60 if b["timer"] == 75 else b["timer"]}" data-max="{90 if b["timer"] == 75 else b["timer"]}"><button type="button" class="btn btn-ghost sm" data-kill>⏱ I just killed it</button><span class="timer-out" aria-live="polite"></span></div>' if b["timer"] else (f'<p><a class="btn btn-ghost sm" href="{b["link"]}">Read the KPQ guide →</a></p>' if b.get("link") else "")
+        timer = f'<div class="timer" data-boss="{b["id"]}" data-min="{60 if b["timer"] == 75 else b["timer"]}" data-max="{b.get("timerMax") or (90 if b["timer"] == 75 else b["timer"])}"><button type="button" class="btn btn-ghost sm" data-kill>⏱ I just killed it</button><span class="timer-out" aria-live="polite"></span></div>' if b["timer"] else (f'<p><a class="btn btn-ghost sm" href="{b["link"]}">Read the KPQ guide →</a></p>' if b.get("link") else "")
         stats = f'<div class="bstats"><div><b>{num(b["hp"])}</b><span>HP</span></div><div><b>{num(b["exp"])}</b><span>EXP</span></div><div><b>{e(b["mesos"] or "–")}</b><span>Mesos/kill</span></div></div>'
         maybe = f'<p class="muted" style="margin-top:6px">{e(b["maybe"])}</p>' if b.get("maybe") else ""
         cards += f'''<article class="boss{" future" if b.get("future") else ""}" id="{b["id"]}">
@@ -993,7 +995,7 @@ def build_bosses():
 <p class="callout">{e(b["tip"])}</p>{timer}{srcs(b["src"])}</div></article>'''
     body = f"""<h1>MapleStory Classic Bosses: Where to Find Every Boss and What It Drops</h1>
 <p class="lede">Every boss on Maple Island and Victoria Island, from Mano to Jr. Balrog: where it spawns, how long the respawn takes, what it drops and when you're ready to fight it.</p>
-{guide_stamp("Launch data, Founder's Access drops, and King Clang from Nexon's Dec 9 notes. ")}
+{guide_stamp("Launch data, Founder's Access drops, Nexon's Dec 9 notes, and Stumpy and King Clang from the game data and player reports on NiaDB. ", RECHECKED)}
 <nav class="ladder" aria-label="Bosses by level">{ladder}</nav>
 <p class="callout" style="margin-top:14px">⏱ <b>Respawn timers:</b> tap "I just killed it" on any boss and we'll count down to its next spawn window. It's saved on this device only.</p>
 <h2 id="glance">At a glance</h2><table class="tbl compact"><thead><tr><th>Boss</th><th>Level</th><th>HP</th><th>EXP</th><th>Respawn</th></tr></thead><tbody>{rows}</tbody></table>
@@ -1026,7 +1028,7 @@ def build_kpq():
     npcs = "".join(f'<figure class="npcfig">{npc_img(i, n)}<figcaption>{e(n)}</figcaption></figure>' for i, n in [(9020000, "Lakelis"), (9020001, "Cloto"), (9020002, "Nella")])
     body = f"""<h1>Kerning City Party Quest (KPQ) Guide for MapleStory Classic</h1>
 <p class="lede">Four players, five stages and King Slime at the end. Every answer, every combination and what's in the box, so your party never stalls on the barrels again.</p>
-{guide_stamp("Launch version of KPQ, with the channels from Nexon's Dec 9 notes. ")}
+{guide_stamp("Launch version of KPQ, with the Dec 9 changes from Nexon's notes. ", RECHECKED)}
 <div class="facts" style="margin-top:18px">{facts}</div>
 <div class="toc"><a href="#start">Start</a><a href="#stages">Stages</a><a href="#cloto">Coupon answers</a><a href="#rewards">Rewards</a><a href="#etiquette">Party tips</a><a href="#other">Other PQs</a><a href="#faq">FAQ</a></div>
 <h2 id="start">How to start</h2><div class="npcs">{npcs}</div><p>{e(K["start"])}</p>
@@ -1092,11 +1094,11 @@ def build_road_home():
     stages = "".join(f'<li class="stage" id="stage-{i}"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3><p>{e(s["do"])}</p></div></li>' for i, s in enumerate(R["stages"], 1))
     body = f"""<h1>The Road Home: MapleStory Classic Party Quest Guide</h1>
 <p class="lede">Forgotten Hollow's party quest, new on Dec 9. Get Zelya home through five stages in 45 minutes, then raid her house for furniture.</p>
-{guide_stamp("Nexon's Dec 9 patch notes (updated Dec 9). ", CHECKED)}
+{guide_stamp("Nexon's Dec 9 patch notes, plus launch-week party runs and the game files for the stages. ", RECHECKED)}
 {POP_BTN}<div class="facts">{facts}</div>
 <div class="toc"><a href="#quick">30-second version</a><a href="#stages">Stages</a><a href="#rewards">Rewards</a><a href="#house">Zelya's house</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></div>
 <h2 id="quick">The 30-second version {conf("high")}</h2><ol class="musts">{quick}</ol>
-<h2 id="stages">Stage by stage</h2><ol class="stages">{stages}</ol>
+<h2 id="stages">Stage by stage {conf("medium")}</h2>{f'<p>{e(R["before"])}</p>' if R.get("before") else ""}<ol class="stages">{stages}</ol>{f'<p class="muted">{e(R["stagesNote"])}</p>' if R.get("stagesNote") else ""}
 <h2 id="rewards">Rewards</h2><div class="rws">{"".join(rw(x) for x in R["rewards"])}</div><p class="muted">{e(R["rewardNote"])}</p>
 <h2 id="house">Zelya's house</h2><p>{e(R["box"])}</p><h3>Furniture from the house</h3><div class="rws">{"".join(rw(x) for x in R["furniture"])}</div>
 <h2 id="tips">Tips</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in R["tips"])}</ul>
@@ -1109,7 +1111,7 @@ def build_road_home():
             '<p><b>Channels:</b> Windia 10-14, Zenith 5-6</p><p><b>Time:</b> 45 minutes</p><p><a href="/party-quest/">KPQ guide →</a></p></div>')
     title = "The Road Home: MapleStory Classic Party Quest Guide"
     write(path, page(path, title,
-                     "The Road Home party quest in MapleStory Classic: Lv 41+, 3-4 players, where to start, channels, the five stages, rewards and Zelya's house furniture.", body,
+                     "The Road Home party quest in MapleStory Classic: Lv 41+, 3-4 players, all five stages, the color puzzle, how to beat Darkwood, rewards and Zelya's house.", body,
                      crumbs=[("/", "Guide"), ("/quests/", "Quests"), (None, "The Road Home")], side_extra=side,
                      schema={"@context": "https://schema.org", "@type": "Article", "headline": title}))
 
