@@ -546,7 +546,7 @@ def build_home():
                        "Rooney in Ellinia gets you in, and it runs until Jan 5 (3:59 PM PST).</p></div>"
                        '<a class="btn btn-primary" href="/happyville/">The Happyville guide →</a></section>\n') if SEASON else ""
     classes = "".join(f'<button type="button" class="cls" data-cls="{e(c["id"])}" aria-pressed="false"><img src="{API}/npc/{IMG["classNpc"][c["id"]][0]}/render/stand" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>{e(c["name"])}</b></button>' for c in JOBS["classes"])
-    body = f'''<a class="newsbar" href="/events/#patches"><span class="nb-dot" aria-hidden="true"></span><b>Hearth and Hollow is live: guilds, The Road Home and Happyville</b><span>What changed on Dec 9 →</span></a>
+    body = f'''<a class="newsbar" href="/events/#deadlines"><span class="nb-dot" aria-hidden="true"></span><b>Dec 17: servers down 5 to 10 AM PST for a small patch (v3.1.0)</b><span>What's coming up →</span></a>
 {mm_card}{deadline_bar()}
 <section class="run" id="run" aria-labelledby="runh">
 <h2 id="runh">Your run</h2>
@@ -1655,7 +1655,6 @@ def build_events():
 <p style="margin-top:14px">{e(HV["short"])}</p><p><a class="btn btn-primary" href="/happyville/">Full Happyville guide →</a></p>
 <h2 id="newyear">New Year's Celebration 🎆</h2><p>{e(NY["how"])}</p><p><a href="/happyville/#newyear">The New Year Hill shop →</a></p>
 <h2 id="winterbox">Winter Box 🏂</h2><p>{e(WB["how"])}</p><p><a href="/happyville/#winterbox">What's in a Winter Box →</a></p>"""
-    njb = "".join(f'<button type="button" aria-pressed="false" aria-label="Gift {i}">{i}</button>' for i in range(1, 15))
     days = "".join(f'<tr><td data-th="Check-in"><b>Day {d}</b></td><td data-th="Gift">{e(g)}</td></tr>' for d, g in NJ["days"])
     M = V["mark"]
     msteps = ""
@@ -1677,24 +1676,23 @@ def build_events():
     body = f"""<h1>MapleStory Classic News, Events &amp; Patch Notes</h1>
 <p class="lede">What's on in Classic World right now, how to finish each event fast, every patch in plain words, and the dates that matter.</p>
 {guide_stamp("Nexon's notices, patch notes and Discord posts, plus community recaps and player guides. ", CHECKED)}
-<div class="toc"><a href="#launch">Right now</a><a href="#now">On now</a><a href="#events">Coming up</a><a href="#deadlines">Deadlines</a><a href="#happyville">Happyville</a><a href="#newyear">New Year</a><a href="#winterbox">Winter Box</a><a href="#newjourney">Daily gifts</a><a href="#patches">Patch notes</a><a href="#rules">Rule changes</a><a href="#past">Past events</a><a href="#faq">FAQ</a></div>
+<div class="toc"><a href="#launch">Right now</a><a href="#now">On now</a><a href="#events">Coming up</a><a href="#deadlines">Deadlines</a><a href="#happyville">Happyville</a><a href="#newyear">New Year</a><a href="#winterbox">Winter Box</a><a href="#patches">Patch notes</a><a href="#rules">Rule changes</a><a href="#past">Past events</a><a href="#faq">FAQ</a></div>
 <h2 id="launch">The 30-second version</h2><div class="facts">{NP["facts"]}</div>
 <ol class="musts" style="margin-top:16px">{NP["tips"]}</ol>
 <h2 id="now">What's on</h2><div class="grid">{now}</div>
 <h2 id="events">Open now and coming up</h2><p class="muted" style="margin-bottom:12px">Live content comes from Nexon's patch notes. Later dates are from the MapleStory Fest roadmap (Oct 17) and can move. The whole plan, and every update so far, is on the <a href="/roadmap/">roadmap page</a>.</p><div class="grid">{NP["evts"]}</div>
 <h2 id="deadlines">Deadlines</h2><table class="tbl compact"><thead><tr><th>When</th><th>What</th></tr></thead><tbody>{NP["dl"]}</tbody></table>
 {happy}
-<h2 id="newjourney">The New Journey Begins 🎁</h2><div class="npcs">{npc_img(9010000, "Maple Administrator")}</div>
-<ol class="musts">{bullets(NJ["how"])}</ol>
-<div class="facts" style="margin-top:14px">{tiles(NJ["facts"])}</div>
-<h3 style="margin-top:20px">The 14 gifts</h3><table class="tbl compact"><thead><tr><th>Check-in</th><th>Gift</th></tr></thead><tbody>{days}</tbody></table>
-<div class="jb" data-jb="mccs-njb" style="margin-top:14px"><p class="combo-h"><b>Tap a box each time you claim a gift</b><span id="jb-out" aria-live="polite"></span></p><div class="jb-g">{njb}</div></div>
-<p class="muted" style="margin-top:8px">{e(NJ["note"])} Your boxes are saved on this device only.</p>
 <h2 id="patches">Patch notes since Founder's Access</h2><p class="muted" style="margin-bottom:6px">Newest first, in our words. Nexon's own notices are linked under the list.</p>{NP["patches"]}
 {NP["src"]}
 {_pf_skip(tipjar_box()) if COFFEE else ""}
 <h2 id="rules">Rule changes worth knowing</h2><ul>{NP["rules"]}</ul>
-<h2 id="past">Past events</h2><p>Thanksgiving ended Dec 8, Moon Bunny on Dec 9 (23:59 UTC, 3:59 PM PST) and the launch events on Nov 18. We're keeping the guides in case Nexon brings them back.</p><div class="grid">{past}</div>
+<h2 id="past">Past events</h2><p>The New Journey Begins ended Dec 16, Moon Bunny on Dec 9 (both at 23:59 UTC, 3:59 PM PST), Thanksgiving on Dec 8 and the launch events on Nov 18. We're keeping the guides in case Nexon brings them back.</p><div class="grid">{past}</div>
+<h2 id="newjourney">The New Journey Begins 🎁</h2><div class="npcs">{npc_img(9010000, "Maple Administrator")}</div>
+<ol class="musts">{bullets(NJ["how"])}</ol>
+<div class="facts" style="margin-top:14px">{tiles(NJ["facts"])}</div>
+<h3 style="margin-top:20px">The 14 gifts</h3><table class="tbl compact"><thead><tr><th>Check-in</th><th>Gift</th></tr></thead><tbody>{days}</tbody></table>
+<p class="muted" style="margin-top:8px">{e(NJ["note"])}</p>
 <h2 id="moonbunny">Moon Bunny's Rice Cake 🐰</h2><div class="facts">{tiles(MB["facts"])}</div>
 <ol class="stages" style="margin-top:16px">{stage_list(MB["steps"], {1012112: "Tory"})}</ol>
 <h3 style="margin-top:20px">Tory's seed shop</h3><div class="rws">{"".join(rw(x) for x in MB["shop"])}</div><p class="muted">{e(MB["shopNote"])}</p>
@@ -1970,7 +1968,7 @@ def main():
             {"t": "News, events & patch notes", "u": "/events/", "k": "page", "x": "event news patch notes moon bunny thanksgiving turkey pumpkin pie journey begins gift halloween mark beta guild launch deadline maintenance hearth hollow happyville christmas new year winter box king clang road home"},
             {"t": "Moon Bunny's Rice Cake PQ guide (ended Dec 9)", "u": "/events/#moonbunny", "k": "Event", "x": "moon bunny hpq henesys party quest tory primrose seeds rice cake hat 3 players"},
             {"t": "Thanksgiving: Pumpkin Pie and Turkeys (ended)", "u": "/events/#thanksgiving", "k": "Event", "x": "thanksgiving turkey turkeys grandma benson pumpkin pie gravy cranberry sauce turkey leg wreath"},
-            {"t": "The New Journey Begins daily gifts", "u": "/events/#newjourney", "k": "Event", "x": "new journey begins maple leaves maple administrator daily gift 14 snail pet check-in"},
+            {"t": "The New Journey Begins daily gifts (ended Dec 16)", "u": "/events/#newjourney", "k": "Event", "x": "new journey begins maple leaves maple administrator daily gift 14 snail pet check-in"},
             {"t": "Mark of the Beta walkthrough (ended)", "u": "/events/#mark", "k": "Event", "x": "jay journal pages pig beach marr's forest ant tunnel hat lv 25"},
             {"t": "Halloween event: Malady's candy hunt (ended)", "u": "/events/#halloween", "k": "Event", "x": "halloween candies malady trick or treat pumpkin basket orange slime oct 27 oct 28"},
             {"t": "The Journey Begins launch gifts (ended)", "u": "/events/#journey", "k": "Event", "x": "maple leaves maple administrator daily gift 14"},
