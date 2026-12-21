@@ -103,7 +103,25 @@
      "bases": "",
      "money": "Cutting Black Crystal (level 6) is profit-positive at about +800 per craft."}
   ],
+  "catalysts": {
+   "intro": "A catalyst is the optional extra in the crafting window's catalyst slot. Use a weapon or armor catalyst and there's a chance the finished item's bonus stats change, for better or worse. Use a scroll catalyst and there's a chance you get an Intermediate, Greater or Chaos scroll of the same kind instead: stronger, but harder to land.",
+   "kinds": [
+    ["One-Handed Weapon Crafting Catalyst", "One-handed weapons", "Mr. Thunder's In My Own Right! quest (Weaponcrafting, Perion); Stumpy and King Clang"],
+    ["Two-Handed Weapon Crafting Catalyst", "Two-handed weapons", "Vicious's In My Own Right! quest (Woodcrafting, Henesys Market); Stumpy and King Clang"],
+    ["Armor Crafting Catalyst", "Armor", "The In My Own Right! quests from Silas Irons (Smithing), Francois (Tailoring) and JM From tha Streetz (Leatherworking); Stumpy"],
+    ["Scroll Crafting Catalyst", "Scrolls", "Chrishrama's In My Own Right! quest (Arcforge, Sleepywood); Stumpy and King Clang"]
+   ],
+   "tips": [
+    "The six Lv 25 In My Own Right! quests pay one catalyst each, so a crafter who does all six gets six: three Armor, one One-Handed, one Two-Handed and one Scroll.",
+    "Mano, Mushmom, Shade, Zombie Mushmom, the Rotten Mushmom and Jr. Balrog drop catalysts too. Players haven't said which kinds.",
+    "Crafting the item a mentor asks for in those quests? Leave the catalyst slot empty.",
+    "Save scroll catalysts for scrolls you'd gamble on: a higher grade gives more but lands less often (Intermediate 60%, Greater and Chaos 10%)."
+   ],
+   "unknown": "Nobody has published the odds yet: how often a catalyst changes the stats, by how much, or how often a scroll catalyst upgrades. We'll add them when players do.",
+   "src": ["https://meowdb.com/msclassic/item-db/520", "https://meowdb.com/msclassic/es/item-db/521", "https://meowdb.com/msclassic/item-db/2722", "https://meowdb.com/msclassic/item-db/2723"]
+  },
   "faq": [
+    ["What do crafting catalysts do in MapleStory Classic?", "Put one in the crafting window's catalyst slot. A weapon or armor catalyst gives a chance to change the finished item's bonus stats, for better or worse, and a scroll catalyst gives a chance at an Intermediate, Greater or Chaos scroll of the same kind. You get them from the six Lv 25 In My Own Right! crafting quests and from bosses like Stumpy and King Clang."],
     ["What is the best crafting profession in MapleStory Classic?", "It depends on your class. Bowmen need Woodcrafting because bows aren't sold in shops. Warriors and Thieves get the most from Smithing plus Weaponcrafting. Magicians get wands from Arcforge and robes from Tailoring. For pure leveling, Woodcrafting is the cheapest."],
     ["Can you learn every crafting profession?", "Yes. Any character can learn all six once they reach level 10, by doing each mentor's starter quest."],
     ["What is the max crafting level in Classic?", "Level 8 at launch. Each crafting level from 2 to 8 needs your character to be 5× that level, so crafting 8 needs character level 40."],

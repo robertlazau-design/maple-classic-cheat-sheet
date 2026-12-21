@@ -1,11 +1,11 @@
 {
-  "/": {"h": "693d3596b54737fd", "d": "2026-12-20"},
+  "/": {"h": "cca5640e8472648a", "d": "2026-12-20"},
   "/about/": {"h": "5ed8ce197d46a716", "d": "2026-12-07"},
   "/bosses/": {"h": "8e5f9a3cf832d01c", "d": "2026-12-15"},
   "/citizenship/": {"h": "d4355b5e71e18c6a", "d": "2026-12-20"},
   "/classic-rules/": {"h": "783218793156a809", "d": "2026-12-20"},
-  "/crafting/": {"h": "4ff4173905c385b4", "d": "2026-12-20"},
-  "/events/": {"h": "cd930afd7bce0f2e", "d": "2026-12-20"},
+  "/crafting/": {"h": "a4007aeea4b49813", "d": "2026-12-20"},
+  "/events/": {"h": "e8f6489ac6e07f3c", "d": "2026-12-20"},
   "/free-market/": {"h": "b592e5380dcf084f", "d": "2026-12-09"},
   "/guilds/": {"h": "60950f8cab792683", "d": "2026-12-20"},
   "/happyville/": {"h": "295f945c1050c292", "d": "2026-12-20"},
@@ -69,12 +69,12 @@
   "/quests/the-hearthkeeper/": {"h": "2fb7a2f147b84b99", "d": "2026-12-09"},
   "/quests/the-lantern-rite/": {"h": "47097991b85ca2b8", "d": "2026-12-09"},
   "/quests/the-lonely-light/": {"h": "fd3b23b3c57b1b8e", "d": "2026-12-09"},
-  "/quests/the-road-home/": {"h": "d831b7ace5b766ae", "d": "2026-12-20"},
+  "/quests/the-road-home/": {"h": "cb76c046c2e97fc0", "d": "2026-12-20"},
   "/quests/welcome-to-the-free-market/": {"h": "ed223624de556b36", "d": "2026-12-09"},
   "/quests/what-shumi-lost/": {"h": "d9a373b89d7ff394", "d": "2026-12-12"},
   "/quests/winter-in-the-hollow/": {"h": "05a55f1fd5a13753", "d": "2026-12-09"},
   "/roadmap/": {"h": "ca59709c5c329a17", "d": "2026-12-20"},
   "/secrets/": {"h": "91b1874abbb0f16b", "d": "2026-12-20"},
   "/tier-list/": {"h": "12b2eb8fe133221f", "d": "2026-12-20"},
-  "/updates/": {"h": "b1701741ffcca3a2", "d": "2026-12-20"}
+  "/updates/": {"h": "9baa1f7a77850f40", "d": "2026-12-20"}
 }

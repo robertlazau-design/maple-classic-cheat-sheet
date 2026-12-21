@@ -906,16 +906,25 @@ def build_crafting():
     # An FAQ entry can carry a third value, an anchor id (e.g. "amethyst" → /crafting/#amethyst); site.js opens it on arrival
     faq_id = lambda f: f' id="{e(f[2])}"' if len(f) > 2 else ""
     faq = "".join(f'<details class="faq"{faq_id(f)}><summary>{e(f[0])}</summary><p>{e(f[1])}</p></details>' for f in C["faq"])
+    # Catalysts (Dec 20): players search "catalyst classic maplestory" (Semrush, 1,900/mo) and the page never said the word
+    K = C["catalysts"]
+    krows = "".join(f'<tr><td data-th="Catalyst"><span class="rw">{gicon(n)}<b>{e(n)}</b></span></td><td data-th="Use it on">{e(u)}</td><td data-th="Where to get one">{e(w)}</td></tr>' for n, u, w in K["kinds"])
+    cats = (f'<h2 id="catalysts">⚗️ Crafting catalysts {conf("medium")}</h2><p>{e(K["intro"])}</p>'
+            f'<table class="tbl compact"><thead><tr><th>Catalyst</th><th>Use it on</th><th>Where to get one</th></tr></thead><tbody>{krows}</tbody></table>'
+            f'<ul style="margin-top:12px">{"".join(f"<li>{e(x)}</li>" for x in K["tips"])}</ul>'
+            f'<p>The quests are on the <a href="/quests/in-my-own-right-crafting-quests/">In My Own Right! guide</a>, the bosses on the <a href="/bosses/">boss page</a>, and every scroll grade in the <a href="/classic-rules/#scrolls">scroll simulator</a>.</p>'
+            f'<p class="muted">{e(K["unknown"])}</p>{srcs(K["src"])}')
     body = f"""<h1>MapleStory Classic Crafting Guide: What to Keep for Every Profession</h1>
 <p class="lede">Six professions, 290 launch recipes, and one rule: stop vendoring the wrong drops. Pick your profession and see exactly which items to hold on to, and which monsters drop them.</p>
 <p class="stamp"><b>✓ Checked {CHECKED}</b><span>Launch recipes, crafting levels 1 to 8. {conf(C["meta"]["confidence"])}</span></p>
-<div class="toc">{chips}<a href="#basics">How it works</a><a href="#faq">FAQ</a></div>
+<div class="toc">{chips}<a href="#basics">How it works</a><a href="#catalysts">Catalysts</a><a href="#faq">FAQ</a></div>
 <h2 id="never">🎒 Never sell these (every crafter needs them)</h2>
 <p>These show up across the most recipes and sell fast on the Free Market, so they're never wasted bag space.</p>
 <ul class="keep cols">{every}</ul>
 <h2 id="basics">📜 How crafting works in Classic</h2>
 <ul>{"".join(f"<li>{e(b)}</li>" for b in C["basics"])}</ul>
 <table class="tbl grades"><thead><tr><th>Crafting level</th><th>EXP to next</th><th>Character level needed</th></tr></thead><tbody>{lv}</tbody></table>
+{cats}
 {profs}
 <h2 id="faq">FAQ</h2>{faq}
 <p class="muted" style="margin-top:16px">{e(C["meta"]["note"])} Item and monster art from maplestory.io (classic sprites; a few Classic-only items use a stand-in icon).</p>
@@ -924,7 +933,7 @@ def build_crafting():
         {"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1]}} for f in C["faq"]]}
     side = '<div class="card"><h3>Professions</h3>' + "".join(f'<p><a href="#{p["id"]}">{p["emoji"]} {e(p["name"])}</a></p>' for p in C["professions"]) + "</div>"
     write("/crafting/", page("/crafting/", "MapleStory Classic Crafting Guide: What to Keep and Sell",
-                             "MapleStory Classic crafting: what to keep for Smithing, Weaponcrafting, Tailoring, Woodcrafting, Leatherworking and Arcforge, and where it drops.", body,
+                             "MapleStory Classic crafting: what to keep for Smithing, Weaponcrafting, Tailoring, Woodcrafting, Leatherworking and Arcforge, plus what catalysts do.", body,
                              crumbs=[("/", "Guide"), (None, "Crafting")], schema=schema, side_extra=side))
 
 G = load("guides.json")
@@ -1093,8 +1102,8 @@ def build_road_home():
     facts = "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in R["facts"])
     quick = "".join(f"<li>{e(x)}</li>" for x in R["quick"])
     stages = "".join(f'<li class="stage" id="stage-{i}"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3><p>{e(s["do"])}</p></div></li>' for i, s in enumerate(R["stages"], 1))
-    body = f"""<h1>The Road Home: MapleStory Classic Party Quest Guide</h1>
-<p class="lede">Forgotten Hollow's party quest, new on Dec 9. Get Zelya home through five stages in 45 minutes, then raid her house for furniture.</p>
+    body = f"""<h1>The Road Home: MapleStory Classic's Forgotten Hollow Party Quest</h1>
+<p class="lede">The Forgotten Hollow Party Quest (FHPQ), new on Dec 9. Get Zelya home through five stages in 45 minutes, then raid her house for furniture.</p>
 {guide_stamp("Nexon's Dec 9 and Dec 17 patch notes, plus launch-week party runs and the game files for the stages. ", CHECKED)}
 {POP_BTN}<div class="facts">{facts}</div>
 <div class="toc"><a href="#quick">30-second version</a><a href="#stages">Stages</a><a href="#rewards">Rewards</a><a href="#house">Zelya's house</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></div>
@@ -1110,9 +1119,9 @@ def build_road_home():
 <h2 id="faq">FAQ</h2>{faq_html(R["faq"])}"""
     side = ('<div class="card qside"><h3>At a glance</h3><p><b>Level:</b> 41+</p><p><b>Party:</b> 3 or 4</p><p><b>Start:</b> Moss Firefly, The Faded Threshold</p>'
             '<p><b>Channels:</b> Windia 10-14, Zenith 5-6</p><p><b>Time:</b> 45 minutes</p><p><a href="/party-quest/">KPQ guide →</a></p></div>')
-    title = "The Road Home: MapleStory Classic Party Quest Guide"
+    title = "The Road Home: MapleStory Classic Forgotten Hollow PQ Guide"  # Nexon's Dec 17 notes call it the Forgotten Hollow Party Quest
     write(path, page(path, title,
-                     "The Road Home party quest in MapleStory Classic: Lv 41+, 3-4 players, all five stages, the color puzzle, how to beat Darkwood, rewards and Zelya's house.", body,
+                     "The Road Home, MapleStory Classic's Forgotten Hollow party quest (FHPQ): Lv 41+, 3-4 players, every stage, the color puzzle, Darkwood and Zelya's house.", body,
                      crumbs=[("/", "Guide"), ("/quests/", "Quests"), (None, "The Road Home")], side_extra=side,
                      schema={"@context": "https://schema.org", "@type": "Article", "headline": title}))
 
@@ -1674,7 +1683,7 @@ def build_events():
         hsteps += f'<li class="stage"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3>{f"<div class=sprites>{art}</div>" if art else ""}<p>{e(s["do"])}</p></div></li>'
     maybe = "".join(rw(x) for x in Hw["maybe"])
     NP = news_parts()
-    body = f"""<h1>MapleStory Classic News, Events &amp; Patch Notes</h1>
+    body = f"""<h1>MapleStory Classic News, Updates, Events &amp; Patch Notes</h1>
 <p class="lede">What's on in Classic World right now, how to finish each event fast, every patch in plain words, and the dates that matter.</p>
 {guide_stamp("Nexon's notices, patch notes and Discord posts, plus community recaps and player guides. ", CHECKED)}
 <div class="toc"><a href="#launch">Right now</a><a href="#now">On now</a><a href="#events">Coming up</a><a href="#deadlines">Deadlines</a><a href="#happyville">Happyville</a><a href="#newyear">New Year</a><a href="#winterbox">Winter Box</a><a href="#patches">Patch notes</a><a href="#rules">Rule changes</a><a href="#past">Past events</a><a href="#faq">FAQ</a></div>
@@ -1719,7 +1728,7 @@ def build_events():
     side = ('<div class="card"><h3>On now</h3>' + "".join(f'<p><a href="#{ev["id"]}">{ev["emoji"]} {e(ev["name"])}</a> <span class="muted">{e(ev["when"])}</span></p>' for ev in V["now"])
             + '<h3>Coming up</h3>' + NP["side"]
             + '<h3>Ended</h3>' + "".join(f'<p><a href="#{ev["id"]}">{ev["emoji"]} {e(ev["name"])}</a></p>' for ev in V["past"]) + '<p><a href="#patches">Patch notes →</a></p></div>')
-    write("/events/", page("/events/", "MapleStory Classic News, Events & Patch Notes",
+    write("/events/", page("/events/", "MapleStory Classic News, Updates, Events & Patch Notes",
                            "MapleStory Classic news and events: the Dec 17 patch notes (v3.1.0) in plain words, Happyville to Jan 5, New Year's, Winter Boxes and every key deadline.", body,
                            crumbs=[("/", "Guide"), (None, "Events & patch notes")], schema=faq_schema(NP["faq"] + V["faq"]), side_extra=side))
 
@@ -1921,7 +1930,7 @@ def main():
             g.write(base64.b64decode(f.read()))
     build_home(); build_leveling(); build_jobs(); build_tiers(); build_crafting(); build_bosses(); build_kpq(); build_guilds(); build_road_home(); build_quests(); build_quest_pages(); build_money(); build_prices(); build_citizenship(); build_events(); build_happyville(); build_roadmap(); build_market(); build_updates(); build_adv(); build_secrets(); build_rules(); build_static(); build_go()
     idx = [{"t": "Home: pick your class and level", "u": "/", "k": "page"}, {"t": "Leveling guide: where to train, Lv 1–100", "u": "/leveling/", "k": "page", "x": "grind spots training route leveling guide"},
-           {"t": "Builds: all 10 jobs", "u": "/jobs/", "k": "page"}, {"t": "Tier list: best class for you", "u": "/tier-list/", "k": "page", "x": "best class ranking grinding bossing party beginner"}, {"t": "EXP calculator: time to next level", "u": "/leveling/#exp", "k": "Tool", "x": "exp table hours level 100 calculator tools"}, {"t": "Scroll simulator", "u": "/classic-rules/#scrolls", "k": "Tool", "x": "scroll chaos intermediate lesser greater success rate tools"}, {"t": "What's new", "u": "/updates/", "k": "page", "x": "changelog updates patch"}, {"t": "Crafting: what to keep for each profession", "u": "/crafting/", "k": "page", "x": "crafting smithing weaponcrafting tailoring woodcrafting leatherworking arcforge ore screw leather keep sell"}, {"t": "Job up: 1st and 2nd job advancement", "u": "/job-advancement/", "k": "page"},
+           {"t": "Builds: all 10 jobs", "u": "/jobs/", "k": "page"}, {"t": "Tier list: best class for you", "u": "/tier-list/", "k": "page", "x": "best class ranking grinding bossing party beginner"}, {"t": "EXP calculator: time to next level", "u": "/leveling/#exp", "k": "Tool", "x": "exp table hours level 100 calculator tools"}, {"t": "Scroll simulator", "u": "/classic-rules/#scrolls", "k": "Tool", "x": "scroll chaos intermediate lesser greater success rate tools"}, {"t": "What's new", "u": "/updates/", "k": "page", "x": "changelog updates patch"}, {"t": "Crafting: what to keep for each profession", "u": "/crafting/", "k": "page", "x": "crafting smithing weaponcrafting tailoring woodcrafting leatherworking arcforge ore screw leather keep sell catalyst catalysts stimulator"}, {"t": "Job up: 1st and 2nd job advancement", "u": "/job-advancement/", "k": "page"},
            {"t": "Secrets: hidden maps and jump quests", "u": "/secrets/", "k": "page"}, {"t": "Rules: scrolls, EXP, crafting, mesos", "u": "/classic-rules/", "k": "page"}]
     MAIN_STAT = {"warrior": "str strength", "magician": "int intelligence mage wizard", "bowman": "dex dexterity archer", "thief": "luk luck"}
     for c, j in ALLJOBS:
@@ -1949,7 +1958,7 @@ def main():
             {"t": "Bosses: respawn timers and drops", "u": "/bosses/", "k": "page", "x": "boss timer respawn drops"},
             {"t": "KPQ: Kerning City Party Quest guide", "u": "/party-quest/", "k": "page", "x": "kpq party quest cloto coupons king slime squishy shoes combos"},
             {"t": "The Road Home party quest (Lv 41+)", "u": "/quests/the-road-home/", "k": "Party quest", "d": "Moss Firefly, The Faded Threshold · 3-4 players · Windia Ch 10-14, Zenith Ch 5-6",
-             "x": "road home zelya pq party quest forgotten hollow moss firefly light for the road darkwood firefly earrings faded threshold", "lo": 41, "hi": 100},
+             "x": "road home zelya pq fhpq party quest forgotten hollow moss firefly light for the road darkwood firefly earrings faded threshold", "lo": 41, "hi": 100},
             {"t": "Guilds: how to make one and what it costs", "u": "/guilds/", "k": "page", "x": "guild guilds mariel inky emblem guild tag lith harbor create make join expand members ranks master officer dormant"},
             {"t": "Happyville guide: the Christmas event (to Jan 5)", "u": "/happyville/", "k": "Event", "x": "happyville christmas xmas maplemas rooney cliff rudolph lost rudolph horn red nose snowman snowball socks tree decorate maple claws furniture box torr antlers"},
             {"t": "MapleStory Classic roadmap: what's next", "u": "/roadmap/", "k": "page", "d": "Every update so far and what Nexon has announced next", "x": "roadmap road map upcoming next update future 3rd job third job ossyria el nath orbis ludibrium archon raid level cap 2027 timeline"},
