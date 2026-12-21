@@ -27,11 +27,12 @@ PLAYER_ASK = {"id": "2026-12-04-amethyst", "until": "2026-12-18", "q": "Who drop
 SEASON = {"id": "maplemas", "from": "2026-12-09T08:00:00Z", "until": "2027-01-06T00:00:00Z", "event": "Happyville, New Year and Winter Boxes"}
 # Most visitors read on a computer next to the game, so walkthroughs and the leveling route can open in a narrow side window. site.js shows it on wide screens only.
 POP_BTN = '<p class="pop-row" data-pop-row data-pagefind-ignore hidden><button type="button" class="btn btn-ghost sm" data-pop>⧉ Pop out next to the game</button><span class="muted">Opens this page in a small window you can park beside MapleStory.</span></p>'
-CHECKED = "Dec 9, 2026"
-CHECKED_ISO = "2026-12-09"
-# Pages re-checked since CHECKED without a new patch (Dec 14: bosses, KPQ, The Road Home). Using it per page keeps the other pages' dates honest.
+CHECKED = "Dec 20, 2026"
+CHECKED_ISO = "2026-12-20"
+# Pages re-checked since the last patch without a new one (Dec 14: bosses, KPQ). Using it per page keeps the other pages' dates honest.
 RECHECKED = "Dec 14, 2026"
-DATA_NOTE = "Patch notes through Dec 9 (v3.0.0) and launch data"
+DATA_NOTE = "Patch notes through Dec 17 (v3.1.0) and launch data"
+PRIVACY_UPDATED = "Dec 9, 2026"  # the privacy policy's own date: change it only when the policy text changes, not with CHECKED
 WEB3FORMS_KEY = os.environ.get("WEB3FORMS_KEY", "").strip()  # set in Vercel > Settings > Environment Variables; empty = feedback opens an email instead
 
 def load(n):
@@ -546,7 +547,7 @@ def build_home():
                        "Rooney in Ellinia gets you in, and it runs until Jan 5 (3:59 PM PST).</p></div>"
                        '<a class="btn btn-primary" href="/happyville/">The Happyville guide →</a></section>\n') if SEASON else ""
     classes = "".join(f'<button type="button" class="cls" data-cls="{e(c["id"])}" aria-pressed="false"><img src="{API}/npc/{IMG["classNpc"][c["id"]][0]}/render/stand" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>{e(c["name"])}</b></button>' for c in JOBS["classes"])
-    body = f'''<a class="newsbar" href="/events/#deadlines"><span class="nb-dot" aria-hidden="true"></span><b>Dec 17: servers down 5 to 10 AM PST for a small patch (v3.1.0)</b><span>What's coming up →</span></a>
+    body = f'''<a class="newsbar" href="/events/#p2026-12-17"><span class="nb-dot" aria-hidden="true"></span><b>Dec 17 patch: The Road Home needs 75 Glowing Dust, Darkwood hits softer</b><span>Patch notes →</span></a>
 {mm_card}{deadline_bar()}
 <section class="run" id="run" aria-labelledby="runh">
 <h2 id="runh">Your run</h2>
@@ -1094,7 +1095,7 @@ def build_road_home():
     stages = "".join(f'<li class="stage" id="stage-{i}"><span class="sn">{i}</span><div><h3>{e(s["title"])}</h3><p>{e(s["do"])}</p></div></li>' for i, s in enumerate(R["stages"], 1))
     body = f"""<h1>The Road Home: MapleStory Classic Party Quest Guide</h1>
 <p class="lede">Forgotten Hollow's party quest, new on Dec 9. Get Zelya home through five stages in 45 minutes, then raid her house for furniture.</p>
-{guide_stamp("Nexon's Dec 9 patch notes, plus launch-week party runs and the game files for the stages. ", RECHECKED)}
+{guide_stamp("Nexon's Dec 9 and Dec 17 patch notes, plus launch-week party runs and the game files for the stages. ", CHECKED)}
 {POP_BTN}<div class="facts">{facts}</div>
 <div class="toc"><a href="#quick">30-second version</a><a href="#stages">Stages</a><a href="#rewards">Rewards</a><a href="#house">Zelya's house</a><a href="#tips">Tips</a><a href="#faq">FAQ</a></div>
 <h2 id="quick">The 30-second version {conf("high")}</h2><ol class="musts">{quick}</ol>
@@ -1719,7 +1720,7 @@ def build_events():
             + '<h3>Coming up</h3>' + NP["side"]
             + '<h3>Ended</h3>' + "".join(f'<p><a href="#{ev["id"]}">{ev["emoji"]} {e(ev["name"])}</a></p>' for ev in V["past"]) + '<p><a href="#patches">Patch notes →</a></p></div>')
     write("/events/", page("/events/", "MapleStory Classic News, Events & Patch Notes",
-                           "MapleStory Classic news and events: the Dec 9 patch notes in plain words, Happyville to Jan 5, New Year's, Winter Boxes, daily gifts and key deadlines.", body,
+                           "MapleStory Classic news and events: the Dec 17 patch notes (v3.1.0) in plain words, Happyville to Jan 5, New Year's, Winter Boxes and every key deadline.", body,
                            crumbs=[("/", "Guide"), (None, "Events & patch notes")], schema=faq_schema(NP["faq"] + V["faq"]), side_extra=side))
 
 def build_happyville():
@@ -1738,7 +1739,7 @@ def build_happyville():
     title = "MapleStory Classic Happyville Guide: Christmas Event"
     body = f"""<h1>Happyville Guide: MapleStory Classic's Christmas Event</h1>
 <p class="lede">Christmas is back in Classic World until Jan 5. Here's how to get into Happyville, every quest and what it pays, what your socks buy, and the New Year's and Winter Box events that follow.</p>
-{guide_stamp("Nexon's Dec 9 patch notes (updated Dec 9). ", CHECKED)}
+{guide_stamp("Nexon's Dec 9 and Dec 17 patch notes. ", CHECKED)}
 {POP_BTN}<div class="facts">{tiles(HV["facts"])}</div>
 <div class="toc"><a href="#start">30-second version</a><a href="#schedule">Daily &amp; weekly</a><a href="#walkthrough">Step by step</a><a href="#socks">Sock shop</a><a href="#furniture">Furniture Box</a><a href="#expiry">What expires when</a><a href="#newyear">New Year</a><a href="#winterbox">Winter Box</a><a href="#faq">FAQ</a></div>
 <h2 id="start">The 30-second version {conf("high")}</h2><ol class="musts">{"".join(f"<li>{e(x)}</li>" for x in HV["quick"])}</ol>
@@ -1879,7 +1880,7 @@ def build_static():
 <h2>Found a mistake?</h2><p>Classic is new and numbers change with patches. Email <a href="mailto:robertlazau@gmail.com?subject=Maple%20Classic%20Guide%20fix">robertlazau@gmail.com</a> with what you saw in game and we'll fix it.</p>
 <h2>Not affiliated with Nexon</h2><p>This is an unofficial fan site. MapleStory and related names are trademarks of Nexon Korea Corporation and Nexon America Inc.</p>'''
     write("/about/", page("/about/", "About & Sources | Maple Classic Guide", "Where the Maple Classic Guide gets its MapleStory Classic data, how we mark what's confirmed, and how to send us a fix. No ads, kept alive by players.", about, crumbs=[("/", "Guide"), (None, "About")]))
-    priv = f'''<h1>Privacy policy</h1><p>Last updated {CHECKED}.</p>
+    priv = f'''<h1>Privacy policy</h1><p>Last updated {PRIVACY_UPDATED}.</p>
 <p>This site doesn't ask for accounts. Your last job and level in the "Your run" picker, your quest ticks, and whether you turned game sounds on or the holiday snow off are saved only in your own browser. The snow and confetti effects are free open-source code served from this site, not from anyone else's server.</p>
 <h2>Analytics</h2><p>We use Vercel Web Analytics to count page views and a few anonymous taps, like the coffee button and "Was this page right?". The coffee button first opens a short page on this site, so the tap counts as one page view, then sends you on to Buy Me a Coffee. Vercel Speed Insights measures how fast pages load on some visits. Neither uses cookies or tracks you across sites, and neither records what you type.</p>
 <h2>Fixes and questions</h2><p>When you send something with "Something's off", your message and the page you were on reach us through Web3Forms, a form service. Adding your email is optional. If you add it, we use it only to answer you.</p>
