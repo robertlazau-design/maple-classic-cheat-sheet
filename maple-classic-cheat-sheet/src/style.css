@@ -1052,7 +1052,7 @@ main details[open]{border-image-source:var(--win-maple)}
 .rw{background:none;border-radius:0;padding:2px 10px 2px 0}
 .kp .ic,.rw .ic,.pc-ic{border-image-width:8px}
 .facts.stats .hot{border-image-source:var(--btn)}
-figure.mini{padding:10px}figure.mini img.mm{border-radius:0;image-rendering:pixelated}
+figure.mini{padding:10px}figure.mini img.mm{margin-inline:auto}figure.mini figcaption{text-align:center}figure.mini img.mm{border-radius:0;image-rendering:pixelated}
 .finder select,.finder input,.search-box input,.fb-form textarea,.fb-form input[type=email],.tool-grid input,.tool-grid select,.lvpick input,#pc-q,.gpick select,.hc-in input{border-radius:0;border:3px solid #6a4a30;background:#180e08}
 
 /* buttons */
@@ -1136,8 +1136,8 @@ a.card:hover,.pick:hover{box-shadow:none;filter:brightness(1.1)}
   .route li>.pics{grid-row:1/-1;align-self:start;max-width:300px;gap:0}
   .route li>.pics figure.mini img.mm{max-height:150px}
 }
-.route .pics .sprites{position:relative;justify-content:center;padding:14px 10px 12px;min-width:190px}
-.route .pics .sprites::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15px;background:var(--ground) center top/288px 120px repeat-x;image-rendering:pixelated}
+.route .pics .sprites{position:relative;justify-content:center;padding:14px 10px 21px;min-width:190px}
+.route .pics .sprites::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:var(--ground) center top/288px 120px repeat-x;image-rendering:pixelated}
 .gauge{border-radius:0;height:9px;background:#180e08;box-shadow:0 0 0 2px #543c29}.gauge i{border-radius:0;background:linear-gradient(180deg,#ffe27a 0 33%,#f5a623 33% 72%,#c96f0c 72%)}
 
 /* snow and numbers */
@@ -1158,7 +1158,7 @@ a.card:hover,.pick:hover{box-shadow:none;filter:brightness(1.1)}
 .boss{overflow:visible}.boss-art{background:var(--ground) center bottom -84px/288px 120px repeat-x;image-rendering:pixelated}
 .boss.future .boss-art{background:var(--ground) center bottom -84px/288px 120px repeat-x}
 .boss-art img.big{filter:none}
-.boss-art{align-self:start;place-items:end center;height:236px;min-height:0;padding:0 12px 34px}
+.boss-art{margin:5px 0 0 5px;align-self:start;place-items:end center;height:236px;min-height:0;padding:0 12px 34px}
 @media (min-width:760px){.boss-art{position:sticky;top:92px}}
 .boss-art img.big.rotten{filter:hue-rotate(70deg) saturate(.75) brightness(.85)}
 .tldr{border-radius:0;clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
@@ -1167,7 +1167,7 @@ a.card:hover,.pick:hover{box-shadow:none;filter:brightness(1.1)}
 .more-box{border-radius:0;border-top:4px solid var(--line)}
 .more-grid a{border-radius:0}
 .site-f{background:var(--bg);padding-top:0}
-.site-f::before{content:"";display:block;height:250px;margin-bottom:22px;background:var(--ground) center bottom/288px 120px repeat-x,var(--hills) 40% bottom 78px/1080px 330px repeat-x;image-rendering:pixelated}
+.site-f::before{content:"";display:block;height:298px;margin:-60px 0 22px;background:var(--ground) center bottom/288px 120px repeat-x,var(--hills) left 40% bottom 78px/720px 220px repeat-x;image-rendering:pixelated}
 
 @media (max-width:899px){
   .hero{padding-top:20px;background:var(--hills) center bottom 52px/900px 275px repeat-x}
