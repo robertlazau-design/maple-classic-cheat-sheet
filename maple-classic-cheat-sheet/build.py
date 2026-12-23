@@ -264,7 +264,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/pixelify-mcg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script>try{{if(!sessionStorage.getItem("mccs-drawn")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{document.documentElement.classList.add("draw-logo");sessionStorage.setItem("mccs-drawn","1")}}}}catch(e){{}}</script>
 {season_js()}<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>

@@ -109,7 +109,7 @@ Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, p
 
 | Effect | Where | How |
 |---|---|---|
-| Pixel headings | h1 and h2 only | Pixelify Sans (OFL, `src/fonts/pixelify-sans-latin.woff2`, license next to it), preloaded. Its `unicode-range` leaves out digits so numbers fall back to Nunito (its 5 reads like an S); small text stays Nunito (its C reads like an O). |
+| Pixel headings | h1, h2 and big numbers | `src/fonts/pixelify-mcg.woff2` ("MCG Pixel"), preloaded: Pixelify Sans Bold (OFL, license next to it) with C, G, B, E, F, S, T, e, f, s, the parentheses and most digits redrawn so they read (Dec 22). Small text stays Nunito. |
 | Level bands + EXP bars | /leveling/ route cards | `route_li()` adds `b1`-`b4` (green <30, maple <60, gold <80, red 80+) and a `.xpbar` (fill = levels 1 to `from`, bright segment = the spot's own range). |
 | Game-window frames | route cards and Your run | bevelled border plus a title-bar strip in the band color (`::before`/`::after`). |
 | Walking sprites | any card with a mob sprite, mouse only | swaps `/render/stand` for `/render/move` on hover, only after the walking GIF has loaded (the `onerror="this.remove()"` images would vanish otherwise). |
@@ -120,6 +120,13 @@ Robert picked these from his cinema-pass kit (RobertLazau.com and Kyree Films, p
 | Scroll reveals | cards below the fold | IntersectionObserver arms only cards below the fold at load; skipped for #anchors, reload, back/forward, reduced motion and bots/headless browsers. |
 | Page cross-fades | every page | `@view-transition { navigation: auto }` (browsers without it just load the page). |
 | Game sounds | header speaker button | Web Audio, OFF until turned on (`mccs-sfx`): tick on a quest step, chime on quest done and level-up milestones, hop when you poke a hero monster. |
+
+**Game-window refresh (Dec 22).** Robert wants the current look kept and sharpened, sprites and all, never a redesign (he passed on four redesign mockups that day). It's one block at the end of `src/style.css`, styling only, so it re-dates no page:
+
+- **Windows.** Boxes, buttons, tags and insets get pixel-stepped corners from `border-image` SVGs held in variables: `--win` (plus `-maple`, `-green`, `-gold`, `-red`), `--slot` for insets, `--btn` / `--btn2` / `--btn-tip` for buttons. A new component needs `background:none;border:4px solid transparent;border-image:var(--win) 16 fill/16px/0 stretch;border-radius:0`.
+- **Ground.** `--ground`, `--ledge`, `--hills` and `--cap` are original pixel tiles (PNG data URIs). `.maplemas` swaps grass for snow, so the season switch covers it. Sprites stand on the ground in the hero, class picker, route cards and boss cards, and on top of the home tiles.
+- **Emoji.** `src/fonts/pixel-emoji.woff2` ("MCG Emoji", first in `--font`) draws 110 emoji as pixel art, so no page needs editing. Art: SerenityOS (BSD 2-Clause, `src/vendor/pixel-emoji-LICENSE.txt`). An emoji outside its `unicode-range` falls back to the visitor's own.
+- **Share image.** `src/og.png` matches the look and has no Nexon art in it.
 
 **Seasons (Maplemas, Dec 5).** `SEASON` at the top of build.py sets a date window (UTC). A tiny `<head>` script (`season_js()`) adds `html.maplemas` before paint while the visitor's clock is inside it, so the look switches on and off by itself with no deploy. `?maplemas=1` previews it for that tab (`=0` turns it off; kept in sessionStorage `mccs-season`). Maplemas runs Dec 9 (00:00 Pacific) to Jan 5, 23:59 UTC, when Happyville closes (Nexon's Dec 9 patch notes). It adds:
 
