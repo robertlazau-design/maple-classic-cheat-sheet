@@ -13,7 +13,11 @@ NAME = "Maple Classic Guide"
 COFFEE = "https://buymeacoffee.com/goldenboypro"  # your Buy Me a Coffee link, e.g. "https://buymeacoffee.com/yourname". Empty = hidden.
 COFFEE_GO = "/go/coffee/"  # coffee buttons go through this page so Web Analytics counts the tap as a pageview (custom events need Vercel Pro)
 # The tip ask names the next thing players are waiting for. Update it after each patch; past "until" it falls back to the plain ask.
-TIP_ASK = {"until": "2026-12-31", "head": "Next up: King Clang's drops and the Road Home puzzles.", "text": "A coffee helps us fill them in as players find them, and get New Year's ready by Dec 31. The guide has no ads and runs on players."}
+# TIP_ASK sits in every guide's <main>, so any change to what it prints re-dates about 76 pages. Its text is frozen until the Jan 9 pilot
+# read-out, and "until" was moved from Dec 31 to Jan 9 so a deploy in early January doesn't swap it by itself. The home page and /events/
+# aren't in the pilot, so they show TIP_NOW instead (Dec 27).
+TIP_NOW = {"until": "2027-01-05","head": "Next up: Winter Boxes, then the 3rd job test server.", "text": "A coffee helps us keep every date and guide current. The guide has no ads and runs on players."}
+TIP_ASK = {"until": "2027-01-09","head": "Next up: King Clang's drops and the Road Home puzzles.", "text": "A coffee helps us fill them in as players find them, and get New Year's ready by Dec 31. The guide has no ads and runs on players."}
 TIP_PLAIN = {"head": "No ads. Powered by players.", "text": "If this page helped, a coffee keeps the guide free and updated every patch."}
 # "We hear you" bubble: answers a question a player sent through the fix form, on every page until "until" (site.js also checks the date).
 # The fix form's email box is optional, so this bubble reaches players who left it blank. Give a new question a new "id": site.js remembers
@@ -306,8 +310,9 @@ def coffee_btn(big=False):
     if not COFFEE: return ""
     return f'<a class="coffee{" big" if big else ""}" href="{COFFEE_GO}" target="_blank" rel="noopener nofollow">☕ Buy me a coffee</a>'
 
-def tip_ask():
-    return TIP_ASK if TODAY <= TIP_ASK["until"] else TIP_PLAIN
+def tip_ask(ask=None):
+    ask = ask or TIP_ASK
+    return ask if TODAY <= ask["until"] else TIP_PLAIN
 
 def ask_data(path):
     """The "We hear you" bubble's data (src/site.js shows it once per visitor). Empty once PLAYER_ASK is None or past its date."""
@@ -547,7 +552,10 @@ def build_home():
                        "Rooney in Ellinia gets you in, and it runs until Jan 5 (3:59 PM PST).</p></div>"
                        '<a class="btn btn-primary" href="/happyville/">The Happyville guide →</a></section>\n') if SEASON else ""
     classes = "".join(f'<button type="button" class="cls" data-cls="{e(c["id"])}" aria-pressed="false"><img src="{API}/npc/{IMG["classNpc"][c["id"]][0]}/render/stand" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>{e(c["name"])}</b></button>' for c in JOBS["classes"])
-    body = f'''<a class="newsbar" href="/events/#p2026-12-17"><span class="nb-dot" aria-hidden="true"></span><b>Dec 17 patch: The Road Home needs 75 Glowing Dust, Darkwood hits softer</b><span>Patch notes →</span></a>
+    # News bar: New Year's leads until it ends (site.js hides anything with data-dl once its data-left date passes), then the patch bar under it
+    # shows again. style.css keeps the patch bar hidden while the New Year's one is up, so there's only ever one.
+    body = f'''<a class="newsbar nb-first" data-dl href="/happyville/#newyear"><span class="nb-dot" aria-hidden="true"></span><b>New Year's event, Dec 30 (4 PM PST) to Jan 1: free fireworks, and +27 fame for 100,000 mesos</b><span hidden data-left="2027-01-01T23:59:00Z"></span><span>The guide →</span></a>
+<a class="newsbar" href="/events/#p2026-12-17"><span class="nb-dot" aria-hidden="true"></span><b>Dec 17 patch: The Road Home needs 75 Glowing Dust, Darkwood hits softer</b><span>Patch notes →</span></a>
 {mm_card}{deadline_bar()}
 <section class="run" id="run" aria-labelledby="runh">
 <h2 id="runh">Your run</h2>
@@ -560,7 +568,7 @@ def build_home():
 <script type="application/json" id="finder-data">{json.dumps(fdata).replace("</", "<\\/")}</script></section>
 <script type="application/json" id="wn-data">{json.dumps(whatsnew_data(), ensure_ascii=False).replace("</", "<\\/")}</script>
 <h2>Don't be that guy</h2><ol class="musts">{"".join(f"<li>{e(m)}</li>" for m in musts)}</ol>
-{tipjar_box("big") if COFFEE else ""}
+{tipjar_box("big", TIP_NOW) if COFFEE else ""}
 <h2>Everything else</h2><div class="grid tiles">{"".join(f'<a class="card" href="{h}"><div class="icon">{_img(f"{API}/{ic}/render/stand", "", "")}</div><h3>{t}</h3><p>{d}</p></a>' for h, t, d, ic in cards)}</div>
 <div class="facts" style="margin-top:28px"><div><b>Lv 100</b><span>Level cap</span></div><div><b>1st + 2nd job</b><span>3rd job planned for 2027</span></div><div><b>Victoria Island</b><span>Plus Maple Island; no Ossyria yet</span></div><div><b>7,000 NX</b><span>Per AP or SP reset</span></div></div>
 <details style="margin-top:20px"><summary>What's different in Classic (60-second version)</summary><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in JOBS["classicChanges"][:8])}</ul></details>'''
@@ -813,8 +821,8 @@ def tipjar(path):
     if not COFFEE or path in ("/", "/404", "/privacy/", "/about/", "/events/"): return ""  # /events/ shows it next to the patch notes instead
     return tipjar_box()
 
-def tipjar_box(cls="slim"):
-    t = tip_ask()
+def tipjar_box(cls="slim", ask=None):
+    t = tip_ask(ask)
     return f'<div class="tipjar {cls}"><div><b>{e(t["head"])}</b><span>{e(t["text"])}</span></div>{coffee_btn(cls != "slim")}</div>'
 
 def feedback(path):
@@ -1524,7 +1532,7 @@ def build_prices():
 </div>
 <p class="muted" style="margin-top:10px">Tapping a price button opens that site and copies the item name, so you can paste it straight into their search.</p>
 <h2 id="farms">Money farms right now 💰</h2>
-<p class="lede" style="margin-top:0">Picked {e(P["week"])}. These mobs drop the items selling for the most, and you can reach them early. We re-check them on the 1st and 15th of each month.</p>
+<p class="lede" style="margin-top:0">Picked {e(P["week"])}. These mobs dropped the items selling for the most that day, and you can reach them early. The Dec 9 and Dec 17 patches changed some training maps since, so check an item's live price above before you farm it.</p>
 <ol class="farms">{farms}</ol>
 <p class="go-credit">{e(P["note"])} Prices: <a href="{P["sourceUrl"]}" target="_blank" rel="noopener">{e(P["source"])}</a>, usual sold price over the last 24 hours on {e(P["week"])}.</p>
 <h2 id="list">The prices we track, most valuable first</h2>
@@ -1685,7 +1693,7 @@ def build_events():
     NP = news_parts()
     body = f"""<h1>MapleStory Classic News, Updates, Events &amp; Patch Notes</h1>
 <p class="lede">What's on in Classic World right now, how to finish each event fast, every patch in plain words, and the dates that matter.</p>
-{guide_stamp("Nexon's notices, patch notes and Discord posts, plus community recaps and player guides. ", CHECKED)}
+{guide_stamp("Nexon's notices through Dec 23 and patch notes, plus Discord posts, community recaps and player guides. ", "Dec 27, 2026")}
 <div class="toc"><a href="#launch">Right now</a><a href="#now">On now</a><a href="#events">Coming up</a><a href="#deadlines">Deadlines</a><a href="#happyville">Happyville</a><a href="#newyear">New Year</a><a href="#winterbox">Winter Box</a><a href="#patches">Patch notes</a><a href="#rules">Rule changes</a><a href="#past">Past events</a><a href="#faq">FAQ</a></div>
 <h2 id="launch">The 30-second version</h2><div class="facts">{NP["facts"]}</div>
 <ol class="musts" style="margin-top:16px">{NP["tips"]}</ol>
@@ -1695,7 +1703,7 @@ def build_events():
 {happy}
 <h2 id="patches">Patch notes since Founder's Access</h2><p class="muted" style="margin-bottom:6px">Newest first, in our words. Nexon's own notices are linked under the list.</p>{NP["patches"]}
 {NP["src"]}
-{_pf_skip(tipjar_box()) if COFFEE else ""}
+{_pf_skip(tipjar_box(ask=TIP_NOW)) if COFFEE else ""}
 <h2 id="rules">Rule changes worth knowing</h2><ul>{NP["rules"]}</ul>
 <h2 id="past">Past events</h2><p>The New Journey Begins ended Dec 16, Moon Bunny on Dec 9 (both at 23:59 UTC, 3:59 PM PST), Thanksgiving on Dec 8 and the launch events on Nov 18. We're keeping the guides in case Nexon brings them back.</p><div class="grid">{past}</div>
 <h2 id="newjourney">The New Journey Begins 🎁</h2><div class="npcs">{npc_img(9010000, "Maple Administrator")}</div>
