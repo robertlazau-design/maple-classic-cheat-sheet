@@ -661,8 +661,9 @@
   ]
  },
  "deadlines": [
-  {"what": "Mystery Hair and Face Coupons and the Mystery Fashion Crate leave the Cash Shop", "when": "Dec 23, 07:59 UTC", "end": "2026-12-23T07:59:00Z"},
-  {"what": "Last day for the Holiday Store Permit and the Holiday Mystery Fashion Crate", "when": "Dec 30, 07:59 UTC", "end": "2026-12-30T07:59:00Z"},
+  {"what": "Last day for the Holiday Store Permit, the Holiday Mystery Fashion Crate and the current Mystery Hair and Face styles", "when": "Dec 30, 07:59 UTC", "end": "2026-12-30T07:59:00Z"},
+  {"what": "The current Mystery Fashion Crate (Seraphim and Puffram outfits) leaves the Cash Shop", "when": "Jan 6, 07:59 UTC", "end": "2027-01-06T07:59:00Z"},
+  {"what": "Season 1 Aurora Stamps expire. That's Jan 12, 11:59 PM PST, so spend them first", "when": "Jan 13, 07:59 UTC", "end": "2027-01-13T07:59:00Z"},
   {
    "what": "Happyville closes: spend your Magic Christmas Socks",
    "when": "Jan 5, 23:59 UTC",
