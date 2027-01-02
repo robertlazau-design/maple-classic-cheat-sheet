@@ -811,7 +811,7 @@
     if (kind === "tick") tone(a, "square", 1320, t, 0.05, 0.035);
     else if (kind === "hop") tone(a, "square", 330, t, 0.16, 0.05, 990);
     else if (kind === "blip") tone(a, "square", 880, t, 0.09, 0.06, 1320);
-    else if (kind === "quest" && xmas) { [0, 0.14, 0.28].forEach(function (d, i) { tone(a, "square", 659.25, t + d, i === 2 ? 0.3 : 0.11, 0.06); }); [2637, 3136, 3520].forEach(function (f, i) { tone(a, "sine", f, t + 0.02 + i * 0.06, 0.3, 0.02); }); } // "Jin-gle bells" plus a little sleigh-bell shimmer
+    else if (kind === "quest" && party) { [[523.25, 0, 0.14], [698.46, 0.16, 0.2], [698.46, 0.38, 0.09], [698.46, 0.48, 0.14], [880, 0.64, 0.34]].forEach(function (n) { tone(a, "square", n[0], t + n[1], n[2], 0.06); }); } // the first five notes of "Auld Lang Syne"
     else if (kind === "quest") { [659.25, 783.99, 1046.5].forEach(function (f, i) { tone(a, "square", f, t + i * 0.08, 0.13, 0.06); }); }
     else if (kind === "level") { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(a, "square", f, t + i * 0.07, 0.12, 0.07); }); tone(a, "square", 1567.98, t + 0.3, 0.28, 0.05); }
   }
@@ -897,50 +897,66 @@
     document.addEventListener("transitionend", function (e) { if (e.target.classList && e.target.classList.contains("rv-in")) e.target.classList.remove("rv", "rv-in"); });
   }
 
-  // ==== Maplemas: <html class="maplemas"> is set in <head> (SEASON in build.py: Dec 9 to Jan 5, or ?maplemas=1) ==========
-  // Falling snow (vendor/snowflakes.min.js, MIT) and a confetti burst when you finish a quest or hit a level milestone
-  // (vendor/confetti.min.js, ISC). Both load only in season, only when needed, never in the pop-out window and never for
-  // reduced motion. The snowflake button in the header turns the snow off and remembers it (mccs-snow).
-  var xmas = document.documentElement.classList.contains("maplemas");
-  var snow = null;
+  // ==== New Year: <html class="newyear"> is set in <head> (SEASON in build.py: to Jan 10, or ?newyear=1) ==========
+  // Pixel fireworks in the home page sky, and a confetti burst when you finish a quest or hit a level milestone. Both use
+  // vendor/confetti.min.js (ISC), loaded only in season, only when needed, never in the pop-out window and never for reduced
+  // motion. The fireworks button in the header turns them off and remembers it (mccs-fireworks).
+  var party = document.documentElement.classList.contains("newyear");
+  var FW = [["#f0c45e", "#f6f1ea"], ["#b3a4ff", "#f6f1ea"], ["#7fe0d0", "#f0c45e"], ["#ff9fb5", "#f6f1ea"]];
   function loadJs(src, cb) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = cb; document.head.appendChild(s); }
-  function snowWanted() { return xmas && !calm && !popped && store.get("mccs-snow") !== false; }
-  function snowStart() {
-    if (!snowWanted()) return;
-    if (snow) { snow.show(); snow.start(); return; }
-    var small = mq("(max-width: 760px)") || mq("(pointer: coarse)");
-    loadJs("/vendor/snowflakes.min.js", function () {
-      if (!window.Snowflakes || snow || !snowWanted()) return;
-      // zIndex 30: above the page, below the tab bar (40), the floating windows (46+) and toasts (60)
-      snow = new window.Snowflakes({ color: "#f6f1ea", count: small ? 14 : 26, minOpacity: 0.45, maxOpacity: 0.95, minSize: 9, maxSize: 21, speed: 0.6, wind: true, rotation: true, zIndex: 30 });
-    });
+  function fwWanted() { return party && !calm && !popped && store.get("mccs-fireworks") !== false; }
+  function withConfetti(fn) { if (window.confetti) fn(); else loadJs("/vendor/confetti.min.js", function () { if (window.confetti) fn(); }); }
+  function burst(shoot, x, y, more) {
+    shoot(Object.assign({ particleCount: 44, spread: 360, startVelocity: 15, decay: 0.92, gravity: 0.45, ticks: 85, scalar: 0.62, flat: true, shapes: ["square"],
+                          colors: FW[Math.floor(Math.random() * FW.length)], origin: { x: x, y: y }, disableForReducedMotion: true }, more));
   }
-  function snowStop() { if (snow) { snow.stop(); snow.hide(); } }
   function celebrate() {
-    if (!xmas || calm) return;
-    var fire = function () {
-      if (!window.confetti) return;
-      var base = { particleCount: 55, spread: 70, startVelocity: 42, ticks: 220, scalar: 0.9, zIndex: 58, disableForReducedMotion: true,
-                   colors: ["#e0533d", "#6fbf5f", "#f0c45e", "#f6f1ea"], shapes: ["circle", "square", "star"] };
+    if (!fwWanted()) return;
+    withConfetti(function () {
+      var base = { particleCount: 55, spread: 70, startVelocity: 42, ticks: 220, scalar: 0.9, zIndex: 58, flat: true, disableForReducedMotion: true,
+                   colors: ["#f0c45e", "#8f7be8", "#62c7b8", "#f6f1ea"], shapes: ["square"] };
       window.confetti(Object.assign({}, base, { angle: 60, origin: { x: 0.08, y: 0.8 } }));
       window.confetti(Object.assign({}, base, { angle: 120, origin: { x: 0.92, y: 0.8 } }));
-    };
-    if (window.confetti) fire(); else loadJs("/vendor/confetti.min.js", fire);
+    });
   }
-  if (xmas) {
-    document.querySelectorAll("a.coffee").forEach(function (a) { a.textContent = "☕ Buy me a hot cocoa"; });
+  // Home page: a burst every few seconds behind the hero, only while it's on screen, and it stops by itself after 16
+  var heroEl = document.querySelector(".hero"), sky = null, skyOn = false, skyLeft = 16, skyT = 0;
+  function skyBurst() {
+    var small = mq("(max-width: 899px)");
+    burst(sky, small ? 0.1 + Math.random() * 0.8 : 0.62 + Math.random() * 0.33, 0.1 + Math.random() * (small ? 0.35 : 0.28));
+  }
+  function skyNext() {
+    clearTimeout(skyT);
+    if (!sky || !skyOn || skyLeft <= 0 || !fwWanted()) return;
+    if (!document.hidden) { skyBurst(); skyLeft--; }
+    skyT = setTimeout(skyNext, skyLeft > 13 ? 420 : 2600 + Math.random() * 1800);
+  }
+  function skyStart() {
+    if (!heroEl || !fwWanted()) return;
+    withConfetti(function () {
+      if (!sky) {
+        var cv = document.createElement("canvas"); cv.className = "ny-sky"; cv.setAttribute("aria-hidden", "true"); heroEl.appendChild(cv);
+        sky = window.confetti.create(cv, { resize: true });
+        if (window.IntersectionObserver) new IntersectionObserver(function (es) { skyOn = es[es.length - 1].isIntersecting; skyNext(); }, { threshold: 0.25 }).observe(heroEl);
+      } else skyNext();
+    });
+  }
+  if (party) {
     // Two switches share one setting: the header button (computers) and the one in the More sheet (phones)
-    var snowBtns = [].slice.call(document.querySelectorAll("[data-snow]"));
-    var drawSnow = function () { var on = store.get("mccs-snow") !== false; snowBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.title = on ? "Snow (on)" : "Snow (off)"; }); };
-    drawSnow();
-    snowBtns.forEach(function (b) {
+    var fwBtns = [].slice.call(document.querySelectorAll("[data-fw]"));
+    var drawFw = function () { var on = store.get("mccs-fireworks") !== false; fwBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.title = on ? "Fireworks (on)" : "Fireworks (off)"; }); };
+    drawFw();
+    fwBtns.forEach(function (b) {
       b.addEventListener("click", function () {
-        var on = store.get("mccs-snow") === false; store.set("mccs-snow", on); drawSnow();
-        if (on) snowStart(); else snowStop();
-        toast(on ? "Let it snow ❄" : "Snow off. Stay cozy.");
+        var on = store.get("mccs-fireworks") === false; store.set("mccs-fireworks", on); drawFw();
+        if (on) {
+          withConfetti(function () { [0.25, 0.75, 0.5].forEach(function (x, i) { setTimeout(function () { if (fwWanted()) burst(window.confetti, x, 0.22 + 0.08 * i, { zIndex: 58, scalar: 0.8, startVelocity: 20 }); }, i * 260); }); });
+          skyLeft = 13; skyStart();
+        } else { clearTimeout(skyT); if (sky) sky.reset(); if (window.confetti) window.confetti.reset(); }
+        toast(on ? "Happy New Year! 🎆" : "Fireworks off");
       });
     });
-    var later = function () { if (window.requestIdleCallback) window.requestIdleCallback(snowStart, { timeout: 2000 }); else setTimeout(snowStart, 400); };
+    var later = function () { if (window.requestIdleCallback) window.requestIdleCallback(skyStart, { timeout: 2000 }); else setTimeout(skyStart, 400); };
     if (document.readyState === "complete") later(); else window.addEventListener("load", later);
   }
 

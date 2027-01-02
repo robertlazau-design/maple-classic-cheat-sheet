@@ -25,10 +25,10 @@ TIP_PLAIN = {"head": "No ads. Powered by players.", "text": "If this page helped
 PLAYER_ASK = {"id": "2026-12-04-amethyst", "until": "2026-12-18", "q": "Who drops Amethyst?",
               "a": "Monsters drop Amethyst Ore. Zombie Lupin, Ribbon Pig, Raffle and Skeledog are the most confirmed. Cut it into Amethyst at Arcforge Lv 5.",
               "u": "/crafting/#amethyst", "go": "Show me where"}
-# Seasonal look: <html> gets class "maplemas" from "from" to "until" (UTC), set by a tiny <head> script before paint, so it switches
-# on and off by itself whenever the site was last deployed. Dec 9 00:00 Pacific to Jan 5 23:59 UTC, when Happyville closes (Dec 9 patch notes).
-# ?maplemas=1 previews it in that tab (?maplemas=0 turns it off). Snow and confetti live in src/vendor; site.js starts them. None = off.
-SEASON = {"id": "maplemas", "from": "2026-12-09T08:00:00Z", "until": "2027-01-06T00:00:00Z", "event": "Happyville, New Year and Winter Boxes"}
+# Seasonal look: <html> gets class "newyear" from "from" to "until" (UTC), set by a tiny <head> script before paint, so it switches
+# off by itself whenever the site was last deployed. It replaced the Christmas look (Maplemas) on Jan 2 and runs to Jan 10, 11:59 PM PST.
+# ?newyear=1 previews it in that tab (?newyear=0 turns it off). The fireworks use src/vendor/confetti.min.js; site.js starts them. None = off.
+SEASON = {"id": "newyear", "from": "2027-01-01T08:00:00Z", "until": "2027-01-11T08:00:00Z", "event": "New Year"}
 # Most visitors read on a computer next to the game, so walkthroughs and the leveling route can open in a narrow side window. site.js shows it on wide screens only.
 POP_BTN = '<p class="pop-row" data-pop-row data-pagefind-ignore hidden><button type="button" class="btn btn-ghost sm" data-pop>⧉ Pop out next to the game</button><span class="muted">Opens this page in a small window you can park beside MapleStory.</span></p>'
 CHECKED = "Dec 20, 2026"
@@ -37,7 +37,7 @@ CHECKED_ISO = "2026-12-20"
 RECHECKED = "Dec 14, 2026"
 CHECKED_NEWS = "Jan 1, 2027"  # /events/, /roadmap/ and /citizenship/, re-checked after the shared date
 DATA_NOTE = "Patch notes through Dec 17 (v3.1.0) and launch data"
-PRIVACY_UPDATED = "Dec 9, 2026"  # the privacy policy's own date: change it only when the policy text changes, not with CHECKED
+PRIVACY_UPDATED = "Jan 1, 2027"  # the privacy policy's own date: change it only when the policy text changes, not with CHECKED
 WEB3FORMS_KEY = os.environ.get("WEB3FORMS_KEY", "").strip()  # set in Vercel > Settings > Environment Variables; empty = feedback opens an email instead
 
 def load(n):
@@ -162,20 +162,16 @@ LEAF_DRAW = (f'<svg viewBox="0 0 32 32" aria-hidden="true"><path class="lg-fill"
 SFX_BTN = ('<button class="sfx-btn" type="button" data-sfx aria-pressed="false" aria-label="Game sounds" title="Game sounds (off)">'
            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/>'
            '<path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>')
-# Seasonal header extras (shown only while html.maplemas is set): a Santa hat on the logo, the snow switch (mccs-snow) and a string of lights
-MM_HAT = ('<svg class="mm-hat" viewBox="0 0 30 22" aria-hidden="true"><path d="M3 16C5 8 11 2.5 19.5 3c3.5.3 6 2.4 7 5.5L26 15z" fill="#d9453a"/>'
-          '<path d="M19.5 3c3 .6 5.3 2.6 6.4 5.4" fill="none" stroke="#a8301f" stroke-width="1.2"/><rect x="1.5" y="13.5" width="25.5" height="6" rx="3" fill="#f6f1ea"/>'
-          '<circle cx="26.5" cy="8.5" r="3.1" fill="#f6f1ea"/></svg>')
-SNOW_BTN = ('<button class="snow-btn" type="button" data-snow aria-pressed="true" aria-label="Snow" title="Snow (on)">'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.2 12 6.2l2.5-2M9.5 19.8l2.5-2 2.5 2"/></svg></button>')
-# Phones have no room in the header row, so the snow switch sits in the More sheet there
-SNOW_SHEET = ('<button class="snow-btn sheet" type="button" data-snow aria-pressed="true" title="Snow (on)">'
-              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4.2 12 6.2l2.5-2M9.5 19.8l2.5-2 2.5 2"/></svg>Snow</button>')
-MM_LIGHTS = '<div class="mm-lights" aria-hidden="true">' + "<i></i>" * 36 + "</div>"
-MM_TREE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l3.2 5H13l4 6h-3l4.2 6H5.8l4.2-6H7l4-6H8.8z"/><path d="M12 19.5v2.5"/></svg>'
+# Seasonal header extras (shown only while html.newyear is set): a party hat on the logo, the fireworks switch (mccs-fireworks) and a string of flags
+NY_HAT = '<svg class="ny-hat" viewBox="0 0 10 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f6f1ea" d="M4 0h2v1h-2zM4 1h2v1h-2zM0 10h10v1h-10z"/><path fill="#f0c45e" d="M4 2h2v1h-2zM3 3h4v1h-4zM2 6h6v1h-6zM2 7h6v1h-6z"/><path fill="#8f7be8" d="M3 4h4v1h-4zM2 5h6v1h-6zM1 8h8v1h-8zM1 9h8v1h-8z"/></svg>'
+_RAYS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/></svg>'
+FW_BTN = f'<button class="fw-btn" type="button" data-fw aria-pressed="true" aria-label="Fireworks" title="Fireworks (on)">{_RAYS}</button>'
+# Phones have no room in the header row, so the fireworks switch sits in the More sheet there
+FW_SHEET = f'<button class="fw-btn sheet" type="button" data-fw aria-pressed="true" title="Fireworks (on)">{_RAYS}Fireworks</button>'
+NY_FLAGS = '<div class="ny-flags" aria-hidden="true">' + "<i></i>" * 36 + "</div>"
 
 def season_js():
-    """<head> script: adds the season class to <html> before paint (by date, or ?maplemas=1 / =0 for this tab)."""
+    """<head> script: adds the season class to <html> before paint (by date, or ?newyear=1 / =0 for this tab)."""
     if not SEASON: return ""
     ms = lambda s: int(datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() * 1000)
     sid = SEASON["id"]
@@ -281,10 +277,10 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 <a class="skip" href="#main">Skip to content</a>
 <div class="frame">{LEAVES}
 <header class="site-h"><div class="wrap">
-<a class="brand" href="/"><span class="lg">{LEAF_DRAW}{MM_HAT if SEASON else ""}</span><span>Maple Classic <span>Guide</span></span></a>
+<a class="brand" href="/"><span class="lg">{LEAF_DRAW}{NY_HAT if SEASON else ""}</span><span>Maple Classic <span>Guide</span></span></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
-<button class="search-btn" type="button" data-search aria-label="Search the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>{SFX_BTN}{SNOW_BTN if SEASON else ""}
-</div>{MM_LIGHTS if SEASON else ""}</header>
+<button class="search-btn" type="button" data-search aria-label="Search the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>{SFX_BTN}{FW_BTN if SEASON else ""}
+</div>{NY_FLAGS if SEASON else ""}</header>
 {hero}
 <div class="wrap">
 <div class="layout{" has-side" if side_extra else ""}">
@@ -299,7 +295,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, side_extra="", hero=
 </div></footer>
 </div>
 <nav class="tabbar" aria-label="Quick nav">{tabbar}</nav>
-<div class="more-sheet" id="more-sheet" hidden><div class="more-box" tabindex="-1" role="dialog" aria-modal="true" aria-label="All guides"><p class="more-h"><b>All guides</b>{SNOW_SHEET if SEASON else ""}<button type="button" class="search-x" data-more-close aria-label="Close menu">Close</button></p>{more}</div></div>
+<div class="more-sheet" id="more-sheet" hidden><div class="more-box" tabindex="-1" role="dialog" aria-modal="true" aria-label="All guides"><p class="more-h"><b>All guides</b>{FW_SHEET if SEASON else ""}<button type="button" class="search-x" data-more-close aria-label="Close menu">Close</button></p>{more}</div></div>
 <div class="search" id="search" hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
 <input id="q" type="search" placeholder="Try: assassin, mushmom, level 35, scrolls" autocomplete="off" aria-label="Search the guide"><button type="button" class="search-x" data-close aria-label="Close search">Esc</button>
 <ul id="hits" role="listbox"></ul></div></div>{ask_data(path)}
@@ -547,15 +543,16 @@ def build_home():
 {stamp()}</div>
 <div class="cast" aria-hidden="true">{castimg}</div>
 </div></section>'''
-    # Seasonal card (CSS shows it only while html.maplemas is set). Kept out of the search index, since it's hidden most of the year.
-    mm_card = _pf_skip(f'<section class="mm-card" aria-labelledby="mmh">{MM_TREE}<div><h2 id="mmh">Happyville is open</h2>'
-                       '<p>Decorate the tree with up to 6 friends, find the lost Rudolph and trade snowballs for Magic Christmas Socks. '
-                       "Rooney in Ellinia gets you in, and it runs until Jan 5 (3:59 PM PST).</p></div>"
-                       '<a class="btn btn-primary" href="/happyville/">The Happyville guide →</a></section>\n') if SEASON else ""
+    # Seasonal card (CSS shows it only while html.newyear is set). Kept out of the search index, since it's hidden most of the year.
+    # The Happyville line hides itself when the event closes (data-dl + data-left, see site.js).
+    ny_card = _pf_skip(f'<section class="ny-card" aria-labelledby="nyh">{_RAYS}<div><h2 id="nyh">Happy New Year!</h2>'
+                       '<p>Orbis, El Nath and 3rd job are all planned for 2027. First up: Winter Boxes, Jan 6 to 19. '
+                       '<span data-dl>Happyville closes Jan 5 at 3:59 PM PST, so <a href="/happyville/">finish it first</a>.<span hidden data-left="2027-01-05T23:59:00Z"></span></span></p></div>'
+                       '<a class="btn btn-primary" href="/roadmap/">What\'s coming in 2027 →</a></section>\n') if SEASON else ""
     classes = "".join(f'<button type="button" class="cls" data-cls="{e(c["id"])}" aria-pressed="false"><img src="{API}/npc/{IMG["classNpc"][c["id"]][0]}/render/stand" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><b>{e(c["name"])}</b></button>' for c in JOBS["classes"])
     # News bar: one line, the newest thing players should know. Swap it with each patch or announcement.
     body = f'''<a class="newsbar" href="/roadmap/#next"><span class="nb-dot" aria-hidden="true"></span><b>Nexon teased “the next voyage” on Dec 28. Fans think it's Orbis</b><span>What's next →</span></a>
-{mm_card}{deadline_bar()}
+{ny_card}{deadline_bar()}
 <section class="run" id="run" aria-labelledby="runh">
 <h2 id="runh">Your run</h2>
 <p class="step"><span>1</span>Pick your class</p><div class="classes" role="group" aria-label="Class">{classes}</div>
@@ -571,7 +568,7 @@ def build_home():
 <h2>Everything else</h2><div class="grid tiles">{"".join(f'<a class="card" href="{h}"><div class="icon">{_img(f"{API}/{ic}/render/stand", "", "")}</div><h3>{t}</h3><p>{d}</p></a>' for h, t, d, ic in cards)}</div>
 <div class="facts" style="margin-top:28px"><div><b>Lv 100</b><span>Level cap</span></div><div><b>1st + 2nd job</b><span>3rd job planned for 2027</span></div><div><b>Victoria Island</b><span>Plus Maple Island. Orbis is planned for 2027</span></div><div><b>7,000 NX</b><span>Per AP or SP reset</span></div></div>
 <details style="margin-top:20px"><summary>What's different in Classic (60-second version)</summary><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in JOBS["classicChanges"][:8])}</ul></details>'''
-    write("/", page("/", "MapleStory Classic Guide: Leveling, Builds & Secrets (2026)",
+    write("/", page("/", "MapleStory Classic Guide: Leveling, Builds & Secrets (2027)",
                     "MapleStory Classic World guide: pick your class and level, then get your build, where to train, quests and events. All 10 jobs, free and no ads.", body, hero=hero))
 
 def build_leveling():
@@ -812,7 +809,7 @@ def build_tiers():
     schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TIERS["faq"]]}
     side = '<div class="card"><h3>Job builds</h3>' + "".join(f'<p><a href="/jobs/{e(j["id"])}/">{e(j["name"])}</a></p>' for _, j in ALLJOBS) + "</div>"
-    write("/tier-list/", page("/tier-list/", "MapleStory Classic Tier List: Best Class & Rankings (2026)",
+    write("/tier-list/", page("/tier-list/", "MapleStory Classic Tier List: Best Class & Rankings (2027)",
                               "MapleStory Classic tier list and class rankings for all 10 jobs: best class for grinding, bossing, party play and beginners, and where to see player rankings.", body,
                               crumbs=[("/", "Guide"), (None, "Tier list")], schema=schema, side_extra=side))
 
@@ -1897,7 +1894,7 @@ def build_static():
 <h2>Not affiliated with Nexon</h2><p>This is an unofficial fan site. MapleStory and related names are trademarks of Nexon Korea Corporation and Nexon America Inc.</p>'''
     write("/about/", page("/about/", "About & Sources | Maple Classic Guide", "Where the Maple Classic Guide gets its MapleStory Classic data, how we mark what's confirmed, and how to send us a fix. No ads, kept alive by players.", about, crumbs=[("/", "Guide"), (None, "About")]))
     priv = f'''<h1>Privacy policy</h1><p>Last updated {PRIVACY_UPDATED}.</p>
-<p>This site doesn't ask for accounts. Your last job and level in the "Your run" picker, your quest ticks, and whether you turned game sounds on or the holiday snow off are saved only in your own browser. The snow and confetti effects are free open-source code served from this site, not from anyone else's server.</p>
+<p>This site doesn't ask for accounts. Your last job and level in the "Your run" picker, your quest ticks, and whether you turned game sounds on or the seasonal fireworks off are saved only in your own browser. The fireworks and confetti effects are free open-source code served from this site, not from anyone else's server.</p>
 <h2>Analytics</h2><p>We use Vercel Web Analytics to count page views and a few anonymous taps, like the coffee button and "Was this page right?". The coffee button first opens a short page on this site, so the tap counts as one page view, then sends you on to Buy Me a Coffee. Vercel Speed Insights measures how fast pages load on some visits. Neither uses cookies or tracks you across sites, and neither records what you type.</p>
 <h2>Fixes and questions</h2><p>When you send something with "Something's off", your message and the page you were on reach us through Web3Forms, a form service. Adding your email is optional. If you add it, we use it only to answer you.</p>
 <h2>No ads</h2><p>This site runs no ads and no ad trackers. It's kept alive by player donations through <a href="https://buymeacoffee.com/goldenboypro" rel="noopener">Buy Me a Coffee</a>, which has its own privacy policy if you choose to donate.</p>
@@ -1915,7 +1912,7 @@ def main():
         if os.path.exists(p): shutil.copy(p, OUT)
     if os.path.isdir(os.path.join(ROOT, "src", "fonts")):
         shutil.copytree(os.path.join(ROOT, "src", "fonts"), os.path.join(OUT, "fonts"))
-    vend = os.path.join(ROOT, "src", "vendor")  # open-source libraries site.js loads on demand (snow, confetti); licenses ship next to them
+    vend = os.path.join(ROOT, "src", "vendor")  # open-source libraries site.js loads on demand (confetti and fireworks, snow); licenses ship next to them
     if os.path.isdir(vend):
         os.makedirs(os.path.join(OUT, "vendor"), exist_ok=True)
         for n in os.listdir(vend):
