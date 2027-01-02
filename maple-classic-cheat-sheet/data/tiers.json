@@ -1,6 +1,6 @@
 {
   "meta": {
-    "basis": "Level 70, 1st and 2nd job, launch build (no 3rd job yet). Grades are our own call per playstyle, built on NiaMeowDB's Lv70 benchmark numbers (Grummash's realistic builds) plus the job data on this site. We'll re-rank with real launch data.",
+    "basis": "Level 70, 1st and 2nd job (no 3rd job yet). Grades are our own call per playstyle, built on NiaMeowDB's Lv70 benchmark numbers (Grummash's realistic builds) plus the job data on this site. Those numbers are from before launch, so they don't include the Dec 9 balance patch. We'll re-rank when newer benchmarks are out.",
     "confidence": "medium",
     "sources": ["https://meowdb.com/msclassic/es/tier-list", "https://meowdb.com/msclassic/maplestory-classic-guide"]
   },
@@ -89,6 +89,6 @@
     ["Is Cleric worth it?", "In a party, yes: Heal and Bless make everyone stronger. Alone it's the slowest job to level because it has almost no way to hit groups (except healing undead monsters)."],
     ["Where can I see MapleStory Classic player rankings?", "Nexon's ranking site doesn't list Classic World yet (we checked on Dec 2, 2026). The fan-run ClassicRank site lists Windia and Zenith characters by level, fame and job, but it isn't official. This page ranks the 10 jobs, not players."],
     ["Can I change my job later?", "No. Your 2nd job choice is permanent. Even fixing a misplaced AP or SP point costs 7,000 NX, so pick with care."],
-    ["Will this tier list change?", "Yes. It's based on level 70 benchmarks before launch, and 3rd job isn't in the game yet. We'll re-rank with real data after Classic World launches on Oct 21."]
+    ["Will this tier list change?", "Yes. It's based on level 70 benchmarks from before launch. The Dec 9 patch has changed things since: warriors' one-handed weapons and crossbows hit harder, and Lucky Seven and Steal hit softer. We haven't found new benchmarks that include it, so we'll re-rank when they're out, and again when 3rd job arrives."]
   ]
 }

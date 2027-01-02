@@ -59,7 +59,9 @@
 | Dec 9, maintenance start | 100 NX Regular Store Permit (once per world) and the Nov 25 Mystery Hair/Face set end | official |
 | Dec 9 | Guilds (made in Lith Harbor; guild houses later), Forgotten Hollow PQ (Lv41+), Happyville + Christmas | official |
 | Jan 13, 2027, 07:59 UTC | Aurora Stamp Shop Season 1 ends; stamps expire | official via recap |
-| Early 2027 | 3rd-job test server. Ossyria, 3rd job and the first raid (Archon, per Metaroad) have no date | multi (recaps of the Fest panel; Nexon hasn't written it down, Dec 9) |
+| Early 2027 | 3rd-job test server | multi (recaps of the Fest panel; Nexon hasn't written it down, Dec 9) |
+| 2027, no exact date | Orbis, El Nath and 3rd job in the live game | Nexon America CPO Hanbyeol Oh, But Why Tho interview, Dec 9 |
+| No date | First raid (Archon, per Metaroad), guild houses | multi (Fest recaps) |
 
 ---
 
@@ -74,7 +76,7 @@
 **What's in the game**
 - Launch content is Maple Island and Victoria Island only. No Ossyria, Aqua Road, Ludibrium or Leafre.
 - Six bosses since Grand Launch: Mano, **Stumpy** (new; level, HP and spawn not published), Mushmom, Shade, Zombie Mushmom, Jr. Balrog. King Slime is KPQ-only, and Rotten Mushmom arrives Nov 18. Faust, Dyle, King Clang and Crimson Balrog aren't reachable.
-- **Excavation Site** (Perion, new at Grand Launch): Ghost Stump, Wooden Mask, Rocky Mask, Skeledog, Mummydog, Skeleton Soldier, Officer Skeleton, Commander Skeleton. Levels not published. [official via recap, multi]
+- **Excavation Site** (Perion, new at Grand Launch): Ghost Stump, Wooden Mask, Rocky Mask, Skeledog, Mummydog, Skeleton Soldier, Officer Skeleton, Commander Skeleton. Levels [single, NiaDB, Jan 1, 2027]: 19, 23, 24, 44, 47, 57, 63; Commander Skeleton unconfirmed. [official via recap, multi]
 - Crafting from Lv10. Citizenship from Lv12, Henesys or Kerning.
 
 **Chat and megaphones**
@@ -229,22 +231,22 @@
 - Grades never decay. Points only count for your active town, and your progress in the old town is kept.
 
 **Grades (Public Release client)** [multi]
-- Each grade needs a level and points. Points don't carry from grade to grade, so 128,000 in total.
+- Each grade needs a level and points. Points don't carry from grade to grade, so 45,000 in total (128,000 before Oct 29).
 
 | Grade | Name | Level | Points |
 |---|---|---|---|
 | 1 | Traveler | 12 | sign-up |
 | 2 | Visitor | 17 | 1,500 |
 | 3 | Helpful Stranger | 22 | 3,500 |
-| 4 | Recognized Guest | 27 | 6,000 |
-| 5 | Town Resident | 32 | 9,000 |
-| 6 | Trusted Neighbor | 37 | 12,500 |
-| 7 | Distinguished Citizen | 42 | 16,500 |
-| 8 | Town Patron | 47 | 21,000 |
-| 9 | Guardian of the Village | 52 | 26,000 |
-| 10 | Citizen of Honor | 57 | 32,000 |
+| 4 | Recognized Guest | 27 | 4,000 |
+| 5 | Town Resident | 32 | 4,500 |
+| 6 | Trusted Neighbor | 37 | 5,000 |
+| 7 | Distinguished Citizen | 42 | 5,500 |
+| 8 | Town Patron | 47 | 6,000 |
+| 9 | Guardian of the Village | 52 | 6,500 |
+| 10 | Citizen of Honor | 57 | 8,500 |
 
-- **Oct 29 (v1.1.0):** grades 4–10 now need less than the table above. Nexon didn't publish the new amounts and the client doesn't state thresholds (mapleclassic.wiki). The site shows the old ones as an upper limit (`pointsCut` in launch.json).
+- **Oct 29 (v1.1.0):** Nexon lowered grades 4–10 without publishing the amounts. The table has NiaDB's numbers from the game data [single, read Jan 1, 2027; timesaver.gg repeats them]. Before: 6,000 / 9,000 / 12,500 / 16,500 / 21,000 / 26,000 / 32,000.
 - COT2 used 1,000 to 10,000. Some guides still quote those.
 - **Discounts:** shops and taxi 5→25% (+2% per grade, 25% at grade 10). Storage 5→50% (fee 95→50 mesos per item).
   - Nexon's wording: "cheaper cabs, Storage Keeper fees and **some** general store items".
@@ -252,7 +254,7 @@
   - VIP neighbors from grade 5 (Lv32) pay ~5,850 EXP: Chief Stan + Athena (Henesys), Chun Ji + Dark Lord (Kerning).
 - **Weekly points:** donate **30** of one ETC item for 700–2,100 points + EXP + mesos + 20 Blue Potions.
   - Better items need higher grades. Old guides say 100 items; that's COT2.
-- **Pace** [single, maplestory.quest, pre-Oct 29]: about 8 days to grade 2, then 14/20/26/32/37/42/48/54 days per grade. About 281 days to grade 10.
+- **Pace** [our math: points ÷ (7 greetings + 1 donation at your current grade), rounded up]: 8/14/14/13/13/13/12/12/15 days for grades 2–10, 114 in total. The same formula gives maplestory.quest's old 281 days exactly, and NiaDB's range for grade 10 is 101–154.
 - **Story arcs:** 5 quests each, at Lv17 (grade 2), 27 (G4), 37 (G6), 47 (G8) and 57 (G10).
   - 123 citizenship quests in total. "72 quests" was a wiki import count.
   - An arc needs that neighbor's First Greeting first.
@@ -269,7 +271,7 @@
 - 500,000 mesos at G2 (it was 10k in COT2). +20 HP / +5 MP every 10 s. Untradeable, one per town.
 
 **Switching and gotchas**
-- Switching costs **50,000–100,000 mesos** (sources disagree; the first switch may be free).
+- Switching costs **100,000 mesos** and moves the whole account [single, NiaDB, Jan 1, 2027]. Early reports said 50,000.
 - Players lost citizenship to misclicks on the confirm window.
 
 **Housing (Oct 21)**
@@ -279,7 +281,8 @@
 - NPCs: estate agent Tommy / Jack, registrar Bianca / Scarlett, furniture Oak / Weston.
 - **61 placeable pieces:** 52 furniture (13 interactive), 2 storage chests, 6 crafting stations and 1 straw training dummy.
 - Return Scroll to My Home has a 60-min cooldown. You can visit friends; the client hints at lock/password options and pets roaming free.
-- **Unknown:** the price, how you get furniture, chest capacity, and where to buy the return scroll.
+- Price: about **15,000 mesos** in Henesys [player reports, no Nexon source]. Furniture from Oak / Weston, about 500 to 1,000,000 mesos, unlocked by grade; some from events, KPQ and The Road Home. Chests open your normal storage [multi, player guides]. Return scroll: Max, City General Store, Kerning City Civic Center, 300 mesos, grade 2 [single, NiaDB].
+- **Unknown:** the Kerning City price and Nexon's own price.
 
 ## 9. Events
 
@@ -373,7 +376,7 @@
 
 - **Taxi 90% off for Beginners:** meowdb and Metaroad say yes. IGGM says a ride is 2,000 mesos with "minimal" discounts.
 - **Rowen's Cursed Doll chain:** settled. It does give items, including a Lv40 hat for your job (meowdb and maplestory.quest agree; see `data/questguides.json`). It's 570 dolls in total.
-- **Citizenship switch fee:** 50k vs 100k.
+- **Citizenship switch fee:** 50k vs 100k. NiaDB says 100k (Jan 1, 2027); the site gives 100k and mentions the 50k reports.
 - **1,379-ban date:** Oct 10 vs Oct 17.
 - **Party EXP numbers:** model only.
 - **Death penalty:** model only.
@@ -385,10 +388,10 @@
 
 - [x] v1.0.0 patch notes → `guides.json` news.patches + updates.json (Oct 21)
 - [x] Oct 22, Oct 29 (v1.1.0), Oct 30 and Nov 4 maintenances → news.patches, rules, citizenship, updates.json (Nov 4)
-- [ ] New citizenship point thresholds for grades 4–10 (lowered Oct 29, unpublished)
+- [x] New citizenship point thresholds for grades 4–10 (NiaDB game data, Jan 1, 2027)
 - [ ] What the Oct 30 spawn change did to the 75%-solo / full-at-6 capacity model
-- [ ] Stumpy level/HP/spawn/drops and Excavation Site monster levels
-- [ ] House price, furniture sources, chest size, Return Scroll to My Home vendor
+- [x] Stumpy level/HP/spawn/drops (Dec 14) and Excavation Site monster levels (Jan 1, 2027; Commander Skeleton still open)
+- [x] House price in Henesys, furniture sources, chests, Return Scroll to My Home vendor (Jan 1, 2027; Kerning City price still open)
 - [ ] Each day's gift for The Journey Begins, and its end date
 - [ ] Mark of the Beta: Fifth Mark location, EXP and meso rewards, how to claim the Classic Beginnings rings
 - [ ] Halloween (Oct 28): start hour, rewards, exchange list, drop rate, kids' maps, crate price and items
