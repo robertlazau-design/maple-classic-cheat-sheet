@@ -568,7 +568,7 @@ def build_home():
 <h2>Everything else</h2><div class="grid tiles">{"".join(f'<a class="card" href="{h}"><div class="icon">{_img(f"{API}/{ic}/render/stand", "", "")}</div><h3>{t}</h3><p>{d}</p></a>' for h, t, d, ic in cards)}</div>
 <div class="facts" style="margin-top:28px"><div><b>Lv 100</b><span>Level cap</span></div><div><b>1st + 2nd job</b><span>3rd job planned for 2027</span></div><div><b>Victoria Island</b><span>Plus Maple Island. Orbis is planned for 2027</span></div><div><b>7,000 NX</b><span>Per AP or SP reset</span></div></div>
 <details style="margin-top:20px"><summary>What's different in Classic (60-second version)</summary><ul>{"".join(f"<li>{e(tidy(x))}</li>" for x in JOBS["classicChanges"][:8])}</ul></details>'''
-    write("/", page("/", "MapleStory Classic Guide: Leveling, Builds & Secrets (2026)",
+    write("/", page("/", "MapleStory Classic Guide: Leveling, Builds & Secrets (2027)",
                     "MapleStory Classic World guide: pick your class and level, then get your build, where to train, quests and events. All 10 jobs, free and no ads.", body, hero=hero))
 
 def build_leveling():
@@ -809,7 +809,7 @@ def build_tiers():
     schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in TIERS["faq"]]}
     side = '<div class="card"><h3>Job builds</h3>' + "".join(f'<p><a href="/jobs/{e(j["id"])}/">{e(j["name"])}</a></p>' for _, j in ALLJOBS) + "</div>"
-    write("/tier-list/", page("/tier-list/", "MapleStory Classic Tier List: Best Class & Rankings (2026)",
+    write("/tier-list/", page("/tier-list/", "MapleStory Classic Tier List: Best Class & Rankings (2027)",
                               "MapleStory Classic tier list and class rankings for all 10 jobs: best class for grinding, bossing, party play and beginners, and where to see player rankings.", body,
                               crumbs=[("/", "Guide"), (None, "Tier list")], schema=schema, side_extra=side))
 
