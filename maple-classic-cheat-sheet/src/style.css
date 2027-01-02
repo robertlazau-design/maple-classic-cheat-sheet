@@ -952,35 +952,33 @@ html.draw-logo .site-h .brand .lg-fill{animation:mcg-fade-in .5s ease .95s both}
 .sfx-btn[aria-pressed=true] .on{display:inline}.sfx-btn[aria-pressed=true] .off{display:none}
 .brand .lg{position:relative;display:inline-flex;flex:none}
 
-/* ==== Maplemas: html.maplemas is set in <head> (SEASON in build.py: Dec 9 to Jan 5, or ?maplemas=1).
-   Snow (vendor/snowflakes.min.js) and the quest confetti (vendor/confetti.min.js) are started by site.js.
+/* ==== New Year: html.newyear is set in <head> (SEASON in build.py: to Jan 10, or ?newyear=1).
+   The fireworks (vendor/confetti.min.js) are started by site.js and drawn behind the hero text.
    All decoration: aria-hidden, never blocks a click, and holds still for reduced motion. */
-.mm-hat,.mm-lights,.snow-btn,.mm-card{display:none}
-.maplemas .site-h .mm-hat{display:block;position:absolute;left:-1px;top:-12px;width:27px;height:20px;transform:rotate(-14deg);transform-origin:30% 90%;pointer-events:none}
-html.draw-logo.maplemas .site-h .mm-hat{animation:mm-hat-in .8s var(--reveal) 1.2s both}
-@keyframes mm-hat-in{from{opacity:0;transform:translateY(-16px) rotate(-45deg)}}
-.maplemas .snow-btn{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:999px;background:var(--surface);color:var(--muted);box-shadow:var(--shadow);cursor:pointer;margin-left:8px}
-.snow-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.snow-btn[aria-pressed=true]{color:#22160e;background:#f6f1ea}
-.maplemas .mm-lights{display:flex;justify-content:space-between;position:absolute;left:0;right:0;bottom:-12px;height:15px;padding:0 3%;pointer-events:none;background:linear-gradient(#5a3a24,#5a3a24) 0 3px/100% 2px no-repeat}
-.mm-lights i{width:7px;height:10px;margin-top:4px;border-radius:50% 50% 45% 45%;background:var(--c,#e0533d);box-shadow:0 0 9px var(--c,#e0533d);animation:mm-twinkle 2.4s ease-in-out infinite}
-.mm-lights i:nth-child(4n+2){--c:#6fbf5f;animation-delay:-.6s}.mm-lights i:nth-child(4n+3){--c:#f0c45e;animation-delay:-1.2s}.mm-lights i:nth-child(4n){--c:#f6f1ea;animation-delay:-1.8s}
-.mm-lights i:nth-child(3n){animation-duration:3.2s}
-@media (max-width:760px){.mm-lights i:nth-child(n+19){display:none}}
-@keyframes mm-twinkle{50%{opacity:.3}}
-/* Snow caps on the home tiles and card grids; snow on top of the game-window title bars */
-.maplemas .tiles>.card::before,.maplemas .grid>.card::before,.maplemas .mm-card::before{content:"";position:absolute;z-index:1;top:-7px;left:12px;right:12px;height:15px;pointer-events:none;border-radius:9px 9px 0 0;background:linear-gradient(#f6f1ea,#f6f1ea) 0 0/100% 6px no-repeat,radial-gradient(circle at 50% 6px,#f6f1ea 5px,transparent 5.5px) 0 0/23px 13px repeat-x,radial-gradient(circle at 50% 6px,#f6f1ea 7px,transparent 7.5px) 9px 0/41px 15px repeat-x}
-.maplemas .route li::before,.maplemas .run::before{background:linear-gradient(#f6f1ea,#f6f1ea) 0 0/100% 4px no-repeat,radial-gradient(circle at 9px 4px,#f6f1ea 3px,transparent 3.6px) 0 0/23px 9px repeat-x,linear-gradient(90deg,var(--band,var(--maple)),color-mix(in srgb,var(--band,var(--maple)) 22%,transparent) 72%);opacity:1}
-.maplemas .mm-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;position:relative;margin:0 0 18px;padding:18px 20px;border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);border:2px solid color-mix(in srgb,var(--green) 45%,var(--line))}
-.mm-card>svg{width:54px;height:54px;flex:none;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mm-card>div{flex:1 1 260px;min-width:0}.mm-card h2{margin:0 0 4px}.mm-card p{margin:0}
-.maplemas .hero .kicker::after{content:" · Happy Maplemas!"}
-.maplemas .more-h .snow-btn{display:none}
+.ny-hat,.ny-flags,.fw-btn,.ny-card{display:none}
+.newyear .site-h .ny-hat{display:block;position:absolute;left:2px;top:-15px;width:20px;height:22px;transform:rotate(-14deg);transform-origin:50% 100%;pointer-events:none}
+html.draw-logo.newyear .site-h .ny-hat{animation:ny-hat-in .8s var(--reveal) 1.2s both}
+@keyframes ny-hat-in{from{opacity:0;transform:translateY(-16px) rotate(-45deg)}}
+.newyear .fw-btn{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:0;border-radius:999px;background:var(--surface);color:var(--muted);box-shadow:var(--shadow);cursor:pointer;margin-left:8px}
+.fw-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.fw-btn[aria-pressed=true]{color:#f0c45e}
+.newyear .ny-flags{display:flex;justify-content:space-between;position:absolute;left:0;right:0;bottom:-15px;height:18px;padding:0 2%;pointer-events:none;background:linear-gradient(#6a4a30,#6a4a30) 0 0/100% 3px no-repeat}
+.ny-flags i{width:15px;height:15px;margin-top:3px;background:var(--c,#f0c45e);clip-path:polygon(0 0,100% 0,100% 20%,80% 20%,80% 60%,60% 60%,60% 100%,40% 100%,40% 60%,20% 60%,20% 20%,0 20%);transform-origin:50% 0;animation:ny-sway 2.4s steps(2,jump-none) infinite alternate}
+.ny-flags i:nth-child(4n+2){--c:#8f7be8;animation-delay:-.6s}.ny-flags i:nth-child(4n+3){--c:#62c7b8;animation-delay:-1.2s}.ny-flags i:nth-child(4n){--c:#f6f1ea;animation-delay:-1.8s}
+@media (max-width:760px){.ny-flags i:nth-child(n+19){display:none}}
+@keyframes ny-sway{to{transform:scaleY(.8)}}
+.ny-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.newyear .ny-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;position:relative;margin:0 0 18px;padding:18px 20px;background:var(--surface)}
+.ny-card>svg{width:54px;height:54px;flex:none;fill:none;stroke:#f0c45e;stroke-width:2}
+.ny-card>div{flex:1 1 260px;min-width:0}.ny-card h2{margin:0 0 4px}.ny-card p{margin:0}
+.newyear .hero .kicker::after{content:" · Happy 2027!"}
+@media (max-width:480px){.newyear .hero .kicker{letter-spacing:.03em}.newyear .hero .kicker::after{content:" · 2027!"}}
+.newyear .more-h .fw-btn{display:none}
 @media (max-width:760px){
-  .maplemas .site-h .snow-btn{display:none}
-  .maplemas .more-h .snow-btn{display:inline-flex;align-items:center;gap:6px;width:auto;height:36px;margin:0 8px 0 auto;padding:0 14px;font:800 14px var(--font);box-shadow:none;background:var(--raised);color:var(--ink)}
-  .maplemas .more-h .snow-btn svg{width:17px;height:17px}
-  .maplemas .more-h .snow-btn[aria-pressed=true]{background:#f6f1ea;color:#22160e}
+  .newyear .site-h .fw-btn{display:none}
+  .newyear .more-h .fw-btn{display:inline-flex;align-items:center;gap:6px;width:auto;height:36px;margin:0 8px 0 auto;padding:0 14px;font:800 14px var(--font);box-shadow:none;background:var(--raised);color:var(--ink)}
+  .newyear .more-h .fw-btn svg{width:17px;height:17px}
+  .newyear .more-h .fw-btn[aria-pressed=true]{color:#f0c45e}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -989,9 +987,9 @@ html.draw-logo.maplemas .site-h .mm-hat{animation:mm-hat-in .8s var(--reveal) 1.
   html.draw-logo .site-h .brand .lg-fill{animation:none}
   .rv{opacity:1;transform:none}
   @view-transition{navigation:none}
-  .mm-lights i{animation:none}
-  html.draw-logo.maplemas .site-h .mm-hat{animation:none}
-  .snow-btn{display:none!important}
+  .ny-flags i{animation:none}
+  html.draw-logo.newyear .site-h .ny-hat{animation:none}
+  .fw-btn{display:none!important}
 }
 
 /* ==== Game-window refresh (Dec 22): same site, sharper. Styling only: no page text, link or
@@ -1017,7 +1015,6 @@ html.draw-logo.maplemas .site-h .mm-hat{animation:mm-hat-in .8s var(--reveal) 1.
   --btn2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0603' d='M0 6L3 6L3 3L6 3L6 0L30 0L30 3L33 3L33 6L36 6L36 30L33 30L33 33L30 33L30 36L6 36L6 33L3 33L3 30L0 30z'/%3E%3Cpath fill='%234a3322' d='M3 3L3 3L3 3L3 3L3 3L33 3L33 3L33 3L33 3L33 3L33 33L33 33L33 33L33 33L33 33L3 33L3 33L3 33L3 33L3 33z'/%3E%3Cpath fill='%237a583c' d='M3 3h30v3h-30z'/%3E%3Cpath fill='%232a1a10' d='M3 30h30v3h-30z'/%3E%3C/svg%3E");
   --btn-tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0603' d='M0 6L3 6L3 3L6 3L6 0L30 0L30 3L33 3L33 6L36 6L36 30L33 30L33 33L30 33L30 36L6 36L6 33L3 33L3 30L0 30z'/%3E%3Cpath fill='%23ffdd00' d='M3 3L3 3L3 3L3 3L3 3L33 3L33 3L33 3L33 3L33 3L33 33L33 33L33 33L33 33L33 33L3 33L3 33L3 33L3 33L3 33z'/%3E%3Cpath fill='%23fff08a' d='M3 3h30v3h-30z'/%3E%3Cpath fill='%23c79a00' d='M3 30h30v3h-30z'/%3E%3C/svg%3E");
 }
-.maplemas{--ground:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAoCAMAAAA2TQ8LAAAASFBMVEVSMyAiFg5mQirp7vLD0No/Jxh9VDKOoK7///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMvRdVAAAAGHRSTlP///////////8AAAAAAAAAAAAAAAAAAAA+aHX/AAABsUlEQVR42t1UiXLEIAglBqX//8VFIRHvZJt0psVxF3iPw8gIXy8L7EZwn8sK7/HBmtgycFgAF7aEI6DJRWgoGGXPHlYa3OZE9RgH87mAOhEpGSiG5Ceks4yS8TgKoYJneLJte4BEkEgYqwECxR4lGWOMYsJTQVYUl+oQYc2p2QQ/0nNGAhaSEmywGcTi34RFF0VDsmc8BqTYowGS8HCcmKMChQCSJeZImmNJrUptFYfRm/HYGp2EWJLIHbA26FTOJMr33hOQzR7jmC4ZBAeqYNRMKaV060XgklS9NOJJMx08gptyuZfLPT8qQWSIWZbRy+iBmT9w/xtnwJIs35XhrpPtfgEw83GhwHSgMjAi+TLc3xrPvyhhNlLNBN1FB3fUY3yEXioA0yt8osD6TfFLwr+ess9HszdmxetW43mcS0+Y3nxxw9VDVOJ5GGqPm46WveFpgfw2VZ52PjbGecMW9WJ7v3nVOW4bcaOvic37wuwu5nwVvb28YHK6Z3azAq9aWzFCRztPUEW7tEptxXAdza6t2H6g9zjO/LvKp/tHt5y79Wn1T/CyQP8bPLd/4wTvyjfHJhY2J5Z0VgAAAABJRU5ErkJggg==");--ledge:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAUCAMAAAAKqMsNAAAASFBMVEVSMyAAAADp7vLD0NqOoK4uHBH///9mQio/Jxh9VDIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACtGF+PAAAAGHRSTlP/AP//////////AAAAAAAAAAAAAAAAAABZ8uZ5AAAA40lEQVR42qWQCxKEIAxDiw0L3P/C27Tgd2dHMToObZoHKOnzSkmWnXT5r1++7FxVPY8fOiwuEwcAdGNoEDcC/QOAnqrw630oBD3iWRZAt9mBeHNjc0Ii4isRAdABsAZgnUV73PyxYWwAn7AEnNVs2tTgpRnCRmthW5y0mOdpCfeJJCjQApRSrLRvUS3qhZdK2+NdKnFaV7LHppgOgNRagYraB6ziu8W57Q7nAIYouasdLgAvZIDcTLP5bIC0Xn/mAATkJ9c/H4CAlOcvEIDp/5gGIHc59cF6BQyN5t31BTCj14AvRwkJLc1T6fUAAAAASUVORK5CYII=")}
 
 /* the page */
 body{background:#120a05}
@@ -1027,15 +1024,16 @@ body{background:#120a05}
 h1,h2,.hero h1,main>h1,.page-h h1{font-family:var(--pixel);font-weight:700;letter-spacing:0}
 main>h1,.page-h h1{font-size:clamp(30px,4.4vw,46.2px);line-height:1.12}
 h2{font-size:clamp(25px,3vw,34.7px)}
-.finder h2,.run h2,.upd h2,.boss-body h2,.mm-card h2{font-size:clamp(25px,2.8vw,34.7px)}
+.finder h2,.run h2,.upd h2,.boss-body h2,.ny-card h2{font-size:clamp(25px,2.8vw,34.7px)}
 .tldr h2{font-size:23.1px;letter-spacing:0;text-transform:none;color:#8a4306}
 .lvl output,.facts b,.xc-big b,.bstats b,.trend b,.tier .tl,.pick b,.route .lv,.lvb,.lvpill,.farm-n,.step span,.musts li::before,.stage .sn,.steps li::before{font-family:var(--pixel);font-weight:700}
 
 /* windows */
-.card,.facts div,.finder,.route li,.steps li,.musts li,.run,.tool,.upd,.fb,.tipjar,.farm,.qstart,.qrlist li,.qnav a,.pc-list summary,.wn,.ask,.kp,.stage,.boss,.quest,.lvpick,.pcbox,.gpick,.jb,.trend,.pick,.tier,main details,.newsbar,.dlbar,.maplemas .mm-card,.rung,.dd-menu,.search-box,.callout,.side .card{
+.card,.facts div,.finder,.route li,.steps li,.musts li,.run,.tool,.upd,.fb,.tipjar,.farm,.qstart,.qrlist li,.qnav a,.pc-list summary,.wn,.ask,.kp,.stage,.boss,.quest,.lvpick,.pcbox,.gpick,.jb,.trend,.pick,.tier,main details,.newsbar,.dlbar,.newyear .ny-card,.rung,.dd-menu,.search-box,.callout,.side .card{
   background:none;border:4px solid transparent;border-image:var(--win) 16 fill/16px/0 stretch;border-radius:0;box-shadow:none}
 .finder,.lvpick,.pcbox,.gpick,.newsbar,.quest.v-must,.run,.wn,.ask{border-image-source:var(--win-maple)}
-.maplemas .mm-card,.callout,.trend.up{border-image-source:var(--win-green)}
+.callout,.trend.up{border-image-source:var(--win-green)}
+.newyear .ny-card{border-image-source:var(--win-gold)}
 .callout{border-image-source:var(--win-maple)}.callout.warn,.trend.down{border-image-source:var(--win-red)}
 .steps li.note{border-image:none;border:3px dashed var(--line)}
 .quest{border-top-width:4px}
@@ -1054,7 +1052,7 @@ figure.mini{padding:10px}figure.mini img.mm{margin-inline:auto}figure.mini figca
 .finder select,.finder input,.search-box input,.fb-form textarea,.fb-form input[type=email],.tool-grid input,.tool-grid select,.lvpick input,#pc-q,.gpick select,.hc-in input{border-radius:0;border:3px solid #6a4a30;background:#180e08}
 
 /* buttons */
-.btn,.coffee,.chipbtn,.fb-b,.q-done,.toc a,.jump a,.filters button,.search-btn,.sfx-btn,.maplemas .snow-btn,.lv-btn,.combo-g button,.combo-reset,.h-try button,.jb-g button,.return-scroll,.search-x{
+.btn,.coffee,.chipbtn,.fb-b,.q-done,.toc a,.jump a,.filters button,.search-btn,.sfx-btn,.newyear .fw-btn,.lv-btn,.combo-g button,.combo-reset,.h-try button,.jb-g button,.return-scroll,.search-x{
   background:none;border:4px solid transparent;border-image:var(--btn2) 12 fill/12px/0 stretch;border-radius:0;box-shadow:none;color:var(--ink)}
 .btn{min-height:50px;padding:0 20px;font-weight:800}
 .btn-primary,button.btn.btn-primary,.chipbtn[aria-pressed=true],.fb-b[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--maple) padding-box;border-image-source:var(--btn);color:var(--maple-ink)}
@@ -1064,7 +1062,8 @@ figure.mini{padding:10px}figure.mini img.mm{margin-inline:auto}figure.mini figca
 .btn:active,.coffee:active,.chipbtn:active,.toc a:active,.jump a:active,.filters button:active,.lv-btn:active,.fb-b:active,.q-done:active{transform:translateY(2px);filter:brightness(.94)}
 .lv-btn{font-family:var(--pixel);width:52px;height:52px}
 .q-done[aria-pressed=true]{border-image-source:var(--win-green)}
-.snow-btn[aria-pressed=true],.sfx-btn[aria-pressed=true]{color:#fff!important}
+.sfx-btn[aria-pressed=true]{color:#fff!important}
+.newyear .fw-btn[aria-pressed=true]{color:#f0c45e}.newyear .fw-btn[aria-pressed=false] svg{opacity:.5}
 .search-btn kbd{border-radius:0}
 .linkbtn{border-radius:0}
 .nav .dd>summary,.nav a,.nav .dd{border-radius:0}
@@ -1114,9 +1113,6 @@ summary::after{border-radius:0;background-color:transparent}
 .tiles .card{padding-top:16px}
 .tiles .card .icon{height:64px;margin:-76px 0 2px 6px;pointer-events:none}
 .tiles a.card h3{font-size:19.5px}
-.maplemas .tiles>.card::before{top:-5px}
-.maplemas .tiles .card{padding-top:20px}
-.maplemas .tiles .card .icon{position:relative;z-index:2;margin-top:-84px;margin-bottom:6px}
 a.card:hover,.pick:hover{box-shadow:none;filter:brightness(1.1)}
 
 /* the route */
@@ -1138,9 +1134,7 @@ a.card:hover,.pick:hover{box-shadow:none;filter:brightness(1.1)}
 .route .pics .sprites::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:var(--ground) center top/288px 120px repeat-x;image-rendering:pixelated}
 .gauge{border-radius:0;height:9px;background:#180e08;box-shadow:0 0 0 2px #543c29}.gauge i{border-radius:0;background:linear-gradient(180deg,#ffe27a 0 33%,#f5a623 33% 72%,#c96f0c 72%)}
 
-/* snow and numbers */
-.maplemas .tiles>.card::before,.maplemas .grid>.card::before,.maplemas .mm-card::before,.maplemas .route li::before,.maplemas .run::before{left:8px;right:8px;top:-7px;height:24px;border-radius:0;background:var(--cap) 0 0/192px 24px repeat-x;image-rendering:pixelated;opacity:1;z-index:1}
-.maplemas .route li::before,.maplemas .run::before{left:4px;right:4px}
+/* numbers */
 .route li::before,.run::before{border-radius:0;height:8px;left:4px;right:4px;top:4px}
 .run::after{display:none}
 .step span{font-size:19px;width:32px;height:32px}.musts li::before{font-size:19px;width:34px;height:34px;color:#fbeee0;background:#7a3322}.musts li{padding-left:62px}
